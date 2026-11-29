@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initAmbientBackground();
   initScrollHUD();
-  initMetalRingGlobe();
+  initEcuProcessorScene();
   initScrambleEffects();
   initStatCounters();
   initDiagnosticTerminal();
@@ -82,241 +82,191 @@ function initScrollHUD() {
 }
 
 /* ==========================================================================
-   3. EXACT FRACTURED METALLIC HALO RING (From Reference Site)
-   70 3D faceted metallic titanium shards, depth-sorted, lighting,
-   streak dashes, floating dust particles & smooth mouse parallax.
+   3. 3D AUTOMOTIVE ECU MOTHERBOARD & TRICORE PROCESSOR SCENE
+   Concept A: High-tech ECU circuit board with Bosch TriCore processor chip.
+   On scroll down: The metallic heat-spreader lid de-lids/splits open,
+   and the client's ADI Performance logo pops up in 3D space with a glowing aura.
    ========================================================================== */
-function initMetalRingGlobe() {
+function initEcuProcessorScene() {
   const canvas = document.getElementById('globe');
   if (!canvas || typeof THREE === 'undefined') return;
 
   // --------------------------------------------------------------------------
-  // 1. PROCEDURAL 4K MULTI-LAYER TEXTURES FOR 3D EXPLODED CAD DISASSEMBLY
+  // 1. PROCEDURAL 4K AUTOMOTIVE MOTHERBOARD PCB TEXTURE
   // --------------------------------------------------------------------------
-  const size = 2048;
-  const cx = size / 2;
-  const cy = size / 2;
-  const R = size * 0.44;
-
-  const startAngle = 0.38 * Math.PI; // 0 KM/H (~5:15)
-  const endAngle = 2.22 * Math.PI;   // 340+ KM/H (~3:45)
-  const sweep = endAngle - startAngle;
-  const yellowStart = 1.48 * Math.PI; // 12:00
-  const yellowEnd = endAngle;
-
-  // LAYER 1: Deep Matte Obsidian Base Plate with High-Contrast Typography Vignette
-  function createBaseTexture() {
+  function createEcuPcbTexture() {
+    const W = 2048;
+    const H = 1536;
     const cv = document.createElement('canvas');
-    cv.width = size; cv.height = size;
+    cv.width = W; cv.height = H;
     const ctx = cv.getContext('2d');
+    const cx = W / 2;
+    const cy = H / 2;
 
-    // Enhanced OLED contrast behind headline wordmark
-    const bgGrad = ctx.createRadialGradient(cx, cy, R * 0.05, cx, cy, R * 1.05);
-    bgGrad.addColorStop(0, 'rgba(6, 8, 12, 0.96)');
-    bgGrad.addColorStop(0.35, 'rgba(6, 8, 12, 0.88)');
-    bgGrad.addColorStop(0.65, 'rgba(5, 7, 10, 0.65)');
-    bgGrad.addColorStop(0.88, 'rgba(4, 5, 8, 0.35)');
-    bgGrad.addColorStop(1.0, 'rgba(4, 5, 8, 0)');
+    // Dark stealth matte carbon substrate
+    const bgGrad = ctx.createRadialGradient(cx, cy, 200, cx, cy, W * 0.7);
+    bgGrad.addColorStop(0, '#0c1017');
+    bgGrad.addColorStop(0.5, '#080b10');
+    bgGrad.addColorStop(1.0, '#040608');
     ctx.fillStyle = bgGrad;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 1.05, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillRect(0, 0, W, H);
 
-    // Subtle concentric telemetry grid lines
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
-    ctx.lineWidth = 2.0;
-    [0.91, 0.76, 0.62, 0.42, 0.26].forEach(rRatio => {
-      ctx.beginPath();
-      ctx.arc(cx, cy, R * rRatio, 0, Math.PI * 2);
-      ctx.stroke();
-    });
-
-    return new THREE.CanvasTexture(cv);
-  }
-
-  // LAYER 2: Outer Speedometer Scale & Ticks (0 to 340+ KM/H)
-  function createOuterScaleTexture() {
-    const cv = document.createElement('canvas');
-    cv.width = size; cv.height = size;
-    const ctx = cv.getContext('2d');
-
-    const speedScale = [
-      { speed: 0, a: 0.38 * Math.PI, label: '0' },
-      { speed: 20, a: 0.48 * Math.PI, label: '20' },
-      { speed: 40, a: 0.58 * Math.PI, label: '40' },
-      { speed: 60, a: 0.68 * Math.PI, label: '60' },
-      { speed: 80, a: 0.78 * Math.PI, label: '80' },
-      { speed: 100, a: 0.88 * Math.PI, label: '100' },
-      { speed: 150, a: 1.02 * Math.PI, label: '150' },
-      { speed: 170, a: 1.12 * Math.PI, label: '170' },
-      { speed: 200, a: 1.22 * Math.PI, label: '200' },
-      { speed: 220, a: 1.30 * Math.PI, label: '220' },
-      { speed: 240, a: 1.38 * Math.PI, label: '240' },
-      { speed: 260, a: 1.48 * Math.PI, label: '260' },
-      { speed: 280, a: 1.58 * Math.PI, label: '280' },
-      { speed: 300, a: 1.68 * Math.PI, label: '300' },
-      { speed: 320, a: 1.78 * Math.PI, label: '320' },
-      { speed: 340, a: 1.88 * Math.PI, label: '340+' }
-    ];
-
-    const totalTicks = 110;
-    for (let i = 0; i <= totalTicks; i++) {
-      const a = startAngle + (i / totalTicks) * sweep;
-      const isYellow = (a >= yellowStart);
-      const r1 = R * 0.875;
-      const r2 = R * 0.905;
-      ctx.strokeStyle = isYellow ? '#FFC000' : 'rgba(255, 255, 255, 0.45)';
-      ctx.lineWidth = 2.8;
-      ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-      ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
-      ctx.stroke();
+    // Micro-circuit dot matrix ground plane
+    ctx.fillStyle = 'rgba(0, 240, 255, 0.04)';
+    const dotSpacing = 32;
+    for (let x = 32; x < W; x += dotSpacing) {
+      for (let y = 32; y < H; y += dotSpacing) {
+        ctx.fillRect(x, y, 2.5, 2.5);
+      }
     }
 
-    speedScale.forEach(sp => {
-      const isYellow = (sp.a >= yellowStart);
-      const r1 = R * 0.84;
-      const r2 = R * 0.915;
-      ctx.strokeStyle = isYellow ? '#FFC000' : '#FFFFFF';
-      ctx.lineWidth = 5.5;
+    // Outer copper ground isolation barrier border
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(40, 40, W - 80, H - 80);
+
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.25)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(55, 55, W - 110, H - 110);
+
+    // Center socket boundary marker
+    const sockSize = 560;
+    ctx.strokeStyle = 'rgba(255, 208, 0, 0.5)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(cx - sockSize / 2, cy - sockSize / 2, sockSize, sockSize);
+
+    // High-speed parallel bus traces fanning out from socket
+    function drawBusLine(startX, startY, midX, midY, endX, endY, color, width) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(sp.a) * r1, cy + Math.sin(sp.a) * r1);
-      ctx.lineTo(cx + Math.cos(sp.a) * r2, cy + Math.sin(sp.a) * r2);
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(midX, midY);
+      ctx.lineTo(endX, endY);
       ctx.stroke();
 
-      const tr = R * 0.77;
-      const tx = cx + Math.cos(sp.a) * tr;
-      const ty = cy + Math.sin(sp.a) * tr;
-      ctx.save();
-      ctx.translate(tx, ty);
-      ctx.rotate(sp.a + Math.PI / 2);
-      ctx.font = 'bold 34px "JetBrains Mono", sans-serif';
-      ctx.fillStyle = isYellow ? '#FFE033' : '#FFFFFF';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(sp.label, 0, 0);
-      ctx.restore();
-    });
-
-    return new THREE.CanvasTexture(cv);
-  }
-
-  // LAYER 3: Radiant Speed Yellow Power Band (6000-9000 RPM)
-  function createYellowRedlineTexture() {
-    const cv = document.createElement('canvas');
-    cv.width = size; cv.height = size;
-    const ctx = cv.getContext('2d');
-
-    ctx.save();
-    ctx.shadowColor = '#FFB800';
-    ctx.shadowBlur = 45;
-    ctx.strokeStyle = '#FFC000';
-    ctx.lineWidth = 26;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 0.90, yellowStart, yellowEnd);
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.save();
-    const yGlow = ctx.createRadialGradient(cx, cy, R * 0.72, cx, cy, R * 0.91);
-    yGlow.addColorStop(0, 'rgba(255, 175, 0, 0.04)');
-    yGlow.addColorStop(0.6, 'rgba(255, 195, 0, 0.20)');
-    yGlow.addColorStop(1, 'rgba(255, 210, 0, 0.42)');
-    ctx.fillStyle = yGlow;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 0.905, yellowStart, yellowEnd);
-    ctx.arc(cx, cy, R * 0.72, yellowEnd, yellowStart, true);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-
-    const numLadder = 28;
-    for (let i = 0; i <= numLadder; i++) {
-      const a = yellowStart + (i / numLadder) * (yellowEnd - yellowStart);
-      const r1 = R * 0.73;
-      const r2 = R * 0.89;
-      ctx.strokeStyle = '#FFD500';
-      ctx.lineWidth = (i % 7 === 0) ? 7 : 3.2;
+      // Via test point at end
+      ctx.fillStyle = '#FFD000';
       ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-      ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
-      ctx.stroke();
+      ctx.arc(endX, endY, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#080b10';
+      ctx.beginPath();
+      ctx.arc(endX, endY, 2.5, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    ctx.save();
-    ctx.font = 'bold 38px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#FFE033';
-    ctx.shadowColor = '#FFAA00';
-    ctx.shadowBlur = 12;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const rpms = [
-      { label: '6000', a: 1.58 * Math.PI },
-      { label: '7000', a: 1.76 * Math.PI },
-      { label: '8000', a: 1.94 * Math.PI },
-      { label: '9000', a: 2.12 * Math.PI }
-    ];
-    rpms.forEach(rpm => {
-      const tr = R * 0.65;
-      const tx = cx + Math.cos(rpm.a) * tr;
-      const ty = cy + Math.sin(rpm.a) * tr;
-      ctx.save();
-      ctx.translate(tx, ty);
-      ctx.rotate(rpm.a + Math.PI / 2);
-      ctx.fillText(rpm.label, 0, 0);
-      ctx.restore();
-    });
-    ctx.restore();
+    // Bus clusters (Left & Right)
+    for (let i = -6; i <= 6; i++) {
+      const yOff = i * 36;
+      // Left Bus lines (Gold & Cyan)
+      const colorL = (i % 2 === 0) ? 'rgba(255, 208, 0, 0.65)' : 'rgba(0, 240, 255, 0.55)';
+      drawBusLine(cx - sockSize / 2, cy + yOff, cx - sockSize / 2 - 180, cy + yOff * 1.3, 120, cy + yOff * 1.6, colorL, 3);
 
-    return new THREE.CanvasTexture(cv);
-  }
-
-  // LAYER 4: Inner Cyan Concentric Arc & Engineering Telemetry (NO Duplicate ADI Text)
-  function createInnerTelemetryTexture() {
-    const cv = document.createElement('canvas');
-    cv.width = size; cv.height = size;
-    const ctx = cv.getContext('2d');
-
-    // Inner glowing cyan arc
-    ctx.save();
-    ctx.shadowColor = '#00F0FF';
-    ctx.shadowBlur = 32;
-    ctx.strokeStyle = '#00E5FF';
-    ctx.lineWidth = 11;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 0.52, 0.65 * Math.PI, 2.15 * Math.PI);
-    ctx.stroke();
-    ctx.restore();
-
-    // Secondary concentric telemetry ring
-    ctx.save();
-    ctx.strokeStyle = 'rgba(0, 229, 255, 0.25)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 0.40, 0, 2 * Math.PI);
-    ctx.stroke();
-
-    // Subtle radial tick marks along inner ring
-    const innerTicks = 36;
-    for (let i = 0; i < innerTicks; i++) {
-      const a = (i / innerTicks) * 2 * Math.PI;
-      const isMajor = (i % 6 === 0);
-      const r1 = R * (isMajor ? 0.37 : 0.39);
-      const r2 = R * 0.41;
-      ctx.strokeStyle = isMajor ? 'rgba(0, 240, 255, 0.65)' : 'rgba(0, 240, 255, 0.20)';
-      ctx.lineWidth = isMajor ? 2.0 : 1.0;
-      ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-      ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
-      ctx.stroke();
+      // Right Bus lines
+      const colorR = (i % 2 === 0) ? 'rgba(0, 240, 255, 0.65)' : 'rgba(255, 208, 0, 0.55)';
+      drawBusLine(cx + sockSize / 2, cy + yOff, cx + sockSize / 2 + 180, cy + yOff * 1.3, W - 120, cy + yOff * 1.6, colorR, 3);
     }
-    ctx.restore();
+
+    // Top & Bottom vertical high-speed differential pairs
+    for (let j = -7; j <= 7; j++) {
+      const xOff = j * 32;
+      const colorT = (j % 3 === 0) ? 'rgba(255, 208, 0, 0.7)' : 'rgba(0, 240, 255, 0.5)';
+      drawBusLine(cx + xOff, cy - sockSize / 2, cx + xOff * 1.2, cy - sockSize / 2 - 160, cx + xOff * 1.5, 120, colorT, 3);
+      drawBusLine(cx + xOff, cy + sockSize / 2, cx + xOff * 1.2, cy + sockSize / 2 + 160, cx + xOff * 1.5, H - 120, colorT, 3);
+    }
+
+    // Automotive Engineering Silkscreen Markings
+    ctx.font = 'bold 26px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+    ctx.letterSpacing = '3px';
+    ctx.fillText('BOSCH MG1CS024 // TRICORE SAK-TC297TX 300MHz', 90, 100);
+
+    ctx.font = '19px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(0, 240, 255, 0.70)';
+    ctx.fillText('ISO 14229 UDS CAN-FD SECURITY LAYER [SEED/KEY LOCKED]', 90, 135);
+    ctx.fillText('SECURITY FLASH CHECKSUM: 0x8F44A9B2 [VERIFIED]', 90, 165);
+
+    ctx.font = 'bold 22px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(255, 208, 0, 0.85)';
+    ctx.fillText('ADI PERFORMANCE AUTOMOTIVE ENGINEERING', W - 620, 100);
+    ctx.font = '18px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+    ctx.fillText('STAGE 3 CALIBRATION BOARD // AWD DYNO READY', W - 620, 135);
+    ctx.fillText('PINOUT: KL30 (+12V) | KL31 (GND) | CAN_H | CAN_L', W - 620, 165);
+
+    // Bottom telemetry status
+    ctx.font = 'bold 20px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(0, 240, 255, 0.8)';
+    ctx.fillText('HPFP RAIL: 350 BAR | WASTEGATE PWM: 88% | AFR TARGET: 11.8', 90, H - 90);
+    ctx.fillText('ZF 8HP76 CLUTCH PRESSURE: 21 BAR (MAX 1,100 NM)', W - 680, H - 90);
 
     return new THREE.CanvasTexture(cv);
   }
 
   // --------------------------------------------------------------------------
-  // 2. THREE.JS SCENE SETUP (Alpha Transparent)
+  // 2. PROCEDURAL HEAT-SPREADER LID TEXTURES (LEFT & RIGHT WINGS)
+  // --------------------------------------------------------------------------
+  function createLidTexture(side) {
+    const S = 1024;
+    const cv = document.createElement('canvas');
+    cv.width = S; cv.height = S;
+    const ctx = cv.getContext('2d');
+
+    // Brushed dark titanium metal
+    const grad = ctx.createLinearGradient(0, 0, S, S);
+    grad.addColorStop(0, '#2d333e');
+    grad.addColorStop(0.5, '#20252e');
+    grad.addColorStop(1, '#181c24');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, S, S);
+
+    // Horizontal micro-brush grain
+    for (let y = 0; y < S; y += 4) {
+      const alpha = Math.random() * 0.08 + 0.02;
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+      ctx.fillRect(0, y, S, 2);
+    }
+
+    // Chamfered border bevel
+    ctx.strokeStyle = 'rgba(255, 208, 0, 0.55)';
+    ctx.lineWidth = 12;
+    ctx.strokeRect(20, 20, S - 40, S - 40);
+
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.45)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(40, 40, S - 80, S - 80);
+
+    // Heat sink laser-cut cooling slots
+    ctx.fillStyle = 'rgba(8, 10, 14, 0.85)';
+    for (let y = 140; y < S - 200; y += 48) {
+      ctx.fillRect(80, y, S - 160, 16);
+    }
+
+    // Laser-etched typography
+    ctx.font = 'bold 38px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    if (side === 'left') {
+      ctx.fillText('ADI PERFORMANCE', S / 2, S - 120);
+      ctx.font = 'bold 24px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#FFD000';
+      ctx.fillText('BOSCH MG1 TRICORE', S / 2, S - 75);
+    } else {
+      ctx.fillText('STAGE 3 CALIBRATION', S / 2, S - 120);
+      ctx.font = 'bold 24px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#00F0FF';
+      ctx.fillText('64-BIT DUAL CORE DIE', S / 2, S - 75);
+    }
+
+    return new THREE.CanvasTexture(cv);
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. THREE.JS SCENE SETUP
   // --------------------------------------------------------------------------
   const scene = new THREE.Scene();
   scene.background = null;
@@ -331,205 +281,211 @@ function initMetalRingGlobe() {
   renderer.toneMappingExposure = 1.25;
 
   // Studio Lighting
-  const ambientLight = new THREE.AmbientLight(0x182030, 1.8);
+  const ambientLight = new THREE.AmbientLight(0x182030, 2.2);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 3.5);
   keyLight.position.set(-4.5, 5.5, 4.5);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0x5a7090, 1.2);
+  const fillLight = new THREE.DirectionalLight(0x5a7090, 1.5);
   fillLight.position.set(4.0, 3.5, 3.0);
   scene.add(fillLight);
 
-  const yellowSpot = new THREE.SpotLight(0xffb800, 5.0, 7.0, Math.PI / 4, 0.45, 1.0);
-  yellowSpot.position.set(2.4, 2.6, 2.8);
+  const yellowSpot = new THREE.SpotLight(0xffb800, 4.5, 8.0, Math.PI / 4, 0.45, 1.0);
+  yellowSpot.position.set(2.4, 3.0, 3.0);
   scene.add(yellowSpot);
 
   // --------------------------------------------------------------------------
-  // 3. EXPLODABLE 3D GAUGE ASSEMBLY (SEPARATED LAYERS)
+  // 4. 3D ECU MOTHERBOARD & PROCESSOR ASSEMBLY
   // --------------------------------------------------------------------------
-  const baseGaugeY = -0.09;
-  const gaugeGroup = new THREE.Group();
-  gaugeGroup.rotation.x = 0.44;
-  gaugeGroup.rotation.y = -0.10;
-  gaugeGroup.position.set(0, baseGaugeY, 0);
-  scene.add(gaugeGroup);
+  const baseEcuY = -0.06;
+  const ecuGroup = new THREE.Group();
+  ecuGroup.rotation.x = 0.44;
+  ecuGroup.rotation.y = -0.10;
+  ecuGroup.position.set(0, baseEcuY, 0);
+  scene.add(ecuGroup);
 
-  // Full commanding heroic dial scale - fills the cockpit height symmetrically
-  const dialRadius = 2.30;
-
-  // LAYER 1: Base Plate Mesh
-  const baseTex = createBaseTexture();
-  baseTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const baseMat = new THREE.MeshStandardMaterial({
-    map: baseTex,
-    transparent: true,
-    opacity: 0.95,
+  // A. Motherboard PCB
+  const pcbTex = createEcuPcbTexture();
+  pcbTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const pcbMat = new THREE.MeshStandardMaterial({
+    map: pcbTex,
     roughness: 0.70,
-    metalness: 0.10,
-    depthWrite: false
-  });
-  const baseMesh = new THREE.Mesh(new THREE.CircleGeometry(dialRadius, 64), baseMat);
-  baseMesh.position.z = 0;
-  gaugeGroup.add(baseMesh);
-
-  // LAYER 2: Outer Scale Mesh (0 to 340+ KM/H)
-  const outerTex = createOuterScaleTexture();
-  outerTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const outerMat = new THREE.MeshStandardMaterial({
-    map: outerTex,
-    transparent: true,
-    opacity: 0.95,
-    roughness: 0.50,
-    metalness: 0.20,
-    depthWrite: false
-  });
-  const outerMesh = new THREE.Mesh(new THREE.CircleGeometry(dialRadius, 64), outerMat);
-  outerMesh.position.z = 0.01;
-  gaugeGroup.add(outerMesh);
-
-  // LAYER 3: Speed Yellow Redline Mesh (6000-9000 RPM)
-  const yellowTex = createYellowRedlineTexture();
-  yellowTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const yellowMat = new THREE.MeshStandardMaterial({
-    map: yellowTex,
-    transparent: true,
-    opacity: 0.95,
-    roughness: 0.35,
-    metalness: 0.30,
-    depthWrite: false
-  });
-  const yellowMesh = new THREE.Mesh(new THREE.CircleGeometry(dialRadius, 64), yellowMat);
-  yellowMesh.position.z = 0.02;
-  gaugeGroup.add(yellowMesh);
-
-  // LAYER 4: Inner Cyan Telemetry Halo Mesh
-  const innerTex = createInnerTelemetryTexture();
-  innerTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const innerMat = new THREE.MeshStandardMaterial({
-    map: innerTex,
-    transparent: true,
-    opacity: 0.95,
-    roughness: 0.40,
     metalness: 0.25,
+    transparent: true,
+    opacity: 0.96
+  });
+  const pcbMesh = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.2, 0.08), pcbMat);
+  pcbMesh.position.set(0, 0, 0);
+  ecuGroup.add(pcbMesh);
+
+  // B. Corner Gold Mounting Screws & Washers
+  const screwGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.09, 16);
+  const screwMat = new THREE.MeshStandardMaterial({ color: 0xffd000, metalness: 0.95, roughness: 0.15 });
+  const screwOffsets = [
+    [-2.05, 1.45],
+    [2.05, 1.45],
+    [-2.05, -1.45],
+    [2.05, -1.45]
+  ];
+  screwOffsets.forEach(([sx, sy]) => {
+    const sMesh = new THREE.Mesh(screwGeo, screwMat);
+    sMesh.rotation.x = Math.PI / 2;
+    sMesh.position.set(sx, sy, 0.045);
+    ecuGroup.add(sMesh);
+  });
+
+  // C. Automotive Wiring Harness Gold Connector Pins
+  const pinGeo = new THREE.BoxGeometry(0.04, 0.14, 0.05);
+  const pinMat = new THREE.MeshStandardMaterial({ color: 0xffd000, metalness: 0.95, roughness: 0.15 });
+  for (let p = -18; p <= 18; p++) {
+    const px = p * 0.10;
+    // Bottom row pins
+    const bPin = new THREE.Mesh(pinGeo, pinMat);
+    bPin.position.set(px, -1.58, 0.04);
+    ecuGroup.add(bPin);
+
+    // Top row pins
+    const tPin = new THREE.Mesh(pinGeo, pinMat);
+    tPin.position.set(px, 1.58, 0.04);
+    ecuGroup.add(tPin);
+  }
+
+  // D. SMD Component Blocks (Capacitors, Inductors & Quartz Clock)
+  const capGeo = new THREE.BoxGeometry(0.12, 0.08, 0.06);
+  const capMat = new THREE.MeshStandardMaterial({ color: 0x242a34, roughness: 0.4, metalness: 0.6 });
+  const smdPositions = [
+    [-1.3, 0.7], [-1.3, 0.5], [-1.3, 0.3], [-1.3, -0.3], [-1.3, -0.5], [-1.3, -0.7],
+    [1.3, 0.7], [1.3, 0.5], [1.3, 0.3], [1.3, -0.3], [1.3, -0.5], [1.3, -0.7]
+  ];
+  smdPositions.forEach(([cx, cy]) => {
+    const cMesh = new THREE.Mesh(capGeo, capMat);
+    cMesh.position.set(cx, cy, 0.06);
+    ecuGroup.add(cMesh);
+  });
+
+  // Quartz Crystal Oscillator (Silver Can)
+  const oscGeo = new THREE.BoxGeometry(0.35, 0.18, 0.08);
+  const oscMat = new THREE.MeshStandardMaterial({ color: 0xdde4ee, metalness: 0.95, roughness: 0.1 });
+  const oscMesh = new THREE.Mesh(oscGeo, oscMat);
+  oscMesh.position.set(1.45, 0.0, 0.07);
+  ecuGroup.add(oscMesh);
+
+  // E. Central TriCore Processor BGA Socket
+  const socketGeo = new THREE.BoxGeometry(2.0, 2.0, 0.06);
+  const socketMat = new THREE.MeshStandardMaterial({ color: 0x141820, metalness: 0.8, roughness: 0.3 });
+  const socketMesh = new THREE.Mesh(socketGeo, socketMat);
+  socketMesh.position.set(0, 0, 0.06);
+  ecuGroup.add(socketMesh);
+
+  // Silicon Substrate Die
+  const dieGeo = new THREE.BoxGeometry(1.65, 1.65, 0.04);
+  const dieMat = new THREE.MeshStandardMaterial({ color: 0x05070a, roughness: 0.1, metalness: 0.95 });
+  const dieMesh = new THREE.Mesh(dieGeo, dieMat);
+  dieMesh.position.set(0, 0, 0.09);
+  ecuGroup.add(dieMesh);
+
+  // F. De-Lidding Metallic Heat-Spreader Wings (Left & Right halves)
+  const wingGeo = new THREE.BoxGeometry(0.78, 1.60, 0.06);
+  const leftLidMat = new THREE.MeshStandardMaterial({
+    map: createLidTexture('left'),
+    metalness: 0.85,
+    roughness: 0.30
+  });
+  const rightLidMat = new THREE.MeshStandardMaterial({
+    map: createLidTexture('right'),
+    metalness: 0.85,
+    roughness: 0.30
+  });
+
+  const leftWing = new THREE.Mesh(wingGeo, leftLidMat);
+  leftWing.position.set(-0.40, 0, 0.12);
+  ecuGroup.add(leftWing);
+
+  const rightWing = new THREE.Mesh(wingGeo, rightLidMat);
+  rightWing.position.set(0.40, 0, 0.12);
+  ecuGroup.add(rightWing);
+
+  // G. Holographic Client Logo Assembly (Pops Up on Scroll!)
+  const logoGroup = new THREE.Group();
+  logoGroup.position.set(0, 0, 0.08);
+  logoGroup.scale.set(0.65, 0.65, 0.65);
+  ecuGroup.add(logoGroup);
+
+  const textureLoader = new THREE.TextureLoader();
+  const logoTex = textureLoader.load('assets/logo.png');
+  logoTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+  const logoMat = new THREE.MeshStandardMaterial({
+    map: logoTex,
+    transparent: true,
+    roughness: 0.20,
+    metalness: 0.40,
+    emissive: 0x00f0ff,
+    emissiveIntensity: 0.35,
     depthWrite: false
   });
-  const innerMesh = new THREE.Mesh(new THREE.CircleGeometry(dialRadius, 64), innerMat);
-  innerMesh.position.z = 0.03;
-  gaugeGroup.add(innerMesh);
+  // 1024x594 aspect ratio -> 2.20 x 1.28
+  const logoGeo = new THREE.PlaneGeometry(2.20, 1.28);
+  const logoMesh = new THREE.Mesh(logoGeo, logoMat);
+  logoMesh.position.set(0, 0, 0.01);
+  logoGroup.add(logoMesh);
 
-  // LAYER 5: Sweeping 3D Needle & Machined Billet Hub
-  const needlePivot = new THREE.Group();
-  needlePivot.position.set(0, 0, 0.08);
-  gaugeGroup.add(needlePivot);
-
-  const hubMat = new THREE.MeshStandardMaterial({
-    color: 0x3e4758,
-    roughness: 0.25,
-    metalness: 0.95
-  });
-  const hubGeo = new THREE.CylinderGeometry(0.24, 0.28, 0.12, 32);
-  hubGeo.rotateX(Math.PI / 2);
-  const hubMesh = new THREE.Mesh(hubGeo, hubMat);
-  hubMesh.position.z = 0.06;
-  needlePivot.add(hubMesh);
-
-  const hubRingGeo = new THREE.RingGeometry(0.09, 0.14, 32);
-  const hubRingMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
-  const hubRing = new THREE.Mesh(hubRingGeo, hubRingMat);
-  hubRing.position.z = 0.125;
-  needlePivot.add(hubRing);
-
-  // Progressive color palette for small center circle (Cyan -> Yellow -> Red)
-  const hubColorCyan = new THREE.Color(0x00f0ff);
-  const hubColorYellow = new THREE.Color(0xffd000);
-  const hubColorRed = new THREE.Color(0xff2a1a);
-
-  // 3D Neon Cyan Needle Blade (Full size sweeping tachometer pointer)
-  const needleShape = new THREE.Shape();
-  needleShape.moveTo(-0.040, -0.25);
-  needleShape.lineTo(0.040, -0.25);
-  needleShape.lineTo(0.034, 1.50);
-  needleShape.lineTo(0.0, 1.68);
-  needleShape.lineTo(-0.034, 1.50);
-  needleShape.closePath();
-
-  const extrudeSettings = { depth: 0.035, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.015, bevelThickness: 0.015 };
-  const needleGeo = new THREE.ExtrudeGeometry(needleShape, extrudeSettings);
-  const needleMat = new THREE.MeshStandardMaterial({
-    color: 0x00d4ff,
-    emissive: 0x00f0ff,
-    emissiveIntensity: 1.4,
-    roughness: 0.18,
-    metalness: 0.25
-  });
-  const needleMesh = new THREE.Mesh(needleGeo, needleMat);
-  needleMesh.position.z = 0.12;
-  needlePivot.add(needleMesh);
-
-  // White-Hot High-Contrast Core Optical Spine on Needle
-  const spineGeo = new THREE.BoxGeometry(0.016, 1.58, 0.048);
-  const spineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const spineMesh = new THREE.Mesh(spineGeo, spineMat);
-  spineMesh.position.set(0, 0.72, 0.15);
-  needlePivot.add(spineMesh);
-
-  // Dynamic Neon Point Light mounted on the needle
-  const needleGlowLight = new THREE.PointLight(0x00f0ff, 2.8, 2.8);
-  needleGlowLight.position.set(0, 0.9, 0.22);
-  needlePivot.add(needleGlowLight);
-
-  // Blueprint Disassembly Laser Guide Rays
-  const guidesGroup = new THREE.Group();
-  const guideMat = new THREE.LineDashedMaterial({
-    color: 0x00e5ff,
-    dashSize: 0.08,
-    gapSize: 0.06,
-    transparent: true,
-    opacity: 0.0
-  });
-
-  const guidePoints = [
-    [-1.2, 1.2],
-    [1.4, 1.4],
-    [1.5, -0.8],
-    [-1.4, -1.0]
+  // Holographic Laser Crosshair Framing Reticle
+  const reticleMat = new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.75 });
+  const reticlePts = [
+    new THREE.Vector3(-1.15, 0.68, 0.02), new THREE.Vector3(-0.95, 0.68, 0.02),
+    new THREE.Vector3(-1.15, 0.68, 0.02), new THREE.Vector3(-1.15, 0.48, 0.02),
+    new THREE.Vector3(1.15, 0.68, 0.02), new THREE.Vector3(0.95, 0.68, 0.02),
+    new THREE.Vector3(1.15, 0.68, 0.02), new THREE.Vector3(1.15, 0.48, 0.02),
+    new THREE.Vector3(-1.15, -0.68, 0.02), new THREE.Vector3(-0.95, -0.68, 0.02),
+    new THREE.Vector3(-1.15, -0.68, 0.02), new THREE.Vector3(-1.15, -0.48, 0.02),
+    new THREE.Vector3(1.15, -0.68, 0.02), new THREE.Vector3(0.95, -0.68, 0.02),
+    new THREE.Vector3(1.15, -0.68, 0.02), new THREE.Vector3(1.15, -0.48, 0.02)
   ];
+  const reticleGeo = new THREE.BufferGeometry().setFromPoints(reticlePts);
+  const reticleLines = new THREE.LineSegments(reticleGeo, reticleMat);
+  logoGroup.add(reticleLines);
 
-  guidePoints.forEach(([gx, gy]) => {
-    const geo = new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(gx, gy, -1.0),
-      new THREE.Vector3(gx, gy, 1.5)
-    ]);
-    const line = new THREE.Line(geo, guideMat);
-    line.computeLineDistances();
-    guidesGroup.add(line);
+  // Dynamic Neon Point Light that rises with the logo
+  const logoGlowLight = new THREE.PointLight(0x00f0ff, 3.2, 3.5);
+  logoGlowLight.position.set(0, 0, 0.35);
+  logoGroup.add(logoGlowLight);
+
+  // H. Dynamic Circuit Trace Data Pulses (40 particles flowing along buses)
+  const pulseCount = 36;
+  const pulseGeo = new THREE.BufferGeometry();
+  const pulsePositions = new Float32Array(pulseCount * 3);
+  const pulseSpeeds = new Float32Array(pulseCount);
+  const pulseOffsets = new Float32Array(pulseCount);
+
+  for (let i = 0; i < pulseCount; i++) {
+    pulsePositions[i * 3] = (Math.random() - 0.5) * 3.8;
+    pulsePositions[i * 3 + 1] = (Math.random() - 0.5) * 2.6;
+    pulsePositions[i * 3 + 2] = 0.065;
+    pulseSpeeds[i] = 0.4 + Math.random() * 0.8;
+    pulseOffsets[i] = Math.random() * Math.PI * 2;
+  }
+  pulseGeo.setAttribute('position', new THREE.BufferAttribute(pulsePositions, 3));
+
+  const pulseMat = new THREE.PointsMaterial({
+    color: 0x00f0ff,
+    size: 0.045,
+    transparent: true,
+    opacity: 0.85,
+    blending: THREE.AdditiveBlending
   });
-  gaugeGroup.add(guidesGroup);
+  const pulsePoints = new THREE.Points(pulseGeo, pulseMat);
+  ecuGroup.add(pulsePoints);
 
   // --------------------------------------------------------------------------
-  // 4. IGNITION STARTUP NEEDLE SWEEP CEREMONY & INTERACTION PHYSICS
+  // 5. INTERACTIVE MOUSE PARALLAX & SCROLL LOGO POP-UP ENGINE
   // --------------------------------------------------------------------------
   let mouseX = 0;
   let mouseY = 0;
   let targetRotX = 0.44;
   let targetRotY = -0.10;
-
-  // Ignition Needle Sweep State
-  // Angle calibration: 1.70 = 0 KM/H idle (bottom-left), -1.00 = 340+ KM/H redline (top-right yellow arc)
-  const NEEDLE_IDLE = 1.70;
-  const NEEDLE_REDLINE = -1.00;
-  const NEEDLE_SPAN = NEEDLE_IDLE - NEEDLE_REDLINE; // 2.70 rad full sweep
-
-  let startupSweepActive = true;
-  let startupStartTime = performance.now();
-  const startupDuration = 1800; // Synchronized with deliberate text-forming sweep
-
-  let currentNeedleAngle = NEEDLE_IDLE; // Starts at 0 KM/H
-  let targetNeedleAngle = NEEDLE_IDLE; // Settles at 0 KM/H bench ready
-  let scrollVel = 0;
-  let lastY = window.scrollY;
 
   window.addEventListener('mousemove', (e) => {
     const nx = (e.clientX / window.innerWidth) - 0.5;
@@ -537,18 +493,8 @@ function initMetalRingGlobe() {
     mouseX = nx;
     mouseY = ny;
 
-    targetRotX = 0.44 + ny * 0.25;
-    targetRotY = -0.10 + nx * 0.32;
-
-    // Full interactive engine rev: moving mouse left-to-right revs the needle across the entire dial!
-    startupSweepActive = false; // Mouse motion takes immediate throttle control
-    const speedFrac = Math.max(0, Math.min(1, e.clientX / window.innerWidth));
-    targetNeedleAngle = NEEDLE_IDLE - speedFrac * NEEDLE_SPAN;
-  }, { passive: true });
-
-  window.addEventListener('scroll', () => {
-    scrollVel = window.scrollY - lastY;
-    lastY = window.scrollY;
+    targetRotX = 0.44 + ny * 0.28;
+    targetRotY = -0.10 + nx * 0.35;
   }, { passive: true });
 
   function onResize() {
@@ -563,37 +509,35 @@ function initMetalRingGlobe() {
   function animate() {
     requestAnimationFrame(animate);
     const elapsedTime = clock.getElapsedTime();
-    const now = performance.now();
-
-    // ------------------------------------------------------------------------
-    // A. Startup Needle Sweep Ceremony (Porsche / GT3 Ignition Check)
-    // ------------------------------------------------------------------------
-    if (startupSweepActive) {
-      const elapsed = now - startupStartTime;
-      const t = Math.min(1, elapsed / startupDuration);
-
-      if (t < 0.55) {
-        // Phase 1: Rapid rev from 0 to redline
-        const p1 = t / 0.55;
-        const easeRev = 1 - Math.pow(1 - p1, 3);
-        currentNeedleAngle = NEEDLE_IDLE - easeRev * NEEDLE_SPAN;
-      } else if (t < 1.0) {
-        // Phase 2: Smooth settling return to 0 KM/H bench ready
-        const p2 = (t - 0.55) / 0.45;
-        const easeReturn = 1 - Math.pow(1 - p2, 2);
-        currentNeedleAngle = NEEDLE_REDLINE + easeReturn * NEEDLE_SPAN;
-      } else {
-        startupSweepActive = false;
-        targetNeedleAngle = NEEDLE_IDLE;
-      }
-    }
-
-    // ------------------------------------------------------------------------
-    // B. Clean Parallax Fade Dynamics (Cohesive Instrument, Zero Debris)
-    // ------------------------------------------------------------------------
     const scrollDistance = window.scrollY;
-    // Fast, elegant fade: dissolves cleanly within the first 260px of scroll
-    const fadeProgress = Math.min(1.0, scrollDistance / 260);
+
+    // A. Parallax Smooth Damping
+    ecuGroup.rotation.x += (targetRotX - ecuGroup.rotation.x) * 0.06;
+    ecuGroup.rotation.y += (targetRotY - ecuGroup.rotation.y) * 0.06;
+
+    // B. Scroll-Driven De-Lid & Logo Pop-Up Animation
+    // Scroll progress 0 to 300px drives the mechanical lid opening & logo emergence
+    const popProgress = Math.min(1.0, scrollDistance / 280);
+    const popEase = 1 - Math.pow(1 - popProgress, 2.8);
+
+    // Lid Wings Slide Open Horizontally & Elevate Slightly
+    leftWing.position.x = -0.40 - popEase * 1.15;
+    rightWing.position.x = 0.40 + popEase * 1.15;
+    leftWing.position.z = 0.12 + popEase * 0.45;
+    rightWing.position.z = 0.12 + popEase * 0.45;
+    leftWing.rotation.y = -popEase * 0.22;
+    rightWing.rotation.y = popEase * 0.22;
+
+    // Logo Pops Up Towards User in 3D Space!
+    logoGroup.position.z = 0.08 + popEase * 1.85; // Elevates 1.85 units in Z
+    const logoScale = 0.65 + popEase * 0.65;     // Scales up from 0.65 to 1.30
+    logoGroup.scale.set(logoScale, logoScale, logoScale);
+    logoMat.opacity = 0.35 + popEase * 0.65;
+    logoMat.emissiveIntensity = 0.35 + popEase * 0.85;
+    logoGlowLight.intensity = 2.0 + popEase * 3.5;
+
+    // C. Section Transition Fade (Past 300px, docks cleanly into terminal)
+    const fadeProgress = Math.min(1.0, Math.max(0, (scrollDistance - 280) / 260));
     const fade = Math.max(0, 1 - Math.pow(fadeProgress, 1.4));
 
     if (fade <= 0.001) {
@@ -601,57 +545,32 @@ function initMetalRingGlobe() {
       return;
     }
 
-    // Parallax Interpolation (Naturally ascends with hero content)
-    gaugeGroup.rotation.x += (targetRotX - gaugeGroup.rotation.x) * 0.05;
-    gaugeGroup.rotation.y += (targetRotY - gaugeGroup.rotation.y) * 0.05;
-    gaugeGroup.position.y = baseGaugeY - scrollDistance * 0.0032;
-    
-    // Subtle cohesive scale recession on scroll
-    const scaleFactor = 1 - fadeProgress * 0.06;
-    gaugeGroup.scale.set(scaleFactor, scaleFactor, scaleFactor);
+    ecuGroup.position.y = baseEcuY - scrollDistance * 0.0035;
+    pcbMat.opacity = 0.96 * fade;
+    leftLidMat.opacity = fade;
+    rightLidMat.opacity = fade;
+    logoMat.opacity = (0.35 + popEase * 0.65) * fade;
 
-    // Keep all instrument layers calibrated and unified (no exploded fragments)
-    needlePivot.position.set(0, 0, 0.08);
-    needlePivot.rotation.x = 0;
-    innerMesh.position.set(0, 0, 0.03);
-    innerMesh.scale.set(1, 1, 1);
-    yellowMesh.position.set(0, 0, 0.02);
-    outerMesh.position.set(0, 0, 0.01);
-    outerMesh.scale.set(1, 1, 1);
-    baseMesh.position.set(0, 0, 0);
-    guideMat.opacity = 0;
-
-    // Smooth Opacity Fade across all layers
-    baseMat.opacity = 0.95 * fade;
-    outerMat.opacity = 0.95 * fade;
-    yellowMat.opacity = 0.95 * fade;
-    innerMat.opacity = 0.95 * fade;
-    needleMat.opacity = fade;
-    needleMat.transparent = true;
-
-    // ------------------------------------------------------------------------
-    // C. Dynamic Engine Rev & Idle Rumble Physics
-    // ------------------------------------------------------------------------
-    if (!startupSweepActive) {
-      const scrollSurge = Math.min(2.0, Math.abs(scrollVel) * 0.08 + fadeProgress * 1.6);
-      scrollVel *= 0.92;
-
-      const idlePulse = Math.sin(elapsedTime * 4.5) * 0.025 + Math.sin(elapsedTime * 9.2) * 0.012;
-      currentNeedleAngle += (targetNeedleAngle - scrollSurge + idlePulse - currentNeedleAngle) * 0.08;
+    // D. Animate Circuit Trace Data Pulses
+    const positions = pulseGeo.attributes.position.array;
+    for (let i = 0; i < pulseCount; i++) {
+      // Flow towards socket (cx, cy)
+      const px = positions[i * 3];
+      const py = positions[i * 3 + 1];
+      const dist = Math.sqrt(px * px + py * py);
+      if (dist < 0.25 || dist > 2.2) {
+        // Reset to board margin
+        const angle = Math.random() * Math.PI * 2;
+        const rad = 1.6 + Math.random() * 0.5;
+        positions[i * 3] = Math.cos(angle) * rad;
+        positions[i * 3 + 1] = Math.sin(angle) * rad;
+      } else {
+        // Move towards center
+        positions[i * 3] -= (px / dist) * 0.018 * pulseSpeeds[i];
+        positions[i * 3 + 1] -= (py / dist) * 0.018 * pulseSpeeds[i];
+      }
     }
-
-    needlePivot.rotation.z = currentNeedleAngle;
-
-    // Progressive color transition on the small center circle:
-    // Tracks current rev: Cyan (0 KM/H) -> Speed Yellow (Mid RPM) -> Redline Red (Full Rev)
-    const revFrac = Math.max(0, Math.min(1, (NEEDLE_IDLE - currentNeedleAngle) / NEEDLE_SPAN));
-    if (revFrac < 0.50) {
-      const t = revFrac / 0.50;
-      hubRingMat.color.copy(hubColorCyan).lerp(hubColorYellow, t);
-    } else {
-      const t = (revFrac - 0.50) / 0.50;
-      hubRingMat.color.copy(hubColorYellow).lerp(hubColorRed, t);
-    }
+    pulseGeo.attributes.position.needsUpdate = true;
 
     renderer.render(scene, camera);
   }
