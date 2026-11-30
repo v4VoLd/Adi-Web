@@ -749,6 +749,80 @@ function initHighResMicrochipScene() {
   pwrLed.position.set(-1.12, -1.32, -0.095);
   chipMaster.add(pwrLed);
 
+  // 3D. THIN OVERCHARGING ENERGY BORDER (Off at rest, static fast speed when logo appears)
+  const overchargeOuter = createRoundedRectShape(3.21, 3.21, 0.195);
+  overchargeOuter.holes.push(createRoundedRectShape(3.165, 3.165, 0.178));
+  const overchargeGeo = new THREE.ExtrudeGeometry(overchargeOuter, {
+    depth: 0.02,
+    bevelEnabled: false,
+    curveSegments: 32
+  });
+  overchargeGeo.center();
+
+  const overchargeUniforms = {
+    uTime: { value: 0.0 },
+    uPhase: { value: 0.0 },
+    uReveal: { value: 0.0 },
+    uCyan: { value: new THREE.Color(0x00f0ff) },
+    uGold: { value: new THREE.Color(0xffd000) }
+  };
+
+  const overchargeMat = new THREE.ShaderMaterial({
+    uniforms: overchargeUniforms,
+    vertexShader: `
+      varying vec2 vLocalPos;
+      void main() {
+        vLocalPos = position.xy;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uPhase;
+      uniform float uReveal;
+      uniform vec3 uCyan;
+      uniform vec3 uGold;
+      varying vec2 vLocalPos;
+
+      void main() {
+        // Off at rest; activates only when hologram logo appears
+        float activeMask = smoothstep(0.10, 0.70, uReveal);
+        if (activeMask <= 0.001) discard;
+
+        // Angle around perimeter (-PI to PI -> 0.0 to 1.0)
+        float angle = atan(vLocalPos.y, vLocalPos.x) / 6.2831853 + 0.5;
+
+        // Dual opposing energy arcs using integrated phase (smooth deceleration on mouse leave)
+        float arc1 = fract(angle - uPhase);
+        float arc2 = fract(angle - uPhase + 0.5);
+
+        // Sharp bright leading head with smooth extended plasma tail
+        float charge1 = pow(arc1, 3.5);
+        float charge2 = pow(arc2, 3.5);
+
+        // High-frequency electrical jitter
+        float flicker = 0.88 + 0.12 * sin(uTime * 34.0 + angle * 40.0);
+
+        // Blend main brand colors (Electric Cyan + Speed Gold)
+        vec3 baseCol = mix(uCyan, uGold, 0.5 + 0.5 * sin(angle * 6.2831853 + uTime * 3.0));
+        vec3 col = baseCol * 0.45
+                 + uCyan * charge1 * 2.1
+                 + uGold * charge2 * 2.1
+                 + vec3(1.0) * pow(max(charge1, charge2), 3.0) * 0.85;
+
+        float alpha = clamp((0.40 + max(charge1, charge2) * 0.75) * flicker * activeMask, 0.0, 1.0);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+
+  const overchargeBorder = new THREE.Mesh(overchargeGeo, overchargeMat);
+  overchargeBorder.position.z = -0.115;
+  chipMaster.add(overchargeBorder);
+
   // ------------------------------------------------------------------------
   // 4. RECESSED SILICON DIE & EMBOSSED 3D ADI LOGO (Inside Chip Cavity)
   // ------------------------------------------------------------------------
@@ -1131,6 +1205,8 @@ function initHighResMicrochipScene() {
   let currentReveal = 0.0;
   let currentScroll = 0.0;
   let lastMouseTime = performance.now();
+  let overchargePhase = 0.0;
+  let currentBorderSpeed = 0.0;
   const hudHoloEl = document.getElementById('hud-holo-status');
   const heroContentEl = document.querySelector('.hero-content');
   let hudActiveState = false;
@@ -1153,6 +1229,9 @@ function initHighResMicrochipScene() {
     lastMouseTime = performance.now();
   }
   window.addEventListener('mousemove', onMouseMove, { passive: true });
+  document.addEventListener('mouseleave', () => {
+    targetReveal = 0.0;
+  }, { passive: true });
 
   function onWindowResize() {
     width = hero.clientWidth || window.innerWidth;
@@ -1224,6 +1303,15 @@ function initHighResMicrochipScene() {
     standbySeamMat.opacity = (1.0 - lidEase * 0.7) * 0.62 * standbyBreath;
     standbyUnderglow.intensity = 1.25 * standbyBreath + holoEase * 1.6;
     pwrLedMat.emissiveIntensity = 1.6 + 1.4 * (0.5 + 0.5 * Math.sin(elapsed * 3.2));
+
+    // Overcharging cyan/gold border shader update (spins up fast, decelerates smoothly when mouse leaves/idle)
+    const targetBorderSpeed = (targetReveal > 0.1) ? 2.8 : 0.0;
+    const borderSpeedRate = (targetBorderSpeed > currentBorderSpeed) ? 5.5 : 1.6;
+    currentBorderSpeed += (targetBorderSpeed - currentBorderSpeed) * (1 - Math.exp(-borderSpeedRate * dt));
+    overchargePhase = (overchargePhase + dt * currentBorderSpeed) % 1000.0;
+    overchargeUniforms.uTime.value = elapsed;
+    overchargeUniforms.uPhase.value = overchargePhase;
+    overchargeUniforms.uReveal.value = holoEase;
 
     // 2. Hologram Projection Beam, Emitter Ring & Floating 3D ADI Logo Pop-Up
     beamUniforms.uTime.value = elapsed;
