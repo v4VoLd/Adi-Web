@@ -507,10 +507,15 @@ body {
 
 .hero-subtitle {
   font-size: clamp(1.1rem, 2.2vw, 1.45rem);
-  color: var(--text-secondary);
+  color: #FFFFFF;
   margin-bottom: 2.0rem;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.2px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.hero-subtitle .dim {
+  color: rgba(0, 240, 255, 0.85);
 }
 
 .dim {
@@ -2317,6 +2322,22 @@ body {
 #hud-holo-status.active {
   color: #00F0FF;
   text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+}
+
+/* Smoothly fade hero headline & subtitle during active 3D hologram reveal */
+.hero-content .hero-title,
+.hero-content .hero-subtitle {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-content.holo-reveal-active .hero-title,
+.hero-content.holo-reveal-active .hero-subtitle {
+  opacity: 0 !important;
+  transform: translateY(-10px) scale(0.97);
+  filter: blur(4px);
+  pointer-events: none;
 }
 
 @keyframes hudPulse {

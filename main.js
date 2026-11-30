@@ -559,6 +559,197 @@ function initHighResMicrochipScene() {
   }
 
   // ------------------------------------------------------------------------
+  // 3B. SLIM CARBON CARRIER PAD, 64 GOLD SOLDER PADS, SMDs & CAD EDGE PULSE
+  // ------------------------------------------------------------------------
+  function createCarrierPcbTexture() {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 1024;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#070b12';
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    // Subtle carbon micro-weave
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
+    for (let y = 0; y < 1024; y += 8) {
+      for (let x = (y % 16 === 0 ? 0 : 4); x < 1024; x += 8) {
+        ctx.fillRect(x, y, 4, 4);
+      }
+    }
+
+    // Subtle gold/cyan micro-traces fanning out from pin footprint
+    ctx.lineWidth = 2;
+    const padCenter = 512;
+    for (let i = 0; i < 16; i++) {
+      const t = -255 + i * 34;
+      ctx.strokeStyle = (i % 4 === 0) ? 'rgba(255, 195, 45, 0.32)' : 'rgba(0, 225, 255, 0.25)';
+      // Right fan-out
+      ctx.beginPath();
+      ctx.moveTo(padCenter + 245, padCenter + t);
+      ctx.lineTo(padCenter + 315, padCenter + t * 1.15);
+      ctx.stroke();
+      // Left fan-out
+      ctx.beginPath();
+      ctx.moveTo(padCenter - 245, padCenter + t);
+      ctx.lineTo(padCenter - 315, padCenter + t * 1.15);
+      ctx.stroke();
+      // Top fan-out
+      ctx.beginPath();
+      ctx.moveTo(padCenter + t, padCenter + 245);
+      ctx.lineTo(padCenter + t * 1.15, padCenter + 315);
+      ctx.stroke();
+      // Bottom fan-out
+      ctx.beginPath();
+      ctx.moveTo(padCenter + t, padCenter - 245);
+      ctx.lineTo(padCenter + t * 1.15, padCenter - 315);
+      ctx.stroke();
+    }
+
+    // Thin gold perimeter border line
+    ctx.strokeStyle = 'rgba(255, 195, 45, 0.35)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 24, 976, 976);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  const carrierSize = 3.16;
+  const carrierShape = createRoundedRectShape(carrierSize, carrierSize, 0.18);
+  const carrierGeo = new THREE.ExtrudeGeometry(carrierShape, {
+    depth: 0.045,
+    bevelEnabled: true,
+    bevelThickness: 0.018,
+    bevelSize: 0.018,
+    bevelSegments: 8,
+    curveSegments: 32
+  });
+  carrierGeo.center();
+
+  const carrierMat = new THREE.MeshPhysicalMaterial({
+    map: createCarrierPcbTexture(),
+    color: 0x101620,
+    metalness: 0.35,
+    roughness: 0.38,
+    clearcoat: 0.45,
+    clearcoatRoughness: 0.28,
+    envMapIntensity: 1.2
+  });
+  const carrierMesh = new THREE.Mesh(carrierGeo, carrierMat);
+  carrierMesh.position.z = -0.155;
+  chipMaster.add(carrierMesh);
+
+  // 64 Gold Solder Pads directly under the gull-wing pin feet
+  const solderPadGeo = new THREE.BoxGeometry(0.14, 0.044, 0.010);
+  const solderPadMat = new THREE.MeshStandardMaterial({
+    color: 0xffd24a,
+    metalness: 0.98,
+    roughness: 0.16,
+    envMapIntensity: 1.6
+  });
+  const footDist = edgeOffset + 0.29;
+  for (let i = 0; i < pinsPerSide; i++) {
+    const offset = -pinSpan / 2 + i * pinStep;
+    const padR = new THREE.Mesh(solderPadGeo, solderPadMat);
+    padR.position.set(footDist, offset, -0.112);
+    const padL = new THREE.Mesh(solderPadGeo, solderPadMat);
+    padL.position.set(-footDist, offset, -0.112);
+    const padT = new THREE.Mesh(solderPadGeo, solderPadMat);
+    padT.rotation.z = Math.PI / 2;
+    padT.position.set(offset, footDist, -0.112);
+    const padB = new THREE.Mesh(solderPadGeo, solderPadMat);
+    padB.rotation.z = Math.PI / 2;
+    padB.position.set(offset, -footDist, -0.112);
+    pinGroup.add(padR, padL, padT, padB);
+  }
+
+  // 8 Micro SMD Decoupling Capacitors & 4 Corner Titanium Hex Standoffs
+  const smdBodyGeo = new THREE.BoxGeometry(0.09, 0.05, 0.04);
+  const smdBodyMat = new THREE.MeshStandardMaterial({ color: 0x8b6b3e, metalness: 0.2, roughness: 0.4 });
+  const smdCapGeo = new THREE.BoxGeometry(0.022, 0.052, 0.042);
+  const smdCapMat = new THREE.MeshStandardMaterial({ color: 0xd9e2ec, metalness: 0.95, roughness: 0.15 });
+
+  function addSmdCapacitor(x, y, rotZ) {
+    const g = new THREE.Group();
+    const b = new THREE.Mesh(smdBodyGeo, smdBodyMat);
+    const c1 = new THREE.Mesh(smdCapGeo, smdCapMat);
+    c1.position.x = -0.042;
+    const c2 = new THREE.Mesh(smdCapGeo, smdCapMat);
+    c2.position.x = 0.042;
+    g.add(b, c1, c2);
+    g.position.set(x, y, -0.095);
+    g.rotation.z = rotZ;
+    chipMaster.add(g);
+  }
+
+  [
+    [-1.18, 1.18, 0], [-1.32, 1.04, Math.PI / 2],
+    [1.18, 1.18, 0], [1.32, 1.04, Math.PI / 2],
+    [-1.18, -1.18, 0], [-1.32, -1.04, Math.PI / 2],
+    [1.18, -1.18, 0], [1.32, -1.04, Math.PI / 2]
+  ].forEach(([x, y, rz]) => addSmdCapacitor(x, y, rz));
+
+  const standoffGeo = new THREE.CylinderGeometry(0.075, 0.075, 0.05, 6);
+  standoffGeo.rotateX(Math.PI / 2);
+  const standoffMat = new THREE.MeshStandardMaterial({
+    color: 0xd4af37,
+    metalness: 0.96,
+    roughness: 0.18,
+    envMapIntensity: 1.6
+  });
+  [[-1.36, 1.36], [1.36, 1.36], [-1.36, -1.36], [1.36, -1.36]].forEach(([x, y]) => {
+    const bolt = new THREE.Mesh(standoffGeo, standoffMat);
+    bolt.position.set(x, y, -0.092);
+    chipMaster.add(bolt);
+  });
+
+  // Subtle CAD Wireframe Edge Pulse (flashes briefly during hologram activation)
+  const cadEdgesGeo = new THREE.EdgesGeometry(bodyGeo, 24);
+  const cadEdgesMat = new THREE.LineBasicMaterial({
+    color: 0x00f0ff,
+    transparent: true,
+    opacity: 0.0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const cadEdgesMesh = new THREE.LineSegments(cadEdgesGeo, cadEdgesMat);
+  cadEdgesMesh.scale.set(1.004, 1.004, 1.004);
+  chipMaster.add(cadEdgesMesh);
+
+  // 3C. POWERED-ON STANDBY HIGHLIGHT (Hairline Seam LED, Underglow & PWR Dot)
+  // Soft cyan/gold underglow illuminating the carrier pad & 64 gold pins at rest
+  const standbyUnderglow = new THREE.PointLight(0x00e5ff, 1.35, 3.8);
+  standbyUnderglow.position.set(0, 0, -0.02);
+  chipMaster.add(standbyUnderglow);
+
+  // Razor-thin breathing cyan hairline seam around the titanium IHS lid
+  const seamLinePts = createRoundedRectShape(1.60, 1.60, 0.085).getPoints(64);
+  const seamLineGeo = new THREE.BufferGeometry().setFromPoints(
+    seamLinePts.map(p => new THREE.Vector3(p.x, p.y, 0.132))
+  );
+  const standbySeamMat = new THREE.LineBasicMaterial({
+    color: 0x00f0ff,
+    transparent: true,
+    opacity: 0.55,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const standbySeamLine = new THREE.LineLoop(seamLineGeo, standbySeamMat);
+  chipMaster.add(standbySeamLine);
+
+  // Tiny pulsing corner PWR micro-LED on the carrier board
+  const pwrLedGeo = new THREE.SphereGeometry(0.032, 16, 16);
+  const pwrLedMat = new THREE.MeshStandardMaterial({
+    color: 0x00ffaa,
+    emissive: 0x00ffaa,
+    emissiveIntensity: 2.2,
+    roughness: 0.2
+  });
+  const pwrLed = new THREE.Mesh(pwrLedGeo, pwrLedMat);
+  pwrLed.position.set(-1.12, -1.32, -0.095);
+  chipMaster.add(pwrLed);
+
+  // ------------------------------------------------------------------------
   // 4. RECESSED SILICON DIE & EMBOSSED 3D ADI LOGO (Inside Chip Cavity)
   // ------------------------------------------------------------------------
   const cavitySize = 1.62;
@@ -891,8 +1082,27 @@ function initHighResMicrochipScene() {
   });
   lidGeo.center();
 
+  function createBrushedNormalTexture() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgb(128, 128, 255)';
+    ctx.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 2) {
+      const ny = 116 + Math.floor(Math.random() * 24);
+      ctx.fillStyle = `rgb(128, ${ny}, 255)`;
+      ctx.fillRect(0, y, 512, 1);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+
   const lidMat = new THREE.MeshPhysicalMaterial({
     map: createBrushedTitaniumLidTexture(),
+    normalMap: createBrushedNormalTexture(),
+    normalScale: new THREE.Vector2(0.45, 0.45),
     color: 0xffffff,
     metalness: 0.92,
     roughness: 0.24,
@@ -922,6 +1132,7 @@ function initHighResMicrochipScene() {
   let currentScroll = 0.0;
   let lastMouseTime = performance.now();
   const hudHoloEl = document.getElementById('hud-holo-status');
+  const heroContentEl = document.querySelector('.hero-content');
   let hudActiveState = false;
 
   function onMouseMove(e) {
@@ -1005,6 +1216,15 @@ function initHighResMicrochipScene() {
     lidMesh.position.z = 0.145 + lidEase * 0.18;
     lidMesh.visible = lidMat.opacity > 0.06;
 
+    // Brief cyan CAD wireframe pulse right as the lid transitions open
+    cadEdgesMat.opacity = Math.sin(holoEase * Math.PI) * 0.42;
+
+    // Powered-on standby breathing highlight (hairline seam, underglow & PWR LED)
+    const standbyBreath = 0.72 + 0.28 * Math.sin(elapsed * 2.2);
+    standbySeamMat.opacity = (1.0 - lidEase * 0.7) * 0.62 * standbyBreath;
+    standbyUnderglow.intensity = 1.25 * standbyBreath + holoEase * 1.6;
+    pwrLedMat.emissiveIntensity = 1.6 + 1.4 * (0.5 + 0.5 * Math.sin(elapsed * 3.2));
+
     // 2. Hologram Projection Beam, Emitter Ring & Floating 3D ADI Logo Pop-Up
     beamUniforms.uTime.value = elapsed;
     beamUniforms.uReveal.value = holoEase;
@@ -1051,13 +1271,16 @@ function initHighResMicrochipScene() {
     binaryLayer2.uTime.value = elapsed;
     binaryLayer2.uReveal.value = holoEase;
 
-    // 3C. Sync HUD Holo Status indicator without DOM thrashing
-    if (hudHoloEl) {
-      const isNowActive = holoEase > 0.35;
-      if (isNowActive !== hudActiveState) {
-        hudActiveState = isNowActive;
+    // 3C. Sync HUD Holo Status & fade overlapping hero headline during reveal
+    const isNowActive = holoEase > 0.35;
+    if (isNowActive !== hudActiveState) {
+      hudActiveState = isNowActive;
+      if (hudHoloEl) {
         hudHoloEl.textContent = isNowActive ? 'ACTIVE // LOCKED' : 'STANDBY';
         hudHoloEl.classList.toggle('active', isNowActive);
+      }
+      if (heroContentEl) {
+        heroContentEl.classList.toggle('holo-reveal-active', isNowActive);
       }
     }
 
