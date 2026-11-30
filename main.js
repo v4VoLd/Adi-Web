@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initAmbientBackground();
   initScrollHUD();
-  initEcuProcessorScene();
+  initHighResMicrochipScene();
   initScrambleEffects();
   initStatCounters();
   initDiagnosticTerminal();
@@ -82,495 +82,958 @@ function initScrollHUD() {
 }
 
 /* ==========================================================================
-   3. 3D AUTOMOTIVE ECU MOTHERBOARD & TRICORE PROCESSOR SCENE
-   Concept A: High-tech ECU circuit board with Bosch TriCore processor chip.
-   On scroll down: The metallic heat-spreader lid de-lids/splits open,
-   and the client's ADI Performance logo pops up in 3D space with a glowing aura.
+   3. EXACT FRACTURED METALLIC HALO RING (From Reference Site)
+   70 3D faceted metallic titanium shards, depth-sorted, lighting,
+   streak dashes, floating dust particles & smooth mouse parallax.
    ========================================================================== */
-function initEcuProcessorScene() {
+// --------------------------------------------------------------------------
+// 3D SCULPTED FORGED-CARBON & CHAMPIONSHIP GOLD AUTOMOTIVE HOOD BADGE
+// Physical supercar emblem with extruded forged-carbon shield plate,
+// beveled gold rim, 3D normal-mapped embossed GT logo, and dynamic studio lighting
+// --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
+// 3D AUTOMOTIVE MICROCONTROLLER WITH MOUSE-DRIVEN LOGO REVEAL
+// Realistic Bosch / Infineon TriCore ECU Microcontroller with gold pins.
+// When user moves the mouse, the titanium heat-spreader lid mechanically slides open,
+// activating laser telemetry and revealing the illuminated 3D ADI Performance logo!
+// --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
+// HIGH-RESOLUTION 3D AUTOMOTIVE MICROCHIP WITH MOUSE-DRIVEN LOGO REVEAL
+// Compact, jewel-like LQFP-64 silicon microcontroller with:
+// - Procedural Studio Softbox PMREM Environment Map (raytraced-style PBR reflections)
+// - High-segment rounded & beveled ExtrudeGeometry (zero low-poly sharp edges)
+// - 64 authentic S-curved gull-wing 24K gold IC lead pins
+// - Interactive mouse tilt + optical sapphire lid reveal exposing the 3D ADI logo
+// --------------------------------------------------------------------------
+function initHighResMicrochipScene() {
   const canvas = document.getElementById('globe');
   if (!canvas || typeof THREE === 'undefined') return;
 
-  // --------------------------------------------------------------------------
-  // 1. PROCEDURAL 4K AUTOMOTIVE MOTHERBOARD PCB TEXTURE
-  // --------------------------------------------------------------------------
-  function createEcuPcbTexture() {
-    const W = 2048;
-    const H = 1536;
-    const cv = document.createElement('canvas');
-    cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d');
-    const cx = W / 2;
-    const cy = H / 2;
+  const hero = document.getElementById('hero') || document.body;
+  let width = hero.clientWidth || window.innerWidth;
+  let height = hero.clientHeight || window.innerHeight;
 
-    // Dark stealth matte carbon substrate
-    const bgGrad = ctx.createRadialGradient(cx, cy, 200, cx, cy, W * 0.7);
-    bgGrad.addColorStop(0, '#0c1017');
-    bgGrad.addColorStop(0.5, '#080b10');
-    bgGrad.addColorStop(1.0, '#040608');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, W, H);
+  const scene = new THREE.Scene();
 
-    // Micro-circuit dot matrix ground plane
-    ctx.fillStyle = 'rgba(0, 240, 255, 0.04)';
-    const dotSpacing = 32;
-    for (let x = 32; x < W; x += dotSpacing) {
-      for (let y = 32; y < H; y += dotSpacing) {
-        ctx.fillRect(x, y, 2.5, 2.5);
+  const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+  camera.position.set(0, 0, 8.5);
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    antialias: true,
+    alpha: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.25;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+
+  // ------------------------------------------------------------------------
+  // 1. PROCEDURAL STUDIO SOFTBOX ENVIRONMENT MAP (PMREM)
+  // Gives all metals, gold gull-wing pins, and bevels true studio reflections
+  // ------------------------------------------------------------------------
+  const pmremGenerator = new THREE.PMREMGenerator(renderer);
+  pmremGenerator.compileEquirectangularShader();
+
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x030712);
+
+  // Overhead cool-white studio softbox
+  const softboxTop = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 8),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+  );
+  softboxTop.position.set(0, 8, 2);
+  softboxTop.rotation.x = Math.PI / 2;
+  envScene.add(softboxTop);
+
+  // Left electric cyan rim strip
+  const stripCyan = new THREE.Mesh(
+    new THREE.PlaneGeometry(3, 12),
+    new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide })
+  );
+  stripCyan.position.set(-9, 2, 3);
+  stripCyan.rotation.y = Math.PI / 2;
+  envScene.add(stripCyan);
+
+  // Right warm motorsport gold rim strip
+  const stripGold = new THREE.Mesh(
+    new THREE.PlaneGeometry(3, 12),
+    new THREE.MeshBasicMaterial({ color: 0xffc830, side: THREE.DoubleSide })
+  );
+  stripGold.position.set(9, -1, 3);
+  stripGold.rotation.y = -Math.PI / 2;
+  envScene.add(stripGold);
+
+  // Front subtle fill card
+  const fillCard = new THREE.Mesh(
+    new THREE.PlaneGeometry(10, 6),
+    new THREE.MeshBasicMaterial({ color: 0x1e3048, side: THREE.DoubleSide })
+  );
+  fillCard.position.set(0, -6, 8);
+  fillCard.lookAt(0, 0, 0);
+  envScene.add(fillCard);
+
+  const envRT = pmremGenerator.fromScene(envScene, 0.04);
+  scene.environment = envRT.texture;
+  pmremGenerator.dispose();
+
+  // --- DIRECT STUDIO LIGHTS ---
+  const ambientLight = new THREE.AmbientLight(0x0c1628, 0.9);
+  scene.add(ambientLight);
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+  keyLight.position.set(4, 6, 7);
+  scene.add(keyLight);
+
+  const rimCyanLight = new THREE.PointLight(0x00f0ff, 2.5, 12);
+  rimCyanLight.position.set(-3.5, 2.5, 3);
+  scene.add(rimCyanLight);
+
+  const rimGoldLight = new THREE.PointLight(0xffb800, 2.5, 12);
+  rimGoldLight.position.set(3.5, -2.5, 3);
+  scene.add(rimGoldLight);
+
+  // Mouse-tracked studio glint light
+  const mouseGlintLight = new THREE.PointLight(0xffffff, 1.8, 7);
+  mouseGlintLight.position.set(0, 0, 3.2);
+  scene.add(mouseGlintLight);
+
+  // Internal silicon core illumination (flares on mouse reveal)
+  const coreRevealLight = new THREE.PointLight(0x00f0ff, 0.5, 5);
+  coreRevealLight.position.set(0, 0, 0.6);
+
+  // ------------------------------------------------------------------------
+  // HELPER: ROUNDED RECTANGLE SHAPE FOR HIGH-RES EXTRUSION
+  // ------------------------------------------------------------------------
+  function createRoundedRectShape(w, h, r) {
+    const shape = new THREE.Shape();
+    const x = -w / 2;
+    const y = -h / 2;
+    shape.moveTo(x + r, y);
+    shape.lineTo(x + w - r, y);
+    shape.quadraticCurveTo(x + w, y, x + w, y + r);
+    shape.lineTo(x + w, y + h - r);
+    shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    shape.lineTo(x + r, y + h);
+    shape.quadraticCurveTo(x, y + h, x, y + h - r);
+    shape.lineTo(x, y + r);
+    shape.quadraticCurveTo(x, y, x + r, y);
+    return shape;
+  }
+
+  // ------------------------------------------------------------------------
+  // 1A. SOFT STUDIO BACKLIGHT & DARK PERSPECTIVE FLOOR GRID (At Rest Depth)
+  // ------------------------------------------------------------------------
+  function createStudioBacklightTexture() {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 1024;
+    const ctx = c.getContext('2d');
+
+    // Deep navy-cyan studio softbox halo behind the chip
+    const grad = ctx.createRadialGradient(512, 512, 40, 512, 512, 500);
+    grad.addColorStop(0.0, 'rgba(0, 175, 240, 0.34)');
+    grad.addColorStop(0.32, 'rgba(14, 55, 115, 0.24)');
+    grad.addColorStop(0.68, 'rgba(6, 22, 48, 0.12)');
+    grad.addColorStop(1.0, 'rgba(2, 7, 18, 0.0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    // Subtle warm motorsport gold rim accent glow on lower-right
+    const goldGrad = ctx.createRadialGradient(640, 580, 10, 640, 580, 280);
+    goldGrad.addColorStop(0.0, 'rgba(255, 185, 45, 0.14)');
+    goldGrad.addColorStop(1.0, 'rgba(255, 185, 45, 0.0)');
+    ctx.fillStyle = goldGrad;
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    return new THREE.CanvasTexture(c);
+  }
+
+  const studioBacklightMat = new THREE.MeshBasicMaterial({
+    map: createStudioBacklightTexture(),
+    transparent: true,
+    opacity: 0.90,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const studioBacklight = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 7.8), studioBacklightMat);
+  studioBacklight.position.set(0, 0.1, -2.0);
+  scene.add(studioBacklight);
+
+  // Dark Architectural Perspective Floor Grid beneath the floating chip
+  function createFloorGridTexture() {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 1024;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, 1024, 1024);
+
+    const step = 64;
+    for (let i = 0; i <= 1024; i += step) {
+      const isMajor = (i % 256 === 0);
+      ctx.strokeStyle = isMajor ? 'rgba(255, 195, 50, 0.16)' : 'rgba(0, 215, 255, 0.20)';
+      ctx.lineWidth = isMajor ? 2.5 : 1.2;
+
+      ctx.beginPath();
+      ctx.moveTo(i, 0); ctx.lineTo(i, 1024);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0, i); ctx.lineTo(1024, i);
+      ctx.stroke();
+    }
+
+    // Radial vignette mask so grid fades seamlessly into dark studio horizon
+    ctx.globalCompositeOperation = 'destination-in';
+    const mask = ctx.createRadialGradient(512, 512, 80, 512, 512, 512);
+    mask.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+    mask.addColorStop(0.55, 'rgba(255, 255, 255, 0.55)');
+    mask.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+    ctx.fillStyle = mask;
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  const studioGridMat = new THREE.MeshBasicMaterial({
+    map: createFloorGridTexture(),
+    transparent: true,
+    opacity: 0.72,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+  const studioGrid = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), studioGridMat);
+  studioGrid.rotation.x = -Math.PI / 2 + 0.16;
+  studioGrid.position.set(0, -1.65, -1.2);
+  scene.add(studioGrid);
+
+  // Soft radial floor reflection pool right beneath the chip
+  const floorPoolMat = new THREE.MeshBasicMaterial({
+    map: createStudioBacklightTexture(),
+    transparent: true,
+    opacity: 0.38,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+  const floorPool = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 5.5), floorPoolMat);
+  floorPool.rotation.x = -Math.PI / 2 + 0.16;
+  floorPool.position.set(0, -1.62, 0.0);
+  scene.add(floorPool);
+
+  // ------------------------------------------------------------------------
+  // 1B. DEEP-DEPTH 3D BINARY DATA STREAMS (Subtle ECU Firmware Backdrop)
+  // ------------------------------------------------------------------------
+  function createBinaryStreamTexture(seedOffset) {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 1024;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, 1024, 1024);
+
+    ctx.font = 'bold 20px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+
+    const cols = 32;
+    const rows = 36;
+    const colW = 1024 / cols;
+    const rowH = 1024 / rows;
+
+    for (let col = 0; col < cols; col++) {
+      // Leave slight breathing room or varied column density
+      const colActive = ((col + seedOffset) % 3 !== 0);
+      const isGoldCol = ((col + seedOffset) % 7 === 0);
+
+      for (let row = 0; row < rows; row++) {
+        if (!colActive && (row % 2 === 0)) continue;
+        const bit = ((col * 17 + row * 31 + seedOffset * 13) % 2 === 0) ? '1' : '0';
+        const fade = 0.20 + 0.80 * Math.abs(Math.sin((row + col * 0.7 + seedOffset) * 0.45));
+
+        if (isGoldCol) {
+          ctx.fillStyle = `rgba(255, 195, 45, ${(fade * 0.55).toFixed(2)})`;
+        } else {
+          ctx.fillStyle = `rgba(0, 235, 255, ${(fade * 0.65).toFixed(2)})`;
+        }
+        ctx.fillText(bit, col * colW + colW * 0.5, row * rowH + rowH * 0.7);
       }
     }
 
-    // Outer copper ground isolation barrier border
-    ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
-    ctx.lineWidth = 6;
-    ctx.strokeRect(40, 40, W - 80, H - 80);
-
-    ctx.strokeStyle = 'rgba(0, 240, 255, 0.25)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(55, 55, W - 110, H - 110);
-
-    // Center socket boundary marker
-    const sockSize = 560;
-    ctx.strokeStyle = 'rgba(255, 208, 0, 0.5)';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(cx - sockSize / 2, cy - sockSize / 2, sockSize, sockSize);
-
-    // High-speed parallel bus traces fanning out from socket
-    function drawBusLine(startX, startY, midX, midY, endX, endY, color, width) {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(startX, startY);
-      ctx.lineTo(midX, midY);
-      ctx.lineTo(endX, endY);
-      ctx.stroke();
-
-      // Via test point at end
-      ctx.fillStyle = '#FFD000';
-      ctx.beginPath();
-      ctx.arc(endX, endY, 6, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#080b10';
-      ctx.beginPath();
-      ctx.arc(endX, endY, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Bus clusters (Left & Right)
-    for (let i = -6; i <= 6; i++) {
-      const yOff = i * 36;
-      // Left Bus lines (Gold & Cyan)
-      const colorL = (i % 2 === 0) ? 'rgba(255, 208, 0, 0.65)' : 'rgba(0, 240, 255, 0.55)';
-      drawBusLine(cx - sockSize / 2, cy + yOff, cx - sockSize / 2 - 180, cy + yOff * 1.3, 120, cy + yOff * 1.6, colorL, 3);
-
-      // Right Bus lines
-      const colorR = (i % 2 === 0) ? 'rgba(0, 240, 255, 0.65)' : 'rgba(255, 208, 0, 0.55)';
-      drawBusLine(cx + sockSize / 2, cy + yOff, cx + sockSize / 2 + 180, cy + yOff * 1.3, W - 120, cy + yOff * 1.6, colorR, 3);
-    }
-
-    // Top & Bottom vertical high-speed differential pairs
-    for (let j = -7; j <= 7; j++) {
-      const xOff = j * 32;
-      const colorT = (j % 3 === 0) ? 'rgba(255, 208, 0, 0.7)' : 'rgba(0, 240, 255, 0.5)';
-      drawBusLine(cx + xOff, cy - sockSize / 2, cx + xOff * 1.2, cy - sockSize / 2 - 160, cx + xOff * 1.5, 120, colorT, 3);
-      drawBusLine(cx + xOff, cy + sockSize / 2, cx + xOff * 1.2, cy + sockSize / 2 + 160, cx + xOff * 1.5, H - 120, colorT, 3);
-    }
-
-    // Automotive Engineering Silkscreen Markings
-    ctx.font = 'bold 26px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-    ctx.letterSpacing = '3px';
-    ctx.fillText('BOSCH MG1CS024 // TRICORE SAK-TC297TX 300MHz', 90, 100);
-
-    ctx.font = '19px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(0, 240, 255, 0.70)';
-    ctx.fillText('ISO 14229 UDS CAN-FD SECURITY LAYER [SEED/KEY LOCKED]', 90, 135);
-    ctx.fillText('SECURITY FLASH CHECKSUM: 0x8F44A9B2 [VERIFIED]', 90, 165);
-
-    ctx.font = 'bold 22px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(255, 208, 0, 0.85)';
-    ctx.fillText('ADI PERFORMANCE AUTOMOTIVE ENGINEERING', W - 620, 100);
-    ctx.font = '18px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-    ctx.fillText('STAGE 3 CALIBRATION BOARD // AWD DYNO READY', W - 620, 135);
-    ctx.fillText('PINOUT: KL30 (+12V) | KL31 (GND) | CAN_H | CAN_L', W - 620, 165);
-
-    // Bottom telemetry status
-    ctx.font = 'bold 20px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(0, 240, 255, 0.8)';
-    ctx.fillText('HPFP RAIL: 350 BAR | WASTEGATE PWM: 88% | AFR TARGET: 11.8', 90, H - 90);
-    ctx.fillText('ZF 8HP76 CLUTCH PRESSURE: 21 BAR (MAX 1,100 NM)', W - 680, H - 90);
-
-    return new THREE.CanvasTexture(cv);
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    return tex;
   }
 
-  // --------------------------------------------------------------------------
-  // 2. PROCEDURAL HEAT-SPREADER LID TEXTURES (LEFT & RIGHT WINGS)
-  // --------------------------------------------------------------------------
-  function createLidTexture(side) {
-    const S = 1024;
-    const cv = document.createElement('canvas');
-    cv.width = S; cv.height = S;
-    const ctx = cv.getContext('2d');
+  const bgBinaryGroup = new THREE.Group();
+  scene.add(bgBinaryGroup);
 
-    // Brushed dark titanium metal
-    const grad = ctx.createLinearGradient(0, 0, S, S);
-    grad.addColorStop(0, '#2d333e');
-    grad.addColorStop(0.5, '#20252e');
-    grad.addColorStop(1, '#181c24');
+  function createBinaryLayer(zPos, planeW, planeH, speed, seed, baseOpacity) {
+    const tex = createBinaryStreamTexture(seed);
+    const uniforms = {
+      uMap: { value: tex },
+      uTime: { value: 0.0 },
+      uSpeed: { value: speed },
+      uReveal: { value: 0.0 },
+      uBaseOpacity: { value: baseOpacity }
+    };
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms: uniforms,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uMap;
+        uniform float uTime;
+        uniform float uSpeed;
+        uniform float uReveal;
+        uniform float uBaseOpacity;
+        varying vec2 vUv;
+
+        void main() {
+          vec2 scrollUv = vec2(vUv.x * 1.4, fract(vUv.y + uTime * uSpeed));
+          vec4 tex = texture2D(uMap, scrollUv);
+
+          // Radial edge fade + gentle center attenuation behind chip for crisp contrast
+          float dist = length(vUv - vec2(0.5));
+          float outerFade = smoothstep(0.55, 0.22, dist);
+          float centerSoften = 0.55 + 0.45 * smoothstep(0.05, 0.28, dist);
+
+          // Hidden at start (uReveal = 0); smoothly revealed only when hologram appears
+          float revealMask = smoothstep(0.12, 0.85, uReveal);
+          float alpha = tex.a * uBaseOpacity * outerFade * centerSoften * revealMask * 1.35;
+          gl_FragColor = vec4(tex.rgb, alpha);
+        }
+      `,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(planeW, planeH), mat);
+    mesh.position.z = zPos;
+    bgBinaryGroup.add(mesh);
+    return uniforms;
+  }
+
+  const binaryLayer1 = createBinaryLayer(-3.6, 15.0, 9.0, 0.032, 3, 0.24);
+  const binaryLayer2 = createBinaryLayer(-6.0, 20.0, 12.0, -0.020, 11, 0.16);
+
+  // MASTER CHIP GROUP (Compact, jewel-like scale)
+  const chipMaster = new THREE.Group();
+  scene.add(chipMaster);
+  chipMaster.add(coreRevealLight);
+
+  const isMobile = window.innerWidth < 768;
+  const baseChipY = isMobile ? 0.30 : 0.0;
+  chipMaster.position.set(0, baseChipY, 0);
+
+  // Angled 3/4 isometric 3D perspective (never facing flat at camera)
+  const baseTiltX = -0.78;
+  const baseTiltY = 0.42;
+  const baseTiltZ = -0.22;
+
+  // ------------------------------------------------------------------------
+  // 2. HIGH-RES SILICON EPOXY PACKAGE BODY (Smooth Chamfers & Micro-Grain)
+  // ------------------------------------------------------------------------
+  function createEpoxyGrainTexture() {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 1024;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0e131c';
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    // Fine matte molded IC grain
+    const imgData = ctx.getImageData(0, 0, 1024, 1024);
+    const data = imgData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const n = (Math.random() - 0.5) * 14;
+      data[i] = Math.max(0, Math.min(255, data[i] + n));
+      data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + n));
+      data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + n));
+    }
+    ctx.putImageData(imgData, 0, 0);
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+
+  const bodySize = 2.05; // Compact chip size
+  const bodyShape = createRoundedRectShape(bodySize, bodySize, 0.14);
+  const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
+    depth: 0.14,
+    bevelEnabled: true,
+    bevelThickness: 0.045,
+    bevelSize: 0.045,
+    bevelSegments: 10,
+    curveSegments: 32
+  });
+  bodyGeo.center();
+
+  const epoxyTex = createEpoxyGrainTexture();
+  const bodyMat = new THREE.MeshPhysicalMaterial({
+    map: epoxyTex,
+    color: 0x101622,
+    metalness: 0.18,
+    roughness: 0.45,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.35,
+    envMapIntensity: 1.2
+  });
+  const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+  chipMaster.add(bodyMesh);
+
+  // Subtle recessed Pin-1 Orientation Dimple (bottom-left corner)
+  const dimpleGeo = new THREE.CylinderGeometry(0.06, 0.045, 0.02, 32);
+  dimpleGeo.rotateX(Math.PI / 2);
+  const dimpleMat = new THREE.MeshStandardMaterial({
+    color: 0x060a10,
+    metalness: 0.4,
+    roughness: 0.6
+  });
+  const dimpleMesh = new THREE.Mesh(dimpleGeo, dimpleMat);
+  dimpleMesh.position.set(-bodySize * 0.38, -bodySize * 0.38, 0.11);
+  chipMaster.add(dimpleMesh);
+
+  // ------------------------------------------------------------------------
+  // 3. 64 AUTHENTIC S-CURVED GULL-WING 24K GOLD IC LEAD PINS
+  // ------------------------------------------------------------------------
+  // Build true S-curved gull-wing side profile
+  const pinCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.0, 0.0, 0.02),
+    new THREE.Vector3(0.10, 0.0, 0.02),
+    new THREE.Vector3(0.18, 0.0, -0.05),
+    new THREE.Vector3(0.24, 0.0, -0.10),
+    new THREE.Vector3(0.34, 0.0, -0.10)
+  ]);
+
+  const pinGeo = new THREE.TubeGeometry(pinCurve, 24, 0.020, 12, false);
+  const pinMat = new THREE.MeshStandardMaterial({
+    color: 0xffd24a,
+    metalness: 1.0,
+    roughness: 0.14,
+    envMapIntensity: 1.8
+  });
+
+  const pinsPerSide = 16;
+  const pinSpan = bodySize * 0.80;
+  const pinStep = pinSpan / (pinsPerSide - 1);
+  const edgeOffset = bodySize / 2 + 0.02;
+
+  const pinGroup = new THREE.Group();
+  chipMaster.add(pinGroup);
+
+  for (let i = 0; i < pinsPerSide; i++) {
+    const offset = -pinSpan / 2 + i * pinStep;
+
+    // Right side
+    const pR = new THREE.Mesh(pinGeo, pinMat);
+    pR.position.set(edgeOffset, offset, 0);
+    pinGroup.add(pR);
+
+    // Left side
+    const pL = new THREE.Mesh(pinGeo, pinMat);
+    pL.rotation.z = Math.PI;
+    pL.position.set(-edgeOffset, offset, 0);
+    pinGroup.add(pL);
+
+    // Top side
+    const pT = new THREE.Mesh(pinGeo, pinMat);
+    pT.rotation.z = Math.PI / 2;
+    pT.position.set(offset, edgeOffset, 0);
+    pinGroup.add(pT);
+
+    // Bottom side
+    const pB = new THREE.Mesh(pinGeo, pinMat);
+    pB.rotation.z = -Math.PI / 2;
+    pB.position.set(offset, -edgeOffset, 0);
+    pinGroup.add(pB);
+  }
+
+  // ------------------------------------------------------------------------
+  // 4. RECESSED SILICON DIE & EMBOSSED 3D ADI LOGO (Inside Chip Cavity)
+  // ------------------------------------------------------------------------
+  const cavitySize = 1.62;
+  const cavityShape = createRoundedRectShape(cavitySize, cavitySize, 0.09);
+
+  // Gold Cavity Frame Bezel
+  const bezelGeo = new THREE.ExtrudeGeometry(cavityShape, {
+    depth: 0.02,
+    bevelEnabled: true,
+    bevelThickness: 0.015,
+    bevelSize: 0.015,
+    bevelSegments: 6,
+    curveSegments: 24
+  });
+  bezelGeo.center();
+  const bezelMat = new THREE.MeshStandardMaterial({
+    color: 0xd4af37,
+    metalness: 0.96,
+    roughness: 0.16,
+    envMapIntensity: 1.5
+  });
+  const bezelMesh = new THREE.Mesh(bezelGeo, bezelMat);
+  bezelMesh.position.z = 0.105;
+  chipMaster.add(bezelMesh);
+
+  // Iridescent Dark Silicon Die Floor
+  function createDieFloorTexture() {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 1024;
+    const ctx = c.getContext('2d');
+
+    const grad = ctx.createRadialGradient(512, 512, 40, 512, 512, 650);
+    grad.addColorStop(0, '#09223a');
+    grad.addColorStop(0.55, '#04101e');
+    grad.addColorStop(1, '#02060e');
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, S, S);
+    ctx.fillRect(0, 0, 1024, 1024);
 
-    // Horizontal micro-brush grain
-    for (let y = 0; y < S; y += 4) {
-      const alpha = Math.random() * 0.08 + 0.02;
-      ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-      ctx.fillRect(0, y, S, 2);
+    // Fine wafer lithography micro-lines
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.18)';
+    ctx.lineWidth = 1.5;
+    for (let i = 64; i < 1024; i += 48) {
+      ctx.beginPath();
+      ctx.moveTo(i, 40); ctx.lineTo(i, 984);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(40, i); ctx.lineTo(984, i);
+      ctx.stroke();
     }
 
-    // Chamfered border bevel
-    ctx.strokeStyle = 'rgba(255, 208, 0, 0.55)';
-    ctx.lineWidth = 12;
-    ctx.strokeRect(20, 20, S - 40, S - 40);
-
-    ctx.strokeStyle = 'rgba(0, 240, 255, 0.45)';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(40, 40, S - 80, S - 80);
-
-    // Heat sink laser-cut cooling slots
-    ctx.fillStyle = 'rgba(8, 10, 14, 0.85)';
-    for (let y = 140; y < S - 200; y += 48) {
-      ctx.fillRect(80, y, S - 160, 16);
+    // Gold bond pads around die perimeter
+    ctx.fillStyle = 'rgba(255, 200, 50, 0.75)';
+    for (let i = 100; i <= 924; i += 68) {
+      ctx.fillRect(i - 8, 28, 16, 26);
+      ctx.fillRect(i - 8, 970, 16, 26);
+      ctx.fillRect(28, i - 8, 26, 16);
+      ctx.fillRect(970, i - 8, 26, 16);
     }
 
-    // Laser-etched typography
-    ctx.font = 'bold 38px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#FFFFFF';
-    ctx.textAlign = 'center';
-    if (side === 'left') {
-      ctx.fillText('ADI PERFORMANCE', S / 2, S - 120);
-      ctx.font = 'bold 24px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#FFD000';
-      ctx.fillText('BOSCH MG1 TRICORE', S / 2, S - 75);
-    } else {
-      ctx.fillText('STAGE 3 CALIBRATION', S / 2, S - 120);
-      ctx.font = 'bold 24px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#00F0FF';
-      ctx.fillText('64-BIT DUAL CORE DIE', S / 2, S - 75);
-    }
-
-    return new THREE.CanvasTexture(cv);
+    return new THREE.CanvasTexture(c);
   }
 
-  // --------------------------------------------------------------------------
-  // 3. THREE.JS SCENE SETUP
-  // --------------------------------------------------------------------------
-  const scene = new THREE.Scene();
-  scene.background = null;
-
-  const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.set(0, 0, 8.2);
-
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
-
-  // Studio Lighting
-  const ambientLight = new THREE.AmbientLight(0x182030, 2.2);
-  scene.add(ambientLight);
-
-  const keyLight = new THREE.DirectionalLight(0xffffff, 3.5);
-  keyLight.position.set(-4.5, 5.5, 4.5);
-  scene.add(keyLight);
-
-  const fillLight = new THREE.DirectionalLight(0x5a7090, 1.5);
-  fillLight.position.set(4.0, 3.5, 3.0);
-  scene.add(fillLight);
-
-  const yellowSpot = new THREE.SpotLight(0xffb800, 4.5, 8.0, Math.PI / 4, 0.45, 1.0);
-  yellowSpot.position.set(2.4, 3.0, 3.0);
-  scene.add(yellowSpot);
-
-  // --------------------------------------------------------------------------
-  // 4. 3D ECU MOTHERBOARD & PROCESSOR ASSEMBLY
-  // --------------------------------------------------------------------------
-  const baseEcuY = -0.06;
-  const ecuGroup = new THREE.Group();
-  ecuGroup.rotation.x = 0.44;
-  ecuGroup.rotation.y = -0.10;
-  ecuGroup.position.set(0, baseEcuY, 0);
-  scene.add(ecuGroup);
-
-  // A. Motherboard PCB
-  const pcbTex = createEcuPcbTexture();
-  pcbTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const pcbMat = new THREE.MeshStandardMaterial({
-    map: pcbTex,
-    roughness: 0.70,
-    metalness: 0.25,
-    transparent: true,
-    opacity: 0.96
+  const dieGeo = new THREE.PlaneGeometry(cavitySize * 0.94, cavitySize * 0.94);
+  const dieMat = new THREE.MeshPhysicalMaterial({
+    map: createDieFloorTexture(),
+    metalness: 0.88,
+    roughness: 0.15,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.08,
+    emissive: 0x001a2e,
+    emissiveIntensity: 0.4
   });
-  const pcbMesh = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.2, 0.08), pcbMat);
-  pcbMesh.position.set(0, 0, 0);
-  ecuGroup.add(pcbMesh);
-
-  // B. Corner Gold Mounting Screws & Washers
-  const screwGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.09, 16);
-  const screwMat = new THREE.MeshStandardMaterial({ color: 0xffd000, metalness: 0.95, roughness: 0.15 });
-  const screwOffsets = [
-    [-2.05, 1.45],
-    [2.05, 1.45],
-    [-2.05, -1.45],
-    [2.05, -1.45]
-  ];
-  screwOffsets.forEach(([sx, sy]) => {
-    const sMesh = new THREE.Mesh(screwGeo, screwMat);
-    sMesh.rotation.x = Math.PI / 2;
-    sMesh.position.set(sx, sy, 0.045);
-    ecuGroup.add(sMesh);
-  });
-
-  // C. Automotive Wiring Harness Gold Connector Pins
-  const pinGeo = new THREE.BoxGeometry(0.04, 0.14, 0.05);
-  const pinMat = new THREE.MeshStandardMaterial({ color: 0xffd000, metalness: 0.95, roughness: 0.15 });
-  for (let p = -18; p <= 18; p++) {
-    const px = p * 0.10;
-    // Bottom row pins
-    const bPin = new THREE.Mesh(pinGeo, pinMat);
-    bPin.position.set(px, -1.58, 0.04);
-    ecuGroup.add(bPin);
-
-    // Top row pins
-    const tPin = new THREE.Mesh(pinGeo, pinMat);
-    tPin.position.set(px, 1.58, 0.04);
-    ecuGroup.add(tPin);
-  }
-
-  // D. SMD Component Blocks (Capacitors, Inductors & Quartz Clock)
-  const capGeo = new THREE.BoxGeometry(0.12, 0.08, 0.06);
-  const capMat = new THREE.MeshStandardMaterial({ color: 0x242a34, roughness: 0.4, metalness: 0.6 });
-  const smdPositions = [
-    [-1.3, 0.7], [-1.3, 0.5], [-1.3, 0.3], [-1.3, -0.3], [-1.3, -0.5], [-1.3, -0.7],
-    [1.3, 0.7], [1.3, 0.5], [1.3, 0.3], [1.3, -0.3], [1.3, -0.5], [1.3, -0.7]
-  ];
-  smdPositions.forEach(([cx, cy]) => {
-    const cMesh = new THREE.Mesh(capGeo, capMat);
-    cMesh.position.set(cx, cy, 0.06);
-    ecuGroup.add(cMesh);
-  });
-
-  // Quartz Crystal Oscillator (Silver Can)
-  const oscGeo = new THREE.BoxGeometry(0.35, 0.18, 0.08);
-  const oscMat = new THREE.MeshStandardMaterial({ color: 0xdde4ee, metalness: 0.95, roughness: 0.1 });
-  const oscMesh = new THREE.Mesh(oscGeo, oscMat);
-  oscMesh.position.set(1.45, 0.0, 0.07);
-  ecuGroup.add(oscMesh);
-
-  // E. Central TriCore Processor BGA Socket
-  const socketGeo = new THREE.BoxGeometry(2.0, 2.0, 0.06);
-  const socketMat = new THREE.MeshStandardMaterial({ color: 0x141820, metalness: 0.8, roughness: 0.3 });
-  const socketMesh = new THREE.Mesh(socketGeo, socketMat);
-  socketMesh.position.set(0, 0, 0.06);
-  ecuGroup.add(socketMesh);
-
-  // Silicon Substrate Die
-  const dieGeo = new THREE.BoxGeometry(1.65, 1.65, 0.04);
-  const dieMat = new THREE.MeshStandardMaterial({ color: 0x05070a, roughness: 0.1, metalness: 0.95 });
   const dieMesh = new THREE.Mesh(dieGeo, dieMat);
-  dieMesh.position.set(0, 0, 0.09);
-  ecuGroup.add(dieMesh);
+  dieMesh.position.z = 0.125;
+  chipMaster.add(dieMesh);
 
-  // F. De-Lidding Metallic Heat-Spreader Wings (Left & Right halves)
-  const wingGeo = new THREE.BoxGeometry(0.78, 1.60, 0.06);
-  const leftLidMat = new THREE.MeshStandardMaterial({
-    map: createLidTexture('left'),
-    metalness: 0.85,
-    roughness: 0.30
-  });
-  const rightLidMat = new THREE.MeshStandardMaterial({
-    map: createLidTexture('right'),
-    metalness: 0.85,
-    roughness: 0.30
-  });
-
-  const leftWing = new THREE.Mesh(wingGeo, leftLidMat);
-  leftWing.position.set(-0.40, 0, 0.12);
-  ecuGroup.add(leftWing);
-
-  const rightWing = new THREE.Mesh(wingGeo, rightLidMat);
-  rightWing.position.set(0.40, 0, 0.12);
-  ecuGroup.add(rightWing);
-
-  // G. Holographic Client Logo Assembly (Pops Up on Scroll!)
-  const logoGroup = new THREE.Group();
-  logoGroup.position.set(0, 0, 0.08);
-  logoGroup.scale.set(0.65, 0.65, 0.65);
-  ecuGroup.add(logoGroup);
-
+  // OFFICIAL 3D ADI LOGO (Normal-mapped Metallic Relief inside the Die)
   const textureLoader = new THREE.TextureLoader();
   const logoTex = textureLoader.load('assets/logo.png');
-  logoTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  logoTex.generateMipmaps = true;
+  logoTex.minFilter = THREE.LinearMipmapLinearFilter;
+  logoTex.magFilter = THREE.LinearFilter;
+
+  const logoNormal = textureLoader.load('assets/logo_normal.png');
+  const logoMetal = textureLoader.load('assets/logo_metal.png');
+
+  const logoW = 1.38;
+  const logoH = logoW / (1024 / 594); // exact 1.724 aspect ratio
+  const logoGeo = new THREE.PlaneGeometry(logoW, logoH, 32, 32);
 
   const logoMat = new THREE.MeshStandardMaterial({
     map: logoTex,
+    normalMap: logoNormal,
+    normalScale: new THREE.Vector2(1.4, 1.4),
+    metalness: 0.15,
+    roughness: 0.25,
     transparent: true,
-    roughness: 0.20,
-    metalness: 0.40,
-    emissive: 0x00f0ff,
-    emissiveIntensity: 0.35,
+    opacity: 0.0,
+    alphaTest: 0.02,
+    emissiveMap: logoTex,
+    emissive: new THREE.Color(0xffffff),
+    emissiveIntensity: 1.15
+  });
+
+  // ------------------------------------------------------------------------
+  // 4B. VOLUMETRIC HOLOGRAM PROJECTION (Pops Up Above Chip on Mouse Move)
+  // ------------------------------------------------------------------------
+  const holoGroup = new THREE.Group();
+  chipMaster.add(holoGroup);
+
+  // Emitter Lens Ring inside the Die Cavity
+  const emitterGeo = new THREE.RingGeometry(0.42, 0.48, 64);
+  const emitterMat = new THREE.MeshBasicMaterial({
+    color: 0x00f0ff,
+    transparent: true,
+    opacity: 0.0,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
     depthWrite: false
   });
-  // 1024x594 aspect ratio -> 2.20 x 1.28
-  const logoGeo = new THREE.PlaneGeometry(2.20, 1.28);
-  const logoMesh = new THREE.Mesh(logoGeo, logoMat);
-  logoMesh.position.set(0, 0, 0.01);
-  logoGroup.add(logoMesh);
+  const emitterRing = new THREE.Mesh(emitterGeo, emitterMat);
+  emitterRing.position.z = 0.135;
+  holoGroup.add(emitterRing);
 
-  // Holographic Laser Crosshair Framing Reticle
-  const reticleMat = new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.75 });
-  const reticlePts = [
-    new THREE.Vector3(-1.15, 0.68, 0.02), new THREE.Vector3(-0.95, 0.68, 0.02),
-    new THREE.Vector3(-1.15, 0.68, 0.02), new THREE.Vector3(-1.15, 0.48, 0.02),
-    new THREE.Vector3(1.15, 0.68, 0.02), new THREE.Vector3(0.95, 0.68, 0.02),
-    new THREE.Vector3(1.15, 0.68, 0.02), new THREE.Vector3(1.15, 0.48, 0.02),
-    new THREE.Vector3(-1.15, -0.68, 0.02), new THREE.Vector3(-0.95, -0.68, 0.02),
-    new THREE.Vector3(-1.15, -0.68, 0.02), new THREE.Vector3(-1.15, -0.48, 0.02),
-    new THREE.Vector3(1.15, -0.68, 0.02), new THREE.Vector3(0.95, -0.68, 0.02),
-    new THREE.Vector3(1.15, -0.68, 0.02), new THREE.Vector3(1.15, -0.48, 0.02)
-  ];
-  const reticleGeo = new THREE.BufferGeometry().setFromPoints(reticlePts);
-  const reticleLines = new THREE.LineSegments(reticleGeo, reticleMat);
-  logoGroup.add(reticleLines);
+  // Volumetric Hologram Projection Cone (Projects perpendicular +Z out of chip)
+  const beamHeight = 1.25;
+  const beamGeo = new THREE.CylinderGeometry(1.10, 0.45, beamHeight, 64, 1, true);
+  beamGeo.rotateX(Math.PI / 2);
+  beamGeo.translate(0, 0, beamHeight / 2 + 0.13);
 
-  // Dynamic Neon Point Light that rises with the logo
-  const logoGlowLight = new THREE.PointLight(0x00f0ff, 3.2, 3.5);
-  logoGlowLight.position.set(0, 0, 0.35);
-  logoGroup.add(logoGlowLight);
+  const beamUniforms = {
+    uTime: { value: 0.0 },
+    uReveal: { value: 0.0 },
+    uColor: { value: new THREE.Color(0x00f0ff) }
+  };
 
-  // H. Dynamic Circuit Trace Data Pulses (40 particles flowing along buses)
-  const pulseCount = 36;
-  const pulseGeo = new THREE.BufferGeometry();
-  const pulsePositions = new Float32Array(pulseCount * 3);
-  const pulseSpeeds = new Float32Array(pulseCount);
-  const pulseOffsets = new Float32Array(pulseCount);
-
-  for (let i = 0; i < pulseCount; i++) {
-    pulsePositions[i * 3] = (Math.random() - 0.5) * 3.8;
-    pulsePositions[i * 3 + 1] = (Math.random() - 0.5) * 2.6;
-    pulsePositions[i * 3 + 2] = 0.065;
-    pulseSpeeds[i] = 0.4 + Math.random() * 0.8;
-    pulseOffsets[i] = Math.random() * Math.PI * 2;
-  }
-  pulseGeo.setAttribute('position', new THREE.BufferAttribute(pulsePositions, 3));
-
-  const pulseMat = new THREE.PointsMaterial({
-    color: 0x00f0ff,
-    size: 0.045,
+  const beamMat = new THREE.ShaderMaterial({
+    uniforms: beamUniforms,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uReveal;
+      uniform vec3 uColor;
+      varying vec2 vUv;
+      void main() {
+        // Vertical fade: bright at emitter base (vUv.y = 0), soft fade at top (vUv.y = 1)
+        float vertFade = pow(1.0 - vUv.y, 1.45);
+        // Subtle animated holographic scanlines
+        float scan = 0.78 + 0.22 * sin(vUv.y * 85.0 - uTime * 7.0);
+        // Soft radial shimmer around cone
+        float shimmer = 0.85 + 0.15 * sin(vUv.x * 18.84 + uTime * 2.0);
+        float alpha = vertFade * scan * shimmer * uReveal * 0.36;
+        gl_FragColor = vec4(uColor, alpha);
+      }
+    `,
     transparent: true,
-    opacity: 0.85,
-    blending: THREE.AdditiveBlending
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    depthWrite: false
   });
-  const pulsePoints = new THREE.Points(pulseGeo, pulseMat);
-  ecuGroup.add(pulsePoints);
+  const holoBeam = new THREE.Mesh(beamGeo, beamMat);
+  holoGroup.add(holoBeam);
 
-  // --------------------------------------------------------------------------
-  // 5. INTERACTIVE MOUSE PARALLAX & SCROLL LOGO POP-UP ENGINE
-  // --------------------------------------------------------------------------
-  let mouseX = 0;
-  let mouseY = 0;
-  let targetRotX = 0.44;
-  let targetRotY = -0.10;
+  // Floating Hologram Logo Pivot (Rises & tilts toward camera)
+  const logoHoloPivot = new THREE.Group();
+  logoHoloPivot.position.z = 0.14;
+  holoGroup.add(logoHoloPivot);
 
-  window.addEventListener('mousemove', (e) => {
-    const nx = (e.clientX / window.innerWidth) - 0.5;
-    const ny = (e.clientY / window.innerHeight) - 0.5;
-    mouseX = nx;
-    mouseY = ny;
-
-    targetRotX = 0.44 + ny * 0.28;
-    targetRotY = -0.10 + nx * 0.35;
-  }, { passive: true });
-
-  function onResize() {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+  // Soft dark radial contrast cushion behind floating logo so it pops cleanly over glow
+  function createLogoContrastBackdropTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const ctx = c.getContext('2d');
+    const grad = ctx.createRadialGradient(128, 128, 12, 128, 128, 125);
+    grad.addColorStop(0.0, 'rgba(2, 7, 18, 0.85)');
+    grad.addColorStop(0.55, 'rgba(2, 7, 18, 0.55)');
+    grad.addColorStop(1.0, 'rgba(2, 7, 18, 0.0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
   }
-  window.addEventListener('resize', onResize);
+
+  const logoBackdropMat = new THREE.MeshBasicMaterial({
+    map: createLogoContrastBackdropTexture(),
+    transparent: true,
+    opacity: 0.0,
+    depthWrite: false
+  });
+  const logoBackdropMesh = new THREE.Mesh(new THREE.PlaneGeometry(logoW * 1.45, logoH * 1.65), logoBackdropMat);
+  logoBackdropMesh.position.z = -0.04;
+  logoHoloPivot.add(logoBackdropMesh);
+
+  const logoMesh = new THREE.Mesh(logoGeo, logoMat);
+  logoHoloPivot.add(logoMesh);
+
+  // Subtle additive optical glow clone for the logo
+  const logoGlowMat = new THREE.MeshBasicMaterial({
+    map: logoTex,
+    transparent: true,
+    opacity: 0.0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const logoGlowMesh = new THREE.Mesh(logoGeo, logoGlowMat);
+  logoGlowMesh.position.z = 0.02;
+  logoGlowMesh.scale.set(1.02, 1.02, 1.02);
+  logoHoloPivot.add(logoGlowMesh);
+
+  // Holographic Scanline Overlay Mesh on Floating Logo
+  const holoScanUniforms = {
+    uMap: { value: logoTex },
+    uTime: { value: 0.0 },
+    uReveal: { value: 0.0 }
+  };
+  const holoScanMat = new THREE.ShaderMaterial({
+    uniforms: holoScanUniforms,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D uMap;
+      uniform float uTime;
+      uniform float uReveal;
+      varying vec2 vUv;
+      void main() {
+        vec4 tex = texture2D(uMap, vUv);
+        if (tex.a < 0.04) discard;
+        float lines = 0.65 + 0.35 * sin(vUv.y * 120.0 - uTime * 8.0);
+        float sweep = smoothstep(0.08, 0.0, abs(vUv.y - fract(uTime * 0.55)));
+        vec3 holoTint = mix(vec3(0.0, 0.94, 1.0), vec3(1.0, 0.85, 0.25), sweep * 0.6);
+        float alpha = tex.a * uReveal * (0.28 * lines + sweep * 0.45);
+        gl_FragColor = vec4(holoTint, alpha);
+      }
+    `,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const logoScanMesh = new THREE.Mesh(logoGeo, holoScanMat);
+  logoScanMesh.position.z = 0.035;
+  logoHoloPivot.add(logoScanMesh);
+
+  // Rising Hologram Data Motes inside Projection Cone
+  const moteCount = 48;
+  const motePos = new Float32Array(moteCount * 3);
+  const moteSeeds = [];
+  for (let i = 0; i < moteCount; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const r = Math.random() * 0.65;
+    moteSeeds.push({ a, r, speed: 0.25 + Math.random() * 0.45, offset: Math.random() });
+    motePos[i * 3 + 0] = Math.cos(a) * r;
+    motePos[i * 3 + 1] = Math.sin(a) * r;
+    motePos[i * 3 + 2] = 0.2;
+  }
+  const moteGeo = new THREE.BufferGeometry();
+  moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+  const moteMat = new THREE.PointsMaterial({
+    color: 0x00f0ff,
+    size: 0.032,
+    transparent: true,
+    opacity: 0.0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const motePoints = new THREE.Points(moteGeo, moteMat);
+  holoGroup.add(motePoints);
+
+  // ------------------------------------------------------------------------
+  // 5. PRECISION BRUSHED-TITANIUM IHS CAP (Dissolves/Lifts on Mouse Move)
+  // ------------------------------------------------------------------------
+  function createBrushedTitaniumLidTexture() {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 1024;
+    const ctx = c.getContext('2d');
+
+    // Brushed metallic titanium gradient
+    const grad = ctx.createLinearGradient(0, 0, 1024, 1024);
+    grad.addColorStop(0, '#2a3342');
+    grad.addColorStop(0.5, '#3d495c');
+    grad.addColorStop(1, '#1f2633');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    // Fine horizontal brushed metal grain
+    for (let y = 0; y < 1024; y += 2) {
+      ctx.fillStyle = (y % 4 === 0) ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.04)';
+      ctx.fillRect(0, y, 1024, 1);
+    }
+
+    // Precision laser-etched microcontroller markings
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(210, 225, 245, 0.80)';
+    ctx.font = 'bold 46px "JetBrains Mono", monospace';
+    ctx.fillText('INFINEON', 512, 340);
+
+    ctx.fillStyle = 'rgba(0, 240, 255, 0.85)';
+    ctx.font = 'bold 54px "JetBrains Mono", monospace';
+    ctx.fillText('TRICORE TC297', 512, 420);
+
+    ctx.fillStyle = 'rgba(255, 200, 50, 0.75)';
+    ctx.font = 'bold 30px "JetBrains Mono", monospace';
+    ctx.fillText('BOSCH MG1CS024 // ECU', 512, 560);
+
+    ctx.fillStyle = 'rgba(180, 195, 215, 0.50)';
+    ctx.font = '26px "JetBrains Mono", monospace';
+    ctx.fillText('300MHz // CAN-FD // UDS', 512, 620);
+
+    return new THREE.CanvasTexture(c);
+  }
+
+  const lidSize = 1.56;
+  const lidShape = createRoundedRectShape(lidSize, lidSize, 0.08);
+  const lidGeo = new THREE.ExtrudeGeometry(lidShape, {
+    depth: 0.035,
+    bevelEnabled: true,
+    bevelThickness: 0.015,
+    bevelSize: 0.015,
+    bevelSegments: 8,
+    curveSegments: 24
+  });
+  lidGeo.center();
+
+  const lidMat = new THREE.MeshPhysicalMaterial({
+    map: createBrushedTitaniumLidTexture(),
+    color: 0xffffff,
+    metalness: 0.92,
+    roughness: 0.24,
+    clearcoat: 0.4,
+    clearcoatRoughness: 0.2,
+    transparent: true,
+    opacity: 1.0,
+    envMapIntensity: 1.5
+  });
+  const lidMesh = new THREE.Mesh(lidGeo, lidMat);
+  lidMesh.position.z = 0.145;
+  chipMaster.add(lidMesh);
+
+  // ------------------------------------------------------------------------
+  // 6. MOUSE INTERACTION & SMOOTH ANIMATION LOOP
+  // ------------------------------------------------------------------------
+  let targetTiltX = baseTiltX;
+  let targetTiltY = baseTiltY;
+  let currentTiltX = baseTiltX;
+  let currentTiltY = baseTiltY;
+
+  let targetReveal = 0.0;
+  let currentReveal = 0.0;
+  let lastMouseTime = performance.now();
+
+  function onMouseMove(e) {
+    const normX = (e.clientX / window.innerWidth) * 2 - 1;
+    const normY = -(e.clientY / window.innerHeight) * 2 + 1;
+
+    // Smooth 3D inspection tilt around the angled 3/4 pose
+    targetTiltY = baseTiltY + normX * 0.28;
+    targetTiltX = baseTiltX - normY * 0.22;
+
+    // Track studio glint light
+    mouseGlintLight.position.x = normX * 3.5;
+    mouseGlintLight.position.y = normY * 2.5;
+
+    // Moving the mouse triggers the optical reveal of the ADI logo inside the chip
+    const dist = Math.sqrt(normX * normX + normY * normY);
+    targetReveal = Math.min(1.0, Math.max(0.25, 1.25 - dist * 0.70));
+    lastMouseTime = performance.now();
+  }
+  window.addEventListener('mousemove', onMouseMove, { passive: true });
+
+  function onWindowResize() {
+    width = hero.clientWidth || window.innerWidth;
+    height = hero.clientHeight || window.innerHeight;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+
+    const mobile = window.innerWidth < 768;
+    chipMaster.position.y = mobile ? 0.30 : 0.0;
+  }
+  window.addEventListener('resize', onWindowResize);
 
   const clock = new THREE.Clock();
 
   function animate() {
     requestAnimationFrame(animate);
-    const elapsedTime = clock.getElapsedTime();
-    const scrollDistance = window.scrollY;
 
-    // A. Parallax Smooth Damping
-    ecuGroup.rotation.x += (targetRotX - ecuGroup.rotation.x) * 0.06;
-    ecuGroup.rotation.y += (targetRotY - ecuGroup.rotation.y) * 0.06;
+    const elapsed = clock.getElapsedTime();
+    const now = performance.now();
 
-    // B. Scroll-Driven De-Lid & Logo Pop-Up Animation
-    // Scroll progress 0 to 300px drives the mechanical lid opening & logo emergence
-    const popProgress = Math.min(1.0, scrollDistance / 280);
-    const popEase = 1 - Math.pow(1 - popProgress, 2.8);
-
-    // Lid Wings Slide Open Horizontally & Elevate Slightly
-    leftWing.position.x = -0.40 - popEase * 1.15;
-    rightWing.position.x = 0.40 + popEase * 1.15;
-    leftWing.position.z = 0.12 + popEase * 0.45;
-    rightWing.position.z = 0.12 + popEase * 0.45;
-    leftWing.rotation.y = -popEase * 0.22;
-    rightWing.rotation.y = popEase * 0.22;
-
-    // Logo Pops Up Towards User in 3D Space!
-    logoGroup.position.z = 0.08 + popEase * 1.85; // Elevates 1.85 units in Z
-    const logoScale = 0.65 + popEase * 0.65;     // Scales up from 0.65 to 1.30
-    logoGroup.scale.set(logoScale, logoScale, logoScale);
-    logoMat.opacity = 0.35 + popEase * 0.65;
-    logoMat.emissiveIntensity = 0.35 + popEase * 0.85;
-    logoGlowLight.intensity = 2.0 + popEase * 3.5;
-
-    // C. Section Transition Fade (Past 300px, docks cleanly into terminal)
-    const fadeProgress = Math.min(1.0, Math.max(0, (scrollDistance - 280) / 260));
-    const fade = Math.max(0, 1 - Math.pow(fadeProgress, 1.4));
-
-    if (fade <= 0.001) {
-      renderer.clear();
-      return;
+    // Gently settle back to closed state if mouse is idle > 3.5s
+    if (now - lastMouseTime > 3500) {
+      targetReveal = 0.0;
+      targetTiltX = baseTiltX + Math.sin(elapsed * 0.8) * 0.04;
+      targetTiltY = baseTiltY + Math.cos(elapsed * 0.6) * 0.05;
     }
 
-    ecuGroup.position.y = baseEcuY - scrollDistance * 0.0035;
-    pcbMat.opacity = 0.96 * fade;
-    leftLidMat.opacity = fade;
-    rightLidMat.opacity = fade;
-    logoMat.opacity = (0.35 + popEase * 0.65) * fade;
+    // Smooth damped interpolation
+    currentTiltX += (targetTiltX - currentTiltX) * 0.06;
+    currentTiltY += (targetTiltY - currentTiltY) * 0.06;
+    currentReveal += (targetReveal - currentReveal) * 0.07;
 
-    // D. Animate Circuit Trace Data Pulses
-    const positions = pulseGeo.attributes.position.array;
-    for (let i = 0; i < pulseCount; i++) {
-      // Flow towards socket (cx, cy)
-      const px = positions[i * 3];
-      const py = positions[i * 3 + 1];
-      const dist = Math.sqrt(px * px + py * py);
-      if (dist < 0.25 || dist > 2.2) {
-        // Reset to board margin
-        const angle = Math.random() * Math.PI * 2;
-        const rad = 1.6 + Math.random() * 0.5;
-        positions[i * 3] = Math.cos(angle) * rad;
-        positions[i * 3 + 1] = Math.sin(angle) * rad;
-      } else {
-        // Move towards center
-        positions[i * 3] -= (px / dist) * 0.018 * pulseSpeeds[i];
-        positions[i * 3 + 1] -= (py / dist) * 0.018 * pulseSpeeds[i];
-      }
+    // Apply subtle floating hover + 3D angled perspective tilt
+    chipMaster.rotation.x = currentTiltX;
+    chipMaster.rotation.y = currentTiltY;
+    chipMaster.rotation.z = baseTiltZ + Math.sin(elapsed * 0.7) * 0.03;
+    chipMaster.position.y = (isMobile ? 0.30 : 0.0) + Math.sin(elapsed * 1.4) * 0.035;
+
+    // 1. Brushed Titanium Lid smoothly turns into translucent optical glass & lifts slightly
+    lidMat.opacity = Math.max(0.06, 1.0 - currentReveal * 0.94);
+    lidMesh.position.z = 0.145 + currentReveal * 0.18;
+    lidMesh.visible = lidMat.opacity > 0.07;
+
+    // 2. Hologram Projection Beam, Emitter Ring & Floating 3D ADI Logo Pop-Up
+    beamUniforms.uTime.value = elapsed;
+    beamUniforms.uReveal.value = currentReveal;
+    holoScanUniforms.uTime.value = elapsed;
+    holoScanUniforms.uReveal.value = currentReveal;
+
+    emitterMat.opacity = currentReveal * 0.85 * (0.85 + 0.15 * Math.sin(elapsed * 5.0));
+    emitterRing.rotation.z = elapsed * 0.5;
+
+    // Logo pops UP out of the angled chip along +Z like a volumetric hologram
+    logoHoloPivot.position.z = 0.14 + currentReveal * 1.15 + Math.sin(elapsed * 2.2) * 0.03 * currentReveal;
+    // Counter-tilt gently toward viewer so the floating hologram is crisp & legible
+    logoHoloPivot.rotation.x = currentReveal * 0.48;
+    logoHoloPivot.rotation.y = -currentReveal * 0.18;
+    const holoScale = 0.65 + currentReveal * 0.52;
+    logoHoloPivot.scale.set(holoScale, holoScale, holoScale);
+
+    logoBackdropMat.opacity = currentReveal * 0.90;
+    logoMat.opacity = Math.min(1.0, currentReveal * 1.15);
+    logoMat.emissiveIntensity = 0.85 + currentReveal * 0.65;
+    logoGlowMat.opacity = currentReveal * 0.22;
+
+    // Rising hologram data motes inside cone
+    moteMat.opacity = currentReveal * 0.75;
+    const mArr = moteGeo.attributes.position.array;
+    for (let i = 0; i < moteCount; i++) {
+      const s = moteSeeds[i];
+      const prog = (elapsed * s.speed + s.offset) % 1.0;
+      const coneRadius = 0.38 + prog * 0.65;
+      mArr[i * 3 + 0] = Math.cos(s.a + elapsed * 0.4) * coneRadius * (s.r / 0.65);
+      mArr[i * 3 + 1] = Math.sin(s.a + elapsed * 0.4) * coneRadius * (s.r / 0.65);
+      mArr[i * 3 + 2] = 0.15 + prog * 1.25;
     }
-    pulseGeo.attributes.position.needsUpdate = true;
+    moteGeo.attributes.position.needsUpdate = true;
+
+    // 3. Internal Silicon Core Light & Studio Floor Pool flare cleanly
+    coreRevealLight.intensity = 0.4 + currentReveal * 5.0;
+    studioBacklightMat.opacity = 0.85 + currentReveal * 0.25;
+    floorPoolMat.opacity = 0.36 + currentReveal * 0.40;
+
+    // 3B. Deep-Depth Binary Streams (Stationary XY, revealed only with hologram)
+    binaryLayer1.uTime.value = elapsed;
+    binaryLayer1.uReveal.value = currentReveal;
+    binaryLayer2.uTime.value = elapsed;
+    binaryLayer2.uReveal.value = currentReveal;
+
+    // 4. Smooth scroll fade out
+    const scrollDistance = window.scrollY || window.pageYOffset || 0;
+    if (scrollDistance > 260) {
+      const fadeProgress = Math.min(1.0, (scrollDistance - 260) / 340);
+      canvas.style.opacity = (1 - fadeProgress * 0.90).toFixed(3);
+    } else {
+      canvas.style.opacity = '1';
+    }
 
     renderer.render(scene, camera);
   }
