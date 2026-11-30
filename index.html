@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=full_speedometer_scale">
+  <link rel="stylesheet" href="style.css?v=hud_frame_v1">
   
   <!-- Three.js for 3D Ring Effect -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -71,6 +71,30 @@
     <section class="hero-section" id="hero">
       <!-- Exact Fractured Metallic Halo Canvas (from Yusuf Demirkıran) -->
       <canvas id="globe" class="globe-canvas" aria-hidden="true"></canvas>
+
+      <!-- Motorsport ECU Lab Corner HUD Framing (Desktop Outer Margins) -->
+      <div class="hero-hud-frame" aria-hidden="true">
+        <div class="hud-corner hud-tl">
+          <div class="hud-line"><span class="hud-dot"></span>SYS // BENCH_MODE</div>
+          <div class="hud-line dim">MCU: TRICORE TC297TX</div>
+          <div class="hud-line dim">CLK: 300.0 MHz // CAN-FD</div>
+        </div>
+        <div class="hud-corner hud-tr">
+          <div class="hud-line">ISO 14229 UDS <span class="hud-tag">OK</span></div>
+          <div class="hud-line dim">BUS: 5.0 Mb/s // ACTIVE</div>
+          <div class="hud-line dim">KEY: SEED/KEY VERIFIED</div>
+        </div>
+        <div class="hud-corner hud-bl">
+          <div class="hud-line">KL30: <span class="hud-gold">13.84 V</span></div>
+          <div class="hud-line dim">DIE TEMP: 42.6 &deg;C</div>
+          <div class="hud-line dim">CRC: 0xBF44A9B2</div>
+        </div>
+        <div class="hud-corner hud-br">
+          <div class="hud-line">MAP: <span class="hud-gold">STAGE 3 AWD</span></div>
+          <div class="hud-line dim">HOLO_CORE: <span id="hud-holo-status">STANDBY</span></div>
+          <div class="hud-line dim">DYNO: CALIBRATED</div>
+        </div>
+      </div>
 
       <div class="hero-content">
         <h1 class="hero-title reveal in scramble-target" data-value="ADI PERFORMANCE"><span class="brand-adi" style="color:#FFD000; text-shadow:none; display:inline-block;">ADI</span><span class="brand-divider" style="display:inline-block; width:0.4em;">&nbsp;</span><span class="brand-perf" style="color:#00F0FF; text-shadow:none; display:inline-block;">PERFORMANCE</span></h1>
@@ -650,6 +674,6 @@
   </button>
 
   <!-- Scripts -->
-  <script src="main.js?v=studio_chip_contrast_v7"></script>
+  <script src="main.js?v=hud_frame_v1"></script>
 </body>
 </html>

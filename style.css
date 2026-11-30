@@ -2229,5 +2229,106 @@ body {
   transform: translateY(-3px);
 }
 
+/* ==========================================================================
+   MOTORSPORT ECU LAB HERO HUD FRAMING (Outer Desktop Margins)
+   ========================================================================== */
+.hero-hud-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.hud-corner {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.55;
+  letter-spacing: 0.14em;
+  color: rgba(0, 240, 255, 0.72);
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  opacity: 0.65;
+  transition: opacity 0.35s ease;
+}
+
+.hud-corner .hud-line.dim {
+  color: rgba(180, 205, 230, 0.48);
+}
+
+.hud-tl {
+  top: 5.5rem;
+  left: 2.25rem;
+  border-top: 1px solid rgba(0, 240, 255, 0.35);
+  border-left: 1px solid rgba(0, 240, 255, 0.35);
+}
+
+.hud-tr {
+  top: 5.5rem;
+  right: 2.25rem;
+  text-align: right;
+  border-top: 1px solid rgba(0, 240, 255, 0.35);
+  border-right: 1px solid rgba(0, 240, 255, 0.35);
+}
+
+.hud-bl {
+  bottom: 2.5rem;
+  left: 2.25rem;
+  border-bottom: 1px solid rgba(255, 208, 0, 0.32);
+  border-left: 1px solid rgba(255, 208, 0, 0.32);
+}
+
+.hud-br {
+  bottom: 2.5rem;
+  right: 2.25rem;
+  text-align: right;
+  border-bottom: 1px solid rgba(255, 208, 0, 0.32);
+  border-right: 1px solid rgba(255, 208, 0, 0.32);
+}
+
+.hud-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00F0FF;
+  margin-right: 7px;
+  vertical-align: middle;
+  box-shadow: 0 0 8px #00F0FF;
+  animation: hudPulse 2.2s ease-in-out infinite;
+}
+
+.hud-tag {
+  display: inline-block;
+  padding: 0.05rem 0.35rem;
+  margin-left: 4px;
+  font-size: 0.62rem;
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  border-radius: 3px;
+  color: #00F0FF;
+}
+
+.hud-gold {
+  color: #FFD000;
+  font-weight: 700;
+}
+
+#hud-holo-status.active {
+  color: #00F0FF;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+}
+
+@keyframes hudPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (max-width: 1100px) {
+  .hero-hud-frame {
+    display: none;
+  }
+}
+
 
 

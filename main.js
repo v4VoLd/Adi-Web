@@ -914,9 +914,15 @@ function initHighResMicrochipScene() {
   let currentTiltX = baseTiltX;
   let currentTiltY = baseTiltY;
 
+  let targetGlintX = 0;
+  let targetGlintY = 0;
+
   let targetReveal = 0.0;
   let currentReveal = 0.0;
+  let currentScroll = 0.0;
   let lastMouseTime = performance.now();
+  const hudHoloEl = document.getElementById('hud-holo-status');
+  let hudActiveState = false;
 
   function onMouseMove(e) {
     const normX = (e.clientX / window.innerWidth) * 2 - 1;
@@ -926,9 +932,9 @@ function initHighResMicrochipScene() {
     targetTiltY = baseTiltY + normX * 0.28;
     targetTiltX = baseTiltX - normY * 0.22;
 
-    // Track studio glint light
-    mouseGlintLight.position.x = normX * 3.5;
-    mouseGlintLight.position.y = normY * 2.5;
+    // Smoothly tracked target for studio glint light
+    targetGlintX = normX * 3.5;
+    targetGlintY = normY * 2.5;
 
     // Moving the mouse triggers the optical reveal of the ADI logo inside the chip
     const dist = Math.sqrt(normX * normX + normY * normY);
@@ -954,82 +960,112 @@ function initHighResMicrochipScene() {
   function animate() {
     requestAnimationFrame(animate);
 
-    const elapsed = clock.getElapsedTime();
+    // Frame-rate independent delta time (clamped to prevent tab-switch jumps)
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const elapsed = clock.elapsedTime;
     const now = performance.now();
 
     // Gently settle back to closed state if mouse is idle > 3.5s
     if (now - lastMouseTime > 3500) {
       targetReveal = 0.0;
-      targetTiltX = baseTiltX + Math.sin(elapsed * 0.8) * 0.04;
-      targetTiltY = baseTiltY + Math.cos(elapsed * 0.6) * 0.05;
+      targetTiltX = baseTiltX + Math.sin(elapsed * 0.65) * 0.035;
+      targetTiltY = baseTiltY + Math.cos(elapsed * 0.50) * 0.045;
+      targetGlintX = Math.sin(elapsed * 0.45) * 1.2;
+      targetGlintY = Math.cos(elapsed * 0.35) * 0.8;
     }
 
-    // Smooth damped interpolation
-    currentTiltX += (targetTiltX - currentTiltX) * 0.06;
-    currentTiltY += (targetTiltY - currentTiltY) * 0.06;
-    currentReveal += (targetReveal - currentReveal) * 0.07;
+    // Exponential frame-rate independent damping (buttery smooth on 60Hz/120Hz/144Hz)
+    const tiltFactor = 1 - Math.exp(-4.5 * dt);
+    const glintFactor = 1 - Math.exp(-5.0 * dt);
+    const revealSpeed = (targetReveal > currentReveal) ? 4.2 : 2.4;
+    const revealFactor = 1 - Math.exp(-revealSpeed * dt);
+
+    currentTiltX += (targetTiltX - currentTiltX) * tiltFactor;
+    currentTiltY += (targetTiltY - currentTiltY) * tiltFactor;
+    currentReveal += (targetReveal - currentReveal) * revealFactor;
+
+    mouseGlintLight.position.x += (targetGlintX - mouseGlintLight.position.x) * glintFactor;
+    mouseGlintLight.position.y += (targetGlintY - mouseGlintLight.position.y) * glintFactor;
+
+    // Smooth Hermite S-Curve for organic acceleration & deceleration
+    const smoothReveal = currentReveal * currentReveal * (3 - 2 * currentReveal);
+    // Staggered sub-curves: lid clears slightly ahead of hologram pop-up
+    const lidEase = Math.min(1.0, smoothReveal * 1.18);
+    const holoEase = Math.max(0.0, Math.min(1.0, (smoothReveal - 0.06) / 0.94));
+    const holoCubic = 1 - Math.pow(1 - holoEase, 2.2);
 
     // Apply subtle floating hover + 3D angled perspective tilt
     chipMaster.rotation.x = currentTiltX;
     chipMaster.rotation.y = currentTiltY;
-    chipMaster.rotation.z = baseTiltZ + Math.sin(elapsed * 0.7) * 0.03;
-    chipMaster.position.y = (isMobile ? 0.30 : 0.0) + Math.sin(elapsed * 1.4) * 0.035;
+    chipMaster.rotation.z = baseTiltZ + Math.sin(elapsed * 0.55) * 0.025;
+    chipMaster.position.y = (isMobile ? 0.30 : 0.0) + Math.sin(elapsed * 1.15) * 0.03;
 
     // 1. Brushed Titanium Lid smoothly turns into translucent optical glass & lifts slightly
-    lidMat.opacity = Math.max(0.06, 1.0 - currentReveal * 0.94);
-    lidMesh.position.z = 0.145 + currentReveal * 0.18;
-    lidMesh.visible = lidMat.opacity > 0.07;
+    lidMat.opacity = Math.max(0.05, 1.0 - lidEase * 0.95);
+    lidMesh.position.z = 0.145 + lidEase * 0.18;
+    lidMesh.visible = lidMat.opacity > 0.06;
 
     // 2. Hologram Projection Beam, Emitter Ring & Floating 3D ADI Logo Pop-Up
     beamUniforms.uTime.value = elapsed;
-    beamUniforms.uReveal.value = currentReveal;
+    beamUniforms.uReveal.value = holoEase;
     holoScanUniforms.uTime.value = elapsed;
-    holoScanUniforms.uReveal.value = currentReveal;
+    holoScanUniforms.uReveal.value = holoEase;
 
-    emitterMat.opacity = currentReveal * 0.85 * (0.85 + 0.15 * Math.sin(elapsed * 5.0));
-    emitterRing.rotation.z = elapsed * 0.5;
+    emitterMat.opacity = holoEase * 0.85 * (0.88 + 0.12 * Math.sin(elapsed * 3.5));
+    emitterRing.rotation.z = elapsed * 0.4;
 
-    // Logo pops UP out of the angled chip along +Z like a volumetric hologram
-    logoHoloPivot.position.z = 0.14 + currentReveal * 1.15 + Math.sin(elapsed * 2.2) * 0.03 * currentReveal;
+    // Logo pops UP smoothly out of the angled chip along +Z like a volumetric hologram
+    logoHoloPivot.position.z = 0.14 + holoCubic * 1.15 + Math.sin(elapsed * 1.6) * 0.028 * holoEase;
     // Counter-tilt gently toward viewer so the floating hologram is crisp & legible
-    logoHoloPivot.rotation.x = currentReveal * 0.48;
-    logoHoloPivot.rotation.y = -currentReveal * 0.18;
-    const holoScale = 0.65 + currentReveal * 0.52;
+    logoHoloPivot.rotation.x = holoCubic * 0.48;
+    logoHoloPivot.rotation.y = -holoCubic * 0.18;
+    const holoScale = 0.65 + holoCubic * 0.52;
     logoHoloPivot.scale.set(holoScale, holoScale, holoScale);
 
-    logoBackdropMat.opacity = currentReveal * 0.90;
-    logoMat.opacity = Math.min(1.0, currentReveal * 1.15);
-    logoMat.emissiveIntensity = 0.85 + currentReveal * 0.65;
-    logoGlowMat.opacity = currentReveal * 0.22;
+    logoBackdropMat.opacity = holoEase * 0.90;
+    logoMat.opacity = Math.min(1.0, holoEase * 1.15);
+    logoMat.emissiveIntensity = 0.85 + holoEase * 0.65;
+    logoGlowMat.opacity = holoEase * 0.22;
 
     // Rising hologram data motes inside cone
-    moteMat.opacity = currentReveal * 0.75;
+    moteMat.opacity = holoEase * 0.75;
     const mArr = moteGeo.attributes.position.array;
     for (let i = 0; i < moteCount; i++) {
       const s = moteSeeds[i];
       const prog = (elapsed * s.speed + s.offset) % 1.0;
       const coneRadius = 0.38 + prog * 0.65;
-      mArr[i * 3 + 0] = Math.cos(s.a + elapsed * 0.4) * coneRadius * (s.r / 0.65);
-      mArr[i * 3 + 1] = Math.sin(s.a + elapsed * 0.4) * coneRadius * (s.r / 0.65);
+      mArr[i * 3 + 0] = Math.cos(s.a + elapsed * 0.35) * coneRadius * (s.r / 0.65);
+      mArr[i * 3 + 1] = Math.sin(s.a + elapsed * 0.35) * coneRadius * (s.r / 0.65);
       mArr[i * 3 + 2] = 0.15 + prog * 1.25;
     }
     moteGeo.attributes.position.needsUpdate = true;
 
     // 3. Internal Silicon Core Light & Studio Floor Pool flare cleanly
-    coreRevealLight.intensity = 0.4 + currentReveal * 5.0;
-    studioBacklightMat.opacity = 0.85 + currentReveal * 0.25;
-    floorPoolMat.opacity = 0.36 + currentReveal * 0.40;
+    coreRevealLight.intensity = 0.4 + holoEase * 5.0;
+    studioBacklightMat.opacity = 0.85 + holoEase * 0.25;
+    floorPoolMat.opacity = 0.36 + holoEase * 0.40;
 
     // 3B. Deep-Depth Binary Streams (Stationary XY, revealed only with hologram)
     binaryLayer1.uTime.value = elapsed;
-    binaryLayer1.uReveal.value = currentReveal;
+    binaryLayer1.uReveal.value = holoEase;
     binaryLayer2.uTime.value = elapsed;
-    binaryLayer2.uReveal.value = currentReveal;
+    binaryLayer2.uReveal.value = holoEase;
 
-    // 4. Smooth scroll fade out
-    const scrollDistance = window.scrollY || window.pageYOffset || 0;
-    if (scrollDistance > 260) {
-      const fadeProgress = Math.min(1.0, (scrollDistance - 260) / 340);
+    // 3C. Sync HUD Holo Status indicator without DOM thrashing
+    if (hudHoloEl) {
+      const isNowActive = holoEase > 0.35;
+      if (isNowActive !== hudActiveState) {
+        hudActiveState = isNowActive;
+        hudHoloEl.textContent = isNowActive ? 'ACTIVE // LOCKED' : 'STANDBY';
+        hudHoloEl.classList.toggle('active', isNowActive);
+      }
+    }
+
+    // 4. Damped smooth scroll fade out
+    const targetScroll = window.scrollY || window.pageYOffset || 0;
+    currentScroll += (targetScroll - currentScroll) * (1 - Math.exp(-8.0 * dt));
+    if (currentScroll > 260) {
+      const fadeProgress = Math.min(1.0, (currentScroll - 260) / 340);
       canvas.style.opacity = (1 - fadeProgress * 0.90).toFixed(3);
     } else {
       canvas.style.opacity = '1';
