@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Service &amp; ECU Calibration — ADI PERFORMANCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=revamp_v1">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="logo" href="index.html">
+        <img src="assets/logo.png" alt="ADI Performance Logo" class="logo-img">
+        <div class="logo-text">
+          <b><span class="logo-adi">ADI</span> <span class="logo-perf">PERFORMANCE</span></b>
+          <span class="sub">ECU &amp; DYNO CALIBRATION</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="chiptuning.html" style="color:#00F0FF;" data-i18n="navChiptuning">File Service</a>
+        <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+        <a href="tools.html" data-i18n="navTools">Tools Shop</a>
+        <a href="abs.html" data-i18n="navAbs">ABS Coding</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button type="button" class="js-lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="js-lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
+        </div>
+        <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
+        <a class="btn btn-primary" href="account.html">Portal (<span class="js-token-balance">46</span>T)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="subpage-hero">
+      <span class="tag-badge">ECU / TCU FILE SERVICE</span>
+      <h1>Upload Original Binary. <span class="grad-text">Receive Custom Tune.</span></h1>
+      <p>Select vehicle, ECU hardware, and calibration solutions. Instant token calculation with 15–25 min WinOLS turnaround.</p>
+    </section>
+
+    <div class="platform-container">
+      <div class="adi-grid-2" style="align-items:start;">
+        <!-- Left: Vehicle & File Upload -->
+        <div class="glass-panel">
+          <h3 style="margin-top:0; color:#fff;">1. Vehicle Type &amp; ECU Protocol</h3>
+          <div id="vtype-pills" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1rem;"></div>
+          <div class="adi-grid-2">
+            <div class="adi-field">
+              <label>Brand</label>
+              <select id="sel-brand" class="adi-select"></select>
+            </div>
+            <div class="adi-field">
+              <label>Model</label>
+              <select id="sel-model" class="adi-select"></select>
+            </div>
+            <div class="adi-field">
+              <label>Generation</label>
+              <select id="sel-gen" class="adi-select"></select>
+            </div>
+            <div class="adi-field">
+              <label>Engine</label>
+              <select id="sel-engine" class="adi-select"></select>
+            </div>
+          </div>
+          <div class="adi-grid-2">
+            <div class="adi-field">
+              <label>ECU / TCU Type</label>
+              <select id="sel-ecu" class="adi-select"></select>
+            </div>
+            <div class="adi-field">
+              <label>Reading Tool</label>
+              <select id="sel-tool" class="adi-select">
+                <option>AutoTuner (Master / Slave)</option>
+                <option>Alientech KESS3</option>
+                <option>MagicMotorsport Flex</option>
+                <option>CMD Flash / bFlash</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dyno Gain Preview -->
+          <div id="dyno-preview" style="margin:1rem 0 1.4rem; padding:1rem; border-radius:12px; background:rgba(0,240,255,0.06); border:1px solid rgba(0,240,255,0.22); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;"></div>
+
+          <h3 style="color:#fff; margin-bottom:0.75rem;">2. Upload Original Read (.ori / .bin)</h3>
+          <div id="ecu-dropzone" class="adi-dropzone">
+            <input type="file" id="ecu-file-input" style="display:none;" accept=".bin,.ori,.mpc,.fls,.zip">
+            <div style="font-family:var(--font-mono); color:#00F0FF; font-weight:700;">DROP BINARY FILE OR CLICK TO BROWSE</div>
+            <div id="ecu-file-name" style="margin-top:0.4rem; font-size:0.84rem; color:var(--text-secondary);">Supports .bin, .ori, .mpc, .fls (Max 16 MB)</div>
+          </div>
+
+          <div class="adi-field" style="margin-top:1rem;">
+            <label>Calibrator Notes (Downpipe, Intercooler, Fuel Octane)</label>
+            <textarea id="ecu-notes" class="adi-textarea" rows="3" placeholder="e.g. 98 RON, decat downpipe installed, please keep cold start quiet..."></textarea>
+          </div>
+        </div>
+
+        <!-- Right: Solutions Matrix & Checkout Summary -->
+        <div class="glass-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+            <h3 style="margin:0; color:#fff;">3. Select Calibration Solutions</h3>
+            <span class="badge-pill gold">Balance: <span class="js-token-balance">46</span> Tokens</span>
+          </div>
+
+          <div id="chiptune-sol-tabs" style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.85rem;"></div>
+          <div id="solutions-grid" class="sol-grid" style="max-height:360px; overflow-y:auto; padding-right:4px;"></div>
+
+          <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.1); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-secondary);">ESTIMATED CALIBRATION COST</div>
+              <div style="font-size:1.75rem; font-weight:900; color:#FFD000;"><span id="total-tokens">0</span> Tokens</div>
+            </div>
+            <button id="submit-file-btn" type="button" class="btn btn-primary">Submit File to Calibrators &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="max-width:1200px; margin:0 auto;">
+      <span>&copy; 2026 ADI PERFORMANCE. Cité Djillali Ahmed, Staoueli, Algeria.</span>
+      <span class="dim">contact@adi-performance.com &bull; +213 559 80 85 01</span>
+    </div>
+  </footer>
+
+  <script src="data/mockData.js?v=revamp_v1"></script>
+  <script src="app-shell.js?v=revamp_v1"></script>
+  <script>
+    (function () {
+      const data = window.ADI_DATA;
+      const vtypeEl = document.getElementById('vtype-pills');
+      const selBrand = document.getElementById('sel-brand');
+      const selModel = document.getElementById('sel-model');
+      const selGen = document.getElementById('sel-gen');
+      const selEngine = document.getElementById('sel-engine');
+      const selEcu = document.getElementById('sel-ecu');
+      const dynoPreview = document.getElementById('dyno-preview');
+      const solTabsEl = document.getElementById('chiptune-sol-tabs');
+      const solGrid = document.getElementById('solutions-grid');
+      const totalEl = document.getElementById('total-tokens');
+      let activeType = 'Car';
+      let activeSolCat = 'All';
+      let selectedSolIds = new Set(['stage1']);
+      let chosenFile = 'Stock_ECU_Read.bin';
+
+      function fillSelect(el, items, labelFn) {
+        el.innerHTML = items.map((it, idx) => `<option value="${idx}">${labelFn(it)}</option>`).join('');
+      }
+
+      function filteredBrands() {
+        const list = data.vehicles.filter(v => v.type === activeType);
+        return list.length ? list : data.vehicles;
+      }
+
+      function renderTypes() {
+        vtypeEl.innerHTML = data.vehicleTypes.map(t => `
+          <button type="button" class="adi-tab-btn ${activeType === t.id ? 'active' : ''}" data-vt="${t.id}" style="flex:0 0 auto; padding:0.4rem 0.7rem; font-size:0.74rem;">${t.icon} ${t.label}</button>
+        `).join('');
+        vtypeEl.querySelectorAll('button').forEach(btn => {
+          btn.onclick = () => { activeType = btn.dataset.vt; renderTypes(); renderVehicles(); };
+        });
+      }
+
+      function renderVehicles() {
+        fillSelect(selBrand, filteredBrands(), v => v.brand);
+        updateModels();
+      }
+      function updateModels() {
+        const b = filteredBrands()[selBrand.value || 0];
+        fillSelect(selModel, b.models, m => m.name);
+        updateGens();
+      }
+      function updateGens() {
+        const b = filteredBrands()[selBrand.value || 0];
+        const m = b.models[selModel.value || 0];
+        fillSelect(selGen, m.generations, g => g.name);
+        updateEngines();
+      }
+      function updateEngines() {
+        const b = filteredBrands()[selBrand.value || 0];
+        const m = b.models[selModel.value || 0];
+        const g = m.generations[selGen.value || 0];
+        fillSelect(selEngine, g.engines, e => `${e.name} (${e.fuel})`);
+        updateEcus();
+      }
+      function updateEcus() {
+        const b = filteredBrands()[selBrand.value || 0];
+        const m = b.models[selModel.value || 0];
+        const g = m.generations[selGen.value || 0];
+        const eng = g.engines[selEngine.value || 0];
+        fillSelect(selEcu, eng.ecus, x => x);
+        dynoPreview.innerHTML = `
+          <div><div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-secondary);">STOCK</div><b style="color:#fff;">${eng.stockHp} HP / ${eng.stockNm} Nm</b></div>
+          <div><div style="font-family:var(--font-mono);font-size:0.7rem;color:#00F0FF;">STAGE 1</div><b style="color:#00F0FF;">${eng.stage1Hp} HP / ${eng.stage1Nm} Nm</b></div>
+          <div><div style="font-family:var(--font-mono);font-size:0.7rem;color:#FFD000;">STAGE 2</div><b style="color:#FFD000;">${eng.stage2Hp} HP / ${eng.stage2Nm} Nm</b></div>
+        `;
+      }
+
+      selBrand.onchange = updateModels;
+      selModel.onchange = updateGens;
+      selGen.onchange = updateEngines;
+      selEngine.onchange = updateEcus;
+
+      function renderSolutions() {
+        const cats = ['All', 'Performance', 'Emissions', 'Motorsport', 'Transmission', 'Diagnostics', 'EEPROM'];
+        solTabsEl.innerHTML = cats.map(c => `
+          <button type="button" class="adi-tab-btn ${activeSolCat === c ? 'active' : ''}" data-sc="${c}" style="flex:0 0 auto; padding:0.32rem 0.65rem; font-size:0.72rem;">${c}</button>
+        `).join('');
+        solTabsEl.querySelectorAll('button').forEach(b => {
+          b.onclick = () => { activeSolCat = b.dataset.sc; renderSolutions(); };
+        });
+
+        const visible = activeSolCat === 'All' ? data.solutions : data.solutions.filter(s => s.cat === activeSolCat);
+        solGrid.innerHTML = visible.map(s => `
+          <div class="sol-card ${selectedSolIds.has(s.id) ? 'selected' : ''}" data-id="${s.id}" title="${s.desc}">
+            <div>
+              <div style="font-weight:700;font-size:0.84rem;color:#fff;">${s.name}</div>
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-secondary);">${s.cat}</div>
+            </div>
+            <span class="badge-pill ${s.tokens >= 10 ? 'gold' : ''}">${s.tokens}T</span>
+          </div>
+        `).join('');
+
+        let sum = 0;
+        selectedSolIds.forEach(id => {
+          const found = data.solutions.find(x => x.id === id);
+          if (found) sum += found.tokens;
+        });
+        solGrid.querySelectorAll('.sol-card').forEach(card => {
+          const id = card.dataset.id;
+          card.onclick = () => {
+            if (selectedSolIds.has(id)) selectedSolIds.delete(id);
+            else selectedSolIds.add(id);
+            renderSolutions();
+          };
+        });
+        totalEl.textContent = String(sum);
+      }
+
+      renderTypes();
+
+      // Dropzone
+      const dz = document.getElementById('ecu-dropzone');
+      const fi = document.getElementById('ecu-file-input');
+      const fn = document.getElementById('ecu-file-name');
+      dz.onclick = () => fi.click();
+      fi.onchange = () => {
+        if (fi.files[0]) {
+          chosenFile = fi.files[0].name;
+          fn.innerHTML = `<span style="color:#00ffaa;font-weight:700;">Loaded: ${chosenFile}</span>`;
+        }
+      };
+
+      // Submit order
+      document.getElementById('submit-file-btn').onclick = () => {
+        const cost = parseInt(totalEl.textContent, 10);
+        if (cost <= 0) return window.adiToast('Select at least one calibration solution.', 'gold');
+        const bal = window.ADI_STATE.getTokens();
+        if (bal < cost) return window.adiToast('Insufficient tokens! Top up on Pricing page.', 'gold');
+
+        const b = filteredBrands()[selBrand.value || 0];
+        const m = b.models[selModel.value || 0];
+        const eng = m.generations[selGen.value || 0].engines[selEngine.value || 0];
+        const ecu = eng.ecus[selEcu.value || 0];
+
+        const customOrders = JSON.parse(localStorage.getItem('adi_custom_orders') || '[]');
+        customOrders.unshift({
+          id: 'ORD-' + Math.floor(4100 + Math.random() * 899),
+          vehicle: `${b.brand} ${m.name}`,
+          ecu: ecu,
+          solutions: Array.from(selectedSolIds).map(id => data.solutions.find(s => s.id === id).name),
+          tokens: cost,
+          uploadedAt: 'Just now',
+          status: 'Queued'
+        });
+        localStorage.setItem('adi_custom_orders', JSON.stringify(customOrders));
+        window.ADI_STATE.setTokens(bal - cost);
+        window.adiToast(`Submitted ${chosenFile} (-${cost} Tokens). Track in Client Portal!`);
+      };
+
+      renderVehicles();
+      renderSolutions();
+    })();
+  </script>
+</body>
+</html>

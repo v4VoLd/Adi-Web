@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuning Hardware Shop — ADI PERFORMANCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=revamp_v2">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="logo" href="index.html">
+        <img src="assets/logo.png" alt="ADI Performance Logo" class="logo-img">
+        <div class="logo-text">
+          <b><span class="logo-adi">ADI</span> <span class="logo-perf">PERFORMANCE</span></b>
+          <span class="sub">ECU &amp; DYNO CALIBRATION</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="chiptuning.html" data-i18n="navChiptuning">File Service</a>
+        <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+        <a href="tools.html" style="color:#00F0FF;" data-i18n="navTools">Tools Shop</a>
+        <a href="abs.html" data-i18n="navAbs">ABS Coding</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button type="button" class="js-lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="js-lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
+        </div>
+        <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
+        <a class="btn btn-primary" href="chiptuning.html" data-i18n="ctaBook">Open File Service</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="subpage-hero">
+      <span class="tag-badge">OFFICIAL AUTOTUNER DEALER</span>
+      <h1>Hardware, Programmers &amp; <span class="grad-text">Bench Cables</span></h1>
+      <p>Official AutoTuner Master/Slave distributor in Algeria. Direct Bosch MD1/MG1 bench cables &amp; accessories in stock.</p>
+    </section>
+
+    <div class="platform-container">
+      <div id="tool-tabs" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem;"></div>
+      <div id="tools-grid" class="adi-grid-3"></div>
+    </div>
+  </main>
+
+  <!-- Tool Detail Modal -->
+  <div id="tool-modal" class="terminal-modal" aria-hidden="true">
+    <div class="terminal-modal-backdrop js-close-tool"></div>
+    <div class="terminal-modal-window" style="max-width:540px;">
+      <div class="terminal-header">
+        <div class="term-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <div class="modal-title">hardware-spec</div>
+        <button class="modal-close-btn js-close-tool">&times;</button>
+      </div>
+      <div id="tool-modal-body" style="padding:1.75rem;"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="max-width:1200px; margin:0 auto;">
+      <span>&copy; 2026 ADI PERFORMANCE. Cité Djillali Ahmed, Staoueli, Algeria.</span>
+      <span class="dim">contact@adi-performance.com &bull; +213 559 80 85 01</span>
+    </div>
+  </footer>
+
+  <script src="data/mockData.js?v=revamp_v2"></script>
+  <script src="app-shell.js?v=revamp_v2"></script>
+  <script>
+    (function () {
+      const tools = window.ADI_DATA.tools;
+      const cats = ['All', 'AutoTuner', 'Bench Cables', 'Accessories'];
+      let activeCat = 'All';
+
+      const tabsEl = document.getElementById('tool-tabs');
+      const grid = document.getElementById('tools-grid');
+      const modal = document.getElementById('tool-modal');
+      const mBody = document.getElementById('tool-modal-body');
+
+      function renderTabs() {
+        tabsEl.innerHTML = cats.map(c => {
+          const cnt = c === 'All' ? tools.length : tools.filter(t => t.category === c).length;
+          return `<button type="button" class="adi-tab-btn ${activeCat === c ? 'active' : ''}" data-cat="${c}" style="flex:0 0 auto; padding:0.5rem 1rem;">${c} (${cnt})</button>`;
+        }).join('');
+        tabsEl.querySelectorAll('button').forEach(b => {
+          b.onclick = () => { activeCat = b.dataset.cat; renderTabs(); renderGrid(); };
+        });
+      }
+
+      function getToolImg(t) {
+        if (t.category === 'AutoTuner') return 'assets/tools/autotuner.jpg';
+        if (t.category === 'Accessories') return 'assets/tools/silicone_case.jpg';
+        return 'assets/tools/bench_cable.jpg';
+      }
+
+      function renderGrid() {
+        const list = activeCat === 'All' ? tools : tools.filter(t => t.category === activeCat);
+        grid.innerHTML = list.map(t => `
+          <div class="glass-panel" style="display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
+            <div>
+              <div style="border-radius:12px; overflow:hidden; margin-bottom:1rem; border:1px solid rgba(255,255,255,0.08); background:#020712; aspect-ratio:4/3;">
+                <img src="${getToolImg(t)}" alt="${t.name}" style="width:100%; height:100%; object-fit:cover; display:block;">
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+                <span class="badge-pill ${t.category === 'AutoTuner' ? 'gold' : ''}">${t.badge}</span>
+                <span class="badge-pill green">${t.stock}</span>
+              </div>
+              <h3 style="color:#fff; margin:0 0 0.35rem; font-size:1.25rem;">${t.name}</h3>
+              <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.5;">${t.short}</p>
+              <ul style="list-style:none; padding:0; margin:0.9rem 0; display:flex; flex-direction:column; gap:0.35rem; font-size:0.82rem; color:#cbd5e1;">
+                ${t.specs.map(s => `<li><span style="color:#00F0FF;">&rsaquo;</span> ${s}</li>`).join('')}
+              </ul>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.9rem; border-top:1px solid rgba(255,255,255,0.08);">
+              <div style="font-size:1.45rem; font-weight:900; color:#FFD000;">€${t.priceEur.toLocaleString()}</div>
+              <button type="button" class="btn btn-outline js-open-tool" data-id="${t.id}" style="padding:0.45rem 0.9rem; font-size:0.8rem;">Order &rarr;</button>
+            </div>
+          </div>
+        `).join('');
+
+        grid.querySelectorAll('.js-open-tool').forEach(btn => {
+          btn.onclick = () => {
+            const t = tools.find(x => x.id === btn.dataset.id);
+            mBody.innerHTML = `
+              <div style="border-radius:12px; overflow:hidden; margin-bottom:1rem; border:1px solid rgba(255,255,255,0.08); background:#020712; aspect-ratio:4/3;">
+                <img src="${getToolImg(t)}" alt="${t.name}" style="width:100%; height:100%; object-fit:cover; display:block;">
+              </div>
+              <span class="badge-pill gold">${t.badge}</span>
+              <h2 style="color:#fff; margin:0.75rem 0 0.5rem;">${t.name}</h2>
+              <p style="color:var(--text-secondary);">${t.short}</p>
+              <div style="margin:1.25rem 0; padding:1rem; border-radius:10px; background:rgba(0,240,255,0.05); border:1px solid rgba(0,240,255,0.2);">
+                <div style="font-family:var(--font-mono); font-size:0.75rem; color:#00F0FF;">STAOUELI LAB PICKUP OR DHL EXPRESS</div>
+                <div style="font-size:1.5rem; font-weight:900; color:#FFD000; margin-top:0.25rem;">€${t.priceEur.toLocaleString()}</div>
+              </div>
+              <button type="button" id="confirm-tool-order" class="btn btn-primary" style="width:100%; justify-content:center;">Request Hardware Order &rarr;</button>
+            `;
+            modal.classList.add('open');
+            document.getElementById('confirm-tool-order').onclick = () => {
+              modal.classList.remove('open');
+              window.adiToast(`Order request sent for ${t.name}!`);
+            };
+          };
+        });
+      }
+
+      document.querySelectorAll('.js-close-tool').forEach(el => el.onclick = () => modal.classList.remove('open'));
+      renderTabs();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

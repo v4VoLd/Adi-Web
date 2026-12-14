@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing, Tokens &amp; Subscriptions — ADI PERFORMANCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=revamp_v2">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="logo" href="index.html">
+        <img src="assets/logo.png" alt="ADI Performance Logo" class="logo-img">
+        <div class="logo-text">
+          <b><span class="logo-adi">ADI</span> <span class="logo-perf">PERFORMANCE</span></b>
+          <span class="sub">ECU &amp; DYNO CALIBRATION</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="chiptuning.html" data-i18n="navChiptuning">File Service</a>
+        <a href="pricing.html" style="color:#00F0FF;" data-i18n="navPricing">Pricing</a>
+        <a href="tools.html" data-i18n="navTools">Tools Shop</a>
+        <a href="abs.html" data-i18n="navAbs">ABS Coding</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button type="button" class="js-lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="js-lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
+        </div>
+        <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
+        <a class="btn btn-primary" href="account.html">Portal (<span class="js-token-balance">46</span>T)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="subpage-hero">
+      <span class="tag-badge">CREDITS &amp; ANNUAL PLANS</span>
+      <h1>Transparent <span class="grad-text">Token &amp; Pro Plans</span></h1>
+      <p>Instant token top-up via Chargily (EDAHABIA / CIB), PayPal, or Bank Transfer. Zero hidden fees.</p>
+    </section>
+
+    <div class="platform-container">
+      <h2 style="color:#fff; margin-bottom:1.25rem;">Token Credit Bundles</h2>
+      <div id="token-packs-grid" class="adi-grid-3" style="margin-bottom:3.5rem;"></div>
+
+      <h2 style="color:#fff; margin-bottom:1.25rem;">Annual Workshop Subscriptions</h2>
+      <div id="subs-grid" class="adi-grid-3" style="margin-bottom:3.5rem;"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+        <div>
+          <h2 style="color:#fff; margin:0 0 0.35rem;">File-Based Solutions Matrix</h2>
+          <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary);">Filter by category or search any ECU solution</span>
+        </div>
+        <input id="sol-search" type="text" class="adi-input" style="max-width:280px;" placeholder="Search STAGE 1, DPF, POP & BANG...">
+      </div>
+
+      <div id="sol-cat-tabs" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.25rem;"></div>
+
+      <div class="glass-panel">
+        <div class="adi-table-wrap">
+          <table class="adi-table">
+            <thead>
+              <tr><th>Solution</th><th>Category</th><th>Description</th><th>Cost</th></tr>
+            </thead>
+            <tbody id="sol-price-tbody"></tbody>
+          </table>
+        </div>
+        <div id="sol-pagination" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1.25rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08);"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Payment Checkout Modal (Chargily / PayPal / Bank Transfer) -->
+  <div id="pay-modal" class="terminal-modal" aria-hidden="true">
+    <div class="terminal-modal-backdrop js-close-pay"></div>
+    <div class="terminal-modal-window adi-auth-window">
+      <div class="terminal-header">
+        <div class="term-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <div class="modal-title">adi-checkout // payment gateway</div>
+        <button class="modal-close-btn js-close-pay">&times;</button>
+      </div>
+      <div class="adi-auth-body">
+        <div id="pay-summary" style="margin-bottom:1.25rem; padding:1rem; border-radius:10px; background:rgba(0,240,255,0.06); border:1px solid rgba(0,240,255,0.2);"></div>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <button type="button" id="pay-chargily-btn" class="btn btn-primary" style="width:100%; justify-content:center;">Pay with Chargily (EDAHABIA / CIB)</button>
+          <button type="button" id="pay-paypal-btn" class="btn btn-outline" style="width:100%; justify-content:center;">Pay with PayPal / Visa / Mastercard</button>
+          <button type="button" id="pay-bank-btn" class="btn btn-outline" style="width:100%; justify-content:center; border-color:rgba(255,208,0,0.4); color:#FFD000;">Bank Transfer / CCP Receipt Upload</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="max-width:1200px; margin:0 auto;">
+      <span>&copy; 2026 ADI PERFORMANCE. Cité Djillali Ahmed, Staoueli, Algeria.</span>
+      <span class="dim">contact@adi-performance.com &bull; +213 559 80 85 01</span>
+    </div>
+  </footer>
+
+  <script src="data/mockData.js?v=revamp_v2"></script>
+  <script src="app-shell.js?v=revamp_v2"></script>
+  <script>
+    (function () {
+      const data = window.ADI_DATA;
+      let pendingTokens = 0;
+
+      document.getElementById('token-packs-grid').innerHTML = data.tokenPacks.map(p => `
+        <div class="glass-panel" style="${p.popular ? 'border-color:#00F0FF; box-shadow:0 0 30px rgba(0,240,255,0.16);' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge-pill ${p.popular ? 'gold' : ''}">${p.tag}</span>
+            ${p.save ? `<span class="badge-pill green">${p.save}</span>` : ''}
+          </div>
+          <div style="font-size:2.4rem; font-weight:900; color:#fff; margin:1rem 0 0.25rem;">${p.tokens} <span style="font-size:1rem; color:#00F0FF;">Tokens</span></div>
+          <div style="font-family:var(--font-mono); color:#FFD000; font-size:1.15rem; font-weight:700;">€${p.priceEur} <span style="font-size:0.8rem; color:var(--text-secondary);">/ ${p.priceDzd.toLocaleString()} DZD</span></div>
+          <button type="button" class="btn ${p.popular ? 'btn-primary' : 'btn-outline'} js-buy-pack" data-tokens="${p.tokens}" data-label="${p.tokens} Token Bundle (€${p.priceEur})" style="width:100%; justify-content:center; margin-top:1.25rem;">Buy Bundle &rarr;</button>
+        </div>
+      `).join('');
+
+      document.getElementById('subs-grid').innerHTML = data.subscriptions.map(s => `
+        <div class="glass-panel" style="${s.popular ? 'border-color:#FFD000;' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge-pill ${s.popular ? 'gold' : ''}">${s.badge}</span>
+            <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-secondary);">1-Year Validity</span>
+          </div>
+          <h3 style="color:#fff; margin:0.9rem 0 0.25rem;">${s.name}</h3>
+          <div style="font-size:2rem; font-weight:900; color:#00F0FF;">€${s.priceEur}<span style="font-size:0.85rem; color:var(--text-secondary);">${s.period}</span></div>
+          <div style="font-family:var(--font-mono); font-size:0.76rem; color:#FFD000; margin-bottom:1rem;">(${s.monthlyEq})</div>
+          <ul style="list-style:none; padding:0; margin:0 0 1.25rem; display:flex; flex-direction:column; gap:0.5rem; font-size:0.86rem; color:#cbd5e1;">
+            ${s.features.map(f => `<li><span style="color:#00ffaa;">&#10003;</span> ${f}</li>`).join('')}
+          </ul>
+          <button type="button" class="btn ${s.popular ? 'btn-primary' : 'btn-outline'} js-buy-pack" data-tokens="40" data-label="${s.name} Annual (€${s.priceEur}/yr)" style="width:100%; justify-content:center;">Subscribe Now &rarr;</button>
+        </div>
+      `).join('');
+
+      // Solutions Matrix: Category Filter + Search + Clean Pagination (8/page)
+      const cats = ['All', 'Performance', 'Emissions', 'Motorsport', 'Transmission', 'Diagnostics', 'EEPROM'];
+      let activeCat = 'All';
+      let currentPage = 1;
+      const PAGE_SIZE = 8;
+      const searchEl = document.getElementById('sol-search');
+      const tabsEl = document.getElementById('sol-cat-tabs');
+      const tbodyEl = document.getElementById('sol-price-tbody');
+      const pagEl = document.getElementById('sol-pagination');
+
+      function renderTabs() {
+        tabsEl.innerHTML = cats.map(c => `
+          <button type="button" class="adi-tab-btn ${activeCat === c ? 'active' : ''}" data-cat="${c}" style="flex:0 0 auto; padding:0.45rem 0.9rem;">${c}</button>
+        `).join('');
+        tabsEl.querySelectorAll('button').forEach(b => {
+          b.onclick = () => { activeCat = b.dataset.cat; currentPage = 1; renderTabs(); renderTable(); };
+        });
+      }
+
+      function renderTable() {
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = data.solutions.filter(s => {
+          const matchCat = activeCat === 'All' || s.cat === activeCat;
+          const matchQ = !q || `${s.name} ${s.cat} ${s.desc}`.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const slice = filtered.slice(start, start + PAGE_SIZE);
+
+        tbodyEl.innerHTML = slice.length ? slice.map(s => `
+          <tr>
+            <td><b style="color:#fff;">${s.name}</b></td>
+            <td><span class="badge-pill">${s.cat}</span></td>
+            <td style="color:var(--text-secondary);">${s.desc}</td>
+            <td><span class="badge-pill gold">${s.tokens} Tokens</span></td>
+          </tr>
+        `).join('') : `<tr><td colspan="4" style="text-align:center;color:var(--text-secondary);">No matching solutions found.</td></tr>`;
+
+        let pageBtns = '';
+        for (let i = 1; i <= totalPages; i++) {
+          pageBtns += `<button type="button" class="adi-tab-btn ${i === currentPage ? 'active' : ''}" data-pg="${i}" style="flex:0 0 auto; padding:0.35rem 0.7rem;">${i}</button>`;
+        }
+        pagEl.innerHTML = `
+          <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary);">Showing ${slice.length ? start + 1 : 0}–${start + slice.length} of ${filtered.length} solutions</span>
+          <div style="display:flex; gap:0.4rem; align-items:center;">
+            <button type="button" class="adi-tab-btn" id="pg-prev" style="flex:0 0 auto; padding:0.35rem 0.7rem;">&lsaquo;</button>
+            ${pageBtns}
+            <button type="button" class="adi-tab-btn" id="pg-next" style="flex:0 0 auto; padding:0.35rem 0.7rem;">&rsaquo;</button>
+          </div>
+        `;
+        pagEl.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { currentPage = parseInt(b.dataset.pg, 10); renderTable(); });
+        document.getElementById('pg-prev').onclick = () => { if (currentPage > 1) { currentPage--; renderTable(); } };
+        document.getElementById('pg-next').onclick = () => { if (currentPage < totalPages) { currentPage++; renderTable(); } };
+      }
+
+      searchEl.oninput = () => { currentPage = 1; renderTable(); };
+      renderTabs();
+      renderTable();
+
+      // Payment modal
+      const modal = document.getElementById('pay-modal');
+      const summary = document.getElementById('pay-summary');
+      document.querySelectorAll('.js-buy-pack').forEach(btn => {
+        btn.onclick = () => {
+          pendingTokens = parseInt(btn.dataset.tokens, 10);
+          summary.innerHTML = `<div style="font-family:var(--font-mono);font-size:0.75rem;color:#00F0FF;">SELECTED ORDER</div><b style="color:#fff;font-size:1.1rem;">${btn.dataset.label}</b>`;
+          modal.classList.add('open');
+        };
+      });
+      document.querySelectorAll('.js-close-pay').forEach(el => el.onclick = () => modal.classList.remove('open'));
+
+      function completePayment(gateway) {
+        const current = window.ADI_STATE.getTokens();
+        window.ADI_STATE.setTokens(current + pendingTokens);
+        modal.classList.remove('open');
+        window.adiToast(`${gateway}: +${pendingTokens} Tokens credited!`);
+      }
+      document.getElementById('pay-chargily-btn').onclick = () => completePayment('Chargily EDAHABIA');
+      document.getElementById('pay-paypal-btn').onclick = () => completePayment('PayPal');
+      document.getElementById('pay-bank-btn').onclick = () => {
+        modal.classList.remove('open');
+        window.adiToast('Bank Transfer / CCP receipt submitted for verification.', 'gold');
+      };
+    })();
+  </script>
+</body>
+</html>

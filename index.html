@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=hero_subtitle_white_v1">
+  <link rel="stylesheet" href="style.css?v=bento_v4">
   
   <!-- Three.js for 3D Ring Effect -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -48,20 +48,23 @@
       </a>
       
       <div class="nav-links">
-        <a href="#diagnostic" class="scramble-hover">Telemetry</a>
-        <a href="#configurator" class="scramble-hover">Tuning Calculator</a>
-        <a href="#services" class="scramble-hover">Performance Stages</a>
-        <a href="#launchpad" class="scramble-hover">Capabilities</a>
-        <a href="#dyno-records" class="scramble-hover">Dyno Records</a>
-        <a href="#contact" class="scramble-hover">Contact</a>
+        <a href="chiptuning.html" class="scramble-hover" data-i18n="navChiptuning">File Service</a>
+        <a href="pricing.html" class="scramble-hover" data-i18n="navPricing">Pricing</a>
+        <a href="tools.html" class="scramble-hover" data-i18n="navTools">Tools Shop</a>
+        <a href="abs.html" class="scramble-hover" data-i18n="navAbs">ABS Coding</a>
       </div>
 
       <div class="nav-actions">
+        <div class="lang-switch" aria-label="Language Switcher">
+          <button type="button" class="js-lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="js-lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
+        </div>
         <button class="btn btn-outline terminal-trigger-btn" type="button" title="Open Console (Ctrl+K)">
           <span>&gt;_ CLI</span>
-          <kbd>Ctrl K</kbd>
         </button>
-        <a class="btn btn-primary" href="#contact">Book Tune</a>
+        <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
+        <a class="btn btn-primary" href="chiptuning.html" data-i18n="ctaBook">Open File Service</a>
       </div>
     </nav>
   </header>
@@ -139,388 +142,284 @@
       </div>
     </section>
 
-    <!-- LIVE AUTOMOTIVE DIAGNOSTIC CONSOLE -->
-    <section class="section" id="diagnostic">
-      <div class="section-header">
-        <span class="tag-badge">ECU TELEMETRY ENGINE</span>
-        <h2>Live Diagnostic &amp; <span class="grad-text">Flashing Simulator</span></h2>
-        <p>Interactive automotive CAN-bus terminal communicating with real-time powertrain protocols.</p>
-      </div>
-
-      <div class="terminal-window reveal">
-        <div class="win-header">
-          <div class="win-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
+    <!-- SLEEK 4-STEP FILE SERVICE PIPELINE STRIP -->
+    <section class="section" id="how-it-works" style="padding:2.5rem 1.5rem 1rem;">
+      <div class="platform-container" style="margin-bottom:0;">
+        <div class="adi-grid-4">
+          <div class="glass-panel" style="padding:1.15rem;">
+            <div style="font-family:var(--font-mono); font-size:0.72rem; color:#00F0FF;">01 // ACCOUNT</div>
+            <b style="color:#fff; display:block; margin:0.25rem 0;">Free Registration</b>
+            <span style="font-size:0.82rem; color:var(--text-secondary);">Create workshop portal account free.</span>
           </div>
-          <div class="win-title">adi@ecu-core — diagnostic console (v4.2.0-canfd)</div>
-          <div class="win-status"><span class="pulse-indicator"></span> CONNECTED TO BENCH OBD-II</div>
-        </div>
-        
-        <div class="win-body" id="terminal-body">
-          <div class="term-line"><span class="prompt">$</span> <span class="cmd">adi-telemetry --init --vehicle="BMW M3 G80 S58"</span></div>
-          <div class="term-output">
-            <span class="dim">[0.012s]</span> Establishing seed-key exchange via UDS Protocol ISO 14229... <span class="ok">[SUCCESS]</span><br>
-            <span class="dim">[0.045s]</span> Target ECU: <span class="highlight">BOSCH MG1CS024</span> | Flash Checksum: <span class="highlight">VERIFIED</span><br>
-            <span class="dim">[0.088s]</span> Engine Code: <span class="val">S58B30T0 Twin-Turbo 3.0L Inline-6</span><br>
-            <span class="dim">[0.110s]</span> Stock Map: 510 HP / 650 Nm / Boost Peak: 1.7 bar
+          <div class="glass-panel" style="padding:1.15rem;">
+            <div style="font-family:var(--font-mono); font-size:0.72rem; color:#FFD000;">02 // CREDITS</div>
+            <b style="color:#fff; display:block; margin:0.25rem 0;">Buy Tokens</b>
+            <span style="font-size:0.82rem; color:var(--text-secondary);">Chargily, PayPal or Bank + instant invoice.</span>
           </div>
-
-          <div class="term-line"><span class="prompt">$</span> <span class="cmd">adi-tune --stage="STAGE_2_ADI_PLUS" --fuel="RON98" --anti-lag=ENABLE</span></div>
-          <div class="term-output">
-            <span class="step">&gt; Writing Ignition Advance Tables (+4.2° deg BTDC)...</span> <span class="ok">[DONE]</span><br>
-            <span class="step">&gt; Scaling Rail Pressure &amp; Injector Duty Cycle (+18%)...</span> <span class="ok">[DONE]</span><br>
-            <span class="step">&gt; Calibrating Wastegate Duty Cycle (Peak: 2.35 bar)...</span> <span class="ok">[DONE]</span><br>
-            <span class="step">&gt; Flashing TCU ZF8HP76 Clamping Pressure (+25%)...</span> <span class="ok">[DONE]</span><br>
-            <span class="gr">FLASH COMPLETE: 700 HP / 880 Nm (+190 HP / +230 Nm) — AFR 11.8 TARGET LOCKED</span>
+          <div class="glass-panel" style="padding:1.15rem;">
+            <div style="font-family:var(--font-mono); font-size:0.72rem; color:#00F0FF;">03 // UPLOAD</div>
+            <b style="color:#fff; display:block; margin:0.25rem 0;">Open File Service</b>
+            <span style="font-size:0.82rem; color:var(--text-secondary);">Upload .ori/.bin &amp; select ECU solutions.</span>
           </div>
-
-          <div class="term-line active-line">
-            <span class="prompt">$</span> <span id="interactive-cmd-text">adi-telemetry --status</span><span class="cursor-block">█</span>
+          <div class="glass-panel" style="padding:1.15rem;">
+            <div style="font-family:var(--font-mono); font-size:0.72rem; color:#00ffaa;">04 // FLASH READY</div>
+            <b style="color:#fff; display:block; margin:0.25rem 0;">Download &lt; 1 Hour</b>
+            <span style="font-size:0.82rem; color:var(--text-secondary);">Receive dyno-tested checksummed file.</span>
           </div>
-        </div>
-
-        <!-- Interactive Quick Action Buttons -->
-        <div class="terminal-quickbar">
-          <span class="qb-label">QUICK TEST:</span>
-          <button class="qb-btn" data-action="stage1">Flash Stage 1 (OEM+)</button>
-          <button class="qb-btn" data-action="stage2">Flash Stage 2 (Sport Cat)</button>
-          <button class="qb-btn" data-action="turbo">Flash ADI Big Turbo</button>
-          <button class="qb-btn" data-action="crackle">Test Pop &amp; Bang Map</button>
-          <button class="qb-btn" data-action="clear">Clear Terminal</button>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE CAR TUNING CALCULATOR / CONFIGURATOR -->
+    <!-- 8-CATEGORY VEHICLE GAINS LOOKUP (Powered by ADI_DATA) -->
     <section class="section" id="configurator">
       <div class="section-header">
-        <span class="tag-badge">PERFORMANCE CALCULATOR</span>
-        <h2>Select Your Car. <span class="grad-text">Calculate Gains.</span></h2>
-        <p>Real dyno-calibrated power curves and torque increases for your exact powertrain.</p>
+        <span class="tag-badge">8-CATEGORY VEHICLE LOOKUP</span>
+        <h2>Select Your Vehicle. <span class="grad-text">Preview Gains.</span></h2>
+        <p>Cars, Trucks, Bikes, Boats, Agriculture, Bus, Quads &amp; Construction — real Stage 1/2/3 calibrations.</p>
       </div>
 
       <div class="configurator-board reveal">
-        <!-- Step 1: Vehicle & Model Selection -->
+        <!-- Step 1: 8 Vehicle Categories + Powertrain Cascade -->
         <div class="cfg-panel vehicle-selector-panel">
-          <div class="panel-tag">01 / SELECT VEHICLE</div>
-          
-          <div class="brand-grid" id="brand-selector">
-            <button class="brand-card active" data-brand="bmw">
-              <span class="brand-logo">BMW</span>
-              <span class="brand-name">M3 / M4 (G80/G82)</span>
-            </button>
-            <button class="brand-card" data-brand="audi">
-              <span class="brand-logo">AUDI</span>
-              <span class="brand-name">RS6 / RS7 (C8 4.0T)</span>
-            </button>
-            <button class="brand-card" data-brand="mercedes">
-              <span class="brand-logo">AMG</span>
-              <span class="brand-name">C63S AMG (W205 V8)</span>
-            </button>
-            <button class="brand-card" data-brand="porsche">
-              <span class="brand-logo">PORSCHE</span>
-              <span class="brand-name">911 Turbo S (992)</span>
-            </button>
-            <button class="brand-card" data-brand="vw">
-              <span class="brand-logo">VW</span>
-              <span class="brand-name">Golf R Mk8 (EA888.4)</span>
-            </button>
-            <button class="brand-card" data-brand="toyota">
-              <span class="brand-logo">TOYOTA</span>
-              <span class="brand-name">GR Supra (B58 3.0T)</span>
-            </button>
+          <div class="panel-tag">01 / VEHICLE CATEGORY</div>
+          <div class="home-type-pills" id="home-type-pills"></div>
+
+          <div class="panel-tag">02 / POWERTRAIN &amp; ECU</div>
+          <div class="home-cascade-grid">
+            <div class="home-cascade-field">
+              <label for="home-brand-select">BRAND</label>
+              <select id="home-brand-select"></select>
+            </div>
+            <div class="home-cascade-field">
+              <label for="home-model-select">MODEL</label>
+              <select id="home-model-select"></select>
+            </div>
+            <div class="home-cascade-field">
+              <label for="home-gen-select">GENERATION</label>
+              <select id="home-gen-select"></select>
+            </div>
+            <div class="home-cascade-field">
+              <label for="home-engine-select">ENGINE</label>
+              <select id="home-engine-select"></select>
+            </div>
           </div>
 
-          <!-- Stage Selection Tabs -->
-          <div class="panel-tag mt-4">02 / SELECT TUNING STAGE</div>
-          <div class="stage-tabs" id="stage-selector">
-            <button class="stage-tab active" data-stage="1">
-              <div class="stage-title">STAGE 1</div>
-              <div class="stage-desc">Stock Hardware • 100% Software</div>
+          <div class="panel-tag">03 / SELECT TUNING STAGE</div>
+          <div class="stage-tabs" id="home-stage-selector">
+            <button type="button" class="stage-tab active" data-stage="1">
+              <div class="stage-title">STAGE 1 (10T)</div>
+              <div class="stage-desc">Stock Hardware &bull; Software Only</div>
             </button>
-            <button class="stage-tab" data-stage="2">
-              <div class="stage-title">STAGE 2</div>
-              <div class="stage-desc">Downpipe + Intercooler + Map</div>
+            <button type="button" class="stage-tab" data-stage="2">
+              <div class="stage-title">STAGE 2 (13T)</div>
+              <div class="stage-desc">Downpipe / Intake / Intercooler</div>
             </button>
-            <button class="stage-tab" data-stage="3">
-              <div class="stage-title">STAGE 3 (ADI)</div>
-              <div class="stage-desc">Big Turbo + Forged + Meth/E85</div>
+            <button type="button" class="stage-tab" data-stage="3">
+              <div class="stage-title">STAGE 3 (20T)</div>
+              <div class="stage-desc">Hybrid / Big Turbo Custom</div>
             </button>
-          </div>
-
-          <div class="extra-options">
-            <label class="checkbox-container">
-              <input type="checkbox" id="tcu-option" checked>
-              <span class="checkmark"></span>
-              <span class="opt-text">Add TCU / DSG / ZF Gearbox Remap (Faster shifts &amp; torque limit removal)</span>
-            </label>
-            <label class="checkbox-container">
-              <input type="checkbox" id="pop-option" checked>
-              <span class="checkmark"></span>
-              <span class="opt-text">Add Exhaust Burble / Pop &amp; Bang Calibration (Switchable via Sport Mode)</span>
-            </label>
           </div>
         </div>
 
-        <!-- Step 2: Live Dyno HUD Metrics Display -->
+        <!-- Step 2: Live Gains Readout -->
         <div class="cfg-panel dyno-display-panel">
           <div class="dyno-header">
             <div>
-              <span class="dyno-car-name" id="dyno-car-title">BMW M3 G80 Competition (S58)</span>
-              <div class="dyno-ecu-type" id="dyno-ecu-desc">ECU: Bosch MG1CS024 • 3.0L Twin-Turbo</div>
+              <span class="dyno-car-name" id="home-lookup-title">BMW M3 / M4 (G80 / G82)</span>
+              <div class="dyno-ecu-type" id="home-lookup-ecu">3.0L S58 Twin-Turbo I6 &bull; Bosch MG1CS024</div>
             </div>
             <div class="dyno-live-tag">
-              <span class="live-dot green"></span> DYNO BENCH VERIFIED
+              <span class="live-dot green"></span> <span id="home-lookup-type-badge">CAR</span>
             </div>
           </div>
 
-          <!-- Big Metric Comparison Gauges -->
           <div class="power-metric-grid">
-            <!-- Horsepower Card -->
             <div class="power-card">
-              <div class="metric-label">HORSEPOWER (BHP)</div>
+              <div class="metric-label">HORSEPOWER (HP)</div>
               <div class="metric-comparison">
                 <div class="val-block stock">
-                  <span class="num" id="stock-hp">510</span>
+                  <span class="num" id="home-stock-hp">510</span>
                   <span class="sub">STOCK</span>
                 </div>
                 <div class="arrow-gain">&rarr;</div>
                 <div class="val-block tuned">
-                  <span class="num grad-text" id="tuned-hp">620</span>
+                  <span class="num grad-text" id="home-tuned-hp">640</span>
                   <span class="sub">TUNED</span>
                 </div>
               </div>
-              <div class="gain-badge" id="hp-gain">+110 HP GAIN</div>
+              <div class="gain-badge" id="home-hp-gain">+130 HP GAIN</div>
               <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="hp-bar" style="width: 78%;"></div>
+                <div class="progress-bar-fill" id="home-hp-bar" style="width: 78%;"></div>
               </div>
             </div>
 
-            <!-- Torque Card -->
             <div class="power-card">
               <div class="metric-label">TORQUE (NM)</div>
               <div class="metric-comparison">
                 <div class="val-block stock">
-                  <span class="num" id="stock-nm">650</span>
+                  <span class="num" id="home-stock-nm">650</span>
                   <span class="sub">STOCK</span>
                 </div>
                 <div class="arrow-gain">&rarr;</div>
                 <div class="val-block tuned">
-                  <span class="num grad-text" id="tuned-nm">800</span>
+                  <span class="num grad-text" id="home-tuned-nm">780</span>
                   <span class="sub">TUNED</span>
                 </div>
               </div>
-              <div class="gain-badge" id="nm-gain">+150 NM TORQUE</div>
+              <div class="gain-badge" id="home-nm-gain">+130 NM TORQUE</div>
               <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="nm-bar" style="width: 82%;"></div>
+                <div class="progress-bar-fill" id="home-nm-bar" style="width: 82%;"></div>
               </div>
             </div>
           </div>
 
-          <!-- Secondary Telemetry Stats -->
           <div class="secondary-telemetry-row">
             <div class="sec-stat">
-              <span class="sec-label">0-100 KM/H (0-60 MPH)</span>
-              <span class="sec-val" id="accel-stat">3.9s &rarr; 3.2s (-0.7s)</span>
+              <span class="sec-label">SUPPORTED ECUS</span>
+              <span class="sec-val" id="home-ecu-list">Bosch MG1CS024 / MG1CS201</span>
             </div>
             <div class="sec-stat">
-              <span class="sec-label">BOOST PRESSURE</span>
-              <span class="sec-val" id="boost-stat">1.7 bar &rarr; 2.2 bar</span>
+              <span class="sec-label">FUEL / POWERTRAIN</span>
+              <span class="sec-val" id="home-fuel-stat">Petrol</span>
             </div>
             <div class="sec-stat">
-              <span class="sec-label">SPEED LIMITER</span>
-              <span class="sec-val text-green">250 km/h &rarr; UNLOCKED (330+)</span>
+              <span class="sec-label">DELIVERY SLA</span>
+              <span class="sec-val text-green">1h Max &bull; Checksum OK</span>
             </div>
           </div>
 
-          <!-- Action CTA inside Configurator -->
           <div class="cfg-action-box">
             <div class="action-text">
-              <div class="price-est" id="stage-price-est">Stage 1 Package: Software + Dyno Session</div>
-              <div class="sub-guarantee">Includes Before/After Dyno Run Sheet &amp; 30-Day Money-Back Guarantee</div>
+              <div class="price-est" id="home-stage-price">Stage 1 Calibration &bull; 10 Tokens (&euro;100)</div>
+              <div class="sub-guarantee">Compatible with AutoTuner, Kess3, Flex &amp; PCMflash reads</div>
             </div>
-            <a href="#contact" class="btn btn-primary" id="book-cfg-btn">Inquire This Tune &rarr;</a>
+            <a href="chiptuning.html" class="btn btn-primary" id="book-cfg-btn">Open File Service &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3D TILT SERVICE STAGES -->
+    <!-- PLATFORM PORTALS (Matches ADI Performance Services) -->
     <section class="section" id="services">
       <div class="section-header">
-        <span class="tag-badge">ENGINEERING SPECIALTIES</span>
-        <h2>Precision Tuning. <span class="grad-text">Engineered for Extremes.</span></h2>
-        <p>No generic maps. Every calibration is customized on our AWD braked dyno.</p>
+        <span class="tag-badge">ADI PLATFORM MODULES</span>
+        <h2>Complete ECU Ecosystem. <span class="grad-text">Built for Workshops.</span></h2>
+        <p>Upload original dumps, download verified stock files, code ABS modules, and order hardware from one portal.</p>
       </div>
 
-      <div class="services-grid">
-        <!-- Service 1: Stage 1 -->
-        <article class="service-card tilt-card reveal" style="--d: 0">
-          <div class="card-glow"></div>
-          <div class="card-inner">
-            <div class="card-top">
-              <span class="card-number">01</span>
-              <span class="card-tag">SOFTWARE ONLY</span>
+      <div class="bento-grid">
+        <!-- 01 Wide Featured Card: ECU File Service -->
+        <article class="bento-card bento-wide">
+          <div class="bento-split">
+            <div>
+              <div class="card-top">
+                <span class="card-number">01</span>
+                <span class="card-tag">1H MAX DELIVERY</span>
+              </div>
+              <h3 style="font-size:1.4rem; margin:0.6rem 0 0.5rem; color:#fff;">ECU File Service</h3>
+              <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.55;">Custom WinOLS calibrations across 8 vehicle categories: Cars, Trucks, Bikes, Boats, Agriculture, Bus, Quads &amp; Construction.</p>
+              <div class="bento-pills">
+                <span class="bento-pill">STAGE 1 &bull; 10T</span>
+                <span class="bento-pill">STAGE 2 &bull; 13T</span>
+                <span class="bento-pill">STAGE 3 &bull; 20T</span>
+                <span class="bento-pill">DPF / EGR &bull; 4T</span>
+                <span class="bento-pill">ADBLUE &bull; 5T</span>
+                <span class="bento-pill">IMMO &bull; 1T</span>
+              </div>
+              <a href="chiptuning.html" class="card-link">Open File Service <span>&rarr;</span></a>
             </div>
-            <div class="card-icon">⚡</div>
-            <h3>Stage 1 ECU Calibration</h3>
-            <p>Refined ignition timing, optimized air-fuel ratio, and controlled boost curves. Safe for everyday street reliability with factory hardware.</p>
-            <ul class="spec-list">
-              <li>✓ +20% to +35% Power Increase</li>
-              <li>✓ Smoother powerband &amp; throttle response</li>
-              <li>✓ Fuel efficiency improved up to 8% at cruising speed</li>
-              <li>✓ Completely reversible to stock anytime</li>
-            </ul>
-            <a href="#contact" class="card-link">Request Stage 1 <span>&rarr;</span></a>
+            <div class="bento-visual-box">
+              <div style="font-size:0.68rem; color:#00F0FF; margin-bottom:0.55rem; letter-spacing:0.08em;">LIVE CALIBRATION QUEUE</div>
+              <div class="bento-file-row"><span>Bosch MG1CS024</span><span style="color:#00ff88;">READY &bull; 38m</span></div>
+              <div class="bento-file-row"><span>Simos 19.6 VAG</span><span style="color:#00ff88;">READY &bull; 24m</span></div>
+              <div class="bento-file-row"><span>EMS S8 Scania</span><span style="color:#FFD000;">CHECKSUM OK</span></div>
+              <div class="bento-file-row"><span>48+ Solutions</span><span style="color:#00F0FF;">1h SLA</span></div>
+            </div>
           </div>
         </article>
 
-        <!-- Service 2: Stage 2 -->
-        <article class="service-card tilt-card reveal" style="--d: 1">
-          <div class="card-glow"></div>
-          <div class="card-inner">
+        <!-- 02 Compact Card: Original ECU Files -->
+        <article class="bento-card">
+          <div>
             <div class="card-top">
               <span class="card-number">02</span>
-              <span class="card-tag">HARDWARE + SOFTWARE</span>
+              <span class="card-tag">OEM DATABASE</span>
             </div>
-            <div class="card-icon">🔥</div>
-            <h3>Stage 2 Performance</h3>
-            <p>Designed for cars with upgraded high-flow sports catalytic converters, decat downpipes, intercoolers, and cold air induction systems.</p>
-            <ul class="spec-list">
-              <li>✓ +35% to +50% Power Increase</li>
-              <li>✓ Heat soak mitigation &amp; lowered exhaust gas temps</li>
-              <li>✓ Custom pop &amp; bang / overrun exhaust burble</li>
-              <li>✓ Cat-error &amp; OPF/GPF management</li>
-            </ul>
-            <a href="#contact" class="card-link">Request Stage 2 <span>&rarr;</span></a>
+            <h3 style="font-size:1.25rem; margin:0.6rem 0 0.45rem; color:#fff;">Original ECU Files</h3>
+            <p style="color:var(--text-secondary); font-size:0.86rem; line-height:1.5;">Factory .bin &amp; .ori dumps indexed by HW/SW part number.</p>
+            <div class="bento-visual-box" style="margin:0.85rem 0 1rem;">
+              <div class="bento-file-row"><span>EDC17C74_04L906026.ori</span><span style="color:#00F0FF;">4.0 MB</span></div>
+              <div class="bento-file-row"><span>MG1CS008_4K0907559.bin</span><span style="color:#00F0FF;">4.0 MB</span></div>
+              <div class="bento-file-row"><span>MD1CS006_Renault.ori</span><span style="color:#00F0FF;">4.0 MB</span></div>
+            </div>
           </div>
+          <a href="original-files.html" class="card-link">Browse Original Files <span>&rarr;</span></a>
         </article>
 
-        <!-- Service 3: ADI Big Turbo Build -->
-        <article class="service-card tilt-card reveal" style="--d: 2">
-          <div class="card-glow"></div>
-          <div class="card-inner">
+        <!-- 03 Compact Card: ABS / ESP Coding -->
+        <article class="bento-card">
+          <div>
             <div class="card-top">
               <span class="card-number">03</span>
-              <span class="card-tag">EXTREME BUILDS</span>
+              <span class="card-tag">ONLINE GENERATOR</span>
             </div>
-            <div class="card-icon">🏎️</div>
-            <h3>ADI Big Turbo &amp; Forged Builds</h3>
-            <p>Our hallmark service. Full custom hardware fabrication, hybrid turbo integration, forged internal rebuilds, and multi-map race fuels.</p>
-            <ul class="spec-list">
-              <li>✓ +60% to +150%+ Extreme Power Gains</li>
-              <li>✓ Precision custom AWD dyno calibration</li>
-              <li>✓ Ethanol E85 / Water-Methanol injection maps</li>
-              <li>✓ Standalone ECUs (Syvecs, MoTeC, Haltech)</li>
-            </ul>
-            <a href="#contact" class="card-link">Discuss Big Turbo <span>&rarr;</span></a>
+            <h3 style="font-size:1.25rem; margin:0.6rem 0 0.45rem; color:#fff;">ABS / ESP Long Coding</h3>
+            <p style="color:var(--text-secondary); font-size:0.86rem; line-height:1.5;">Instant hex coding from VIN + serial for MK60EC1, MK100 &amp; Bosch 9.0.</p>
+            <div class="bento-hex-preview">
+              VIN: WVWZZZ1KZAW...<br>
+              HEX: 113B600D092300FE881106E590200041350000
+            </div>
           </div>
+          <a href="abs.html" class="card-link">Open ABS Coding <span>&rarr;</span></a>
         </article>
 
-        <!-- Service 4: TCU Gearbox & Motorsport Features -->
-        <article class="service-card tilt-card reveal" style="--d: 3">
-          <div class="card-glow"></div>
-          <div class="card-inner">
-            <div class="card-top">
-              <span class="card-number">04</span>
-              <span class="card-tag">TRANSMISSION &amp; EXTRAS</span>
+        <!-- 04 Wide Hardware Card: Programmers & Bench Cables -->
+        <article class="bento-card bento-wide">
+          <div class="bento-split">
+            <div>
+              <div class="card-top">
+                <span class="card-number">04</span>
+                <span class="card-tag">OFFICIAL HARDWARE</span>
+              </div>
+              <h3 style="font-size:1.4rem; margin:0.6rem 0 0.5rem; color:#fff;">Programmers &amp; Bench Cables</h3>
+              <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.55;">Official AutoTuner Master (&euro;4,900) &amp; Slave (&euro;2,900) with zero annual fees, silicone bumpers, and 10 Bosch MD1/MG1 bench cables.</p>
+              <div class="bento-pills">
+                <span class="bento-pill">AUTOTUNER MASTER</span>
+                <span class="bento-pill">SLAVE UNIT</span>
+                <span class="bento-pill">10 BENCH CABLES</span>
+                <span class="bento-pill">CHARGILY / PAYPAL</span>
+              </div>
+              <a href="tools.html" class="card-link">Visit Tools Shop <span>&rarr;</span></a>
             </div>
-            <div class="card-icon">⚙️</div>
-            <h3>TCU Transmission &amp; Track Tools</h3>
-            <p>Unlocking dual-clutch and automatic transmissions (DSG, ZF8, PDK) alongside anti-lag, 2-step launch control, and dyno diagnostics.</p>
-            <ul class="spec-list">
-              <li>✓ Up to 40% faster shift execution times</li>
-              <li>✓ Increased clutch clamping pressure prevents slipping</li>
-              <li>✓ Rolling anti-lag, launch control RPM adjustment</li>
-              <li>✓ VMAX top speed limiter deactivation</li>
-            </ul>
-            <a href="#contact" class="card-link">Request TCU Remap <span>&rarr;</span></a>
+            <div class="bento-hw-img-wrap">
+              <img src="assets/tools/autotuner.jpg" alt="AutoTuner ECU Programmer Hardware" loading="lazy">
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- INTERACTIVE LAUNCHPAD GRID (from the video!) -->
-    <section class="section" id="launchpad">
-      <div class="section-header">
-        <span class="tag-badge">CAPABILITY MATRIX</span>
-        <h2>ADI Automotive Matrix. <span class="grad-text">Hover to explore, click to inspect.</span></h2>
-        <p>36 interactive powertrain protocols, modules, and diagnostic utilities engineered in our workshop.</p>
-      </div>
-
-      <div class="launchpad-container reveal">
-        <div class="launchpad-grid" id="matrix-grid">
-          <!-- 36 pads dynamically populated or styled with glowing badges -->
-        </div>
-
-        <!-- Launchpad Telemetry Detail Viewer -->
-        <div class="launchpad-inspector" id="matrix-inspector">
-          <div class="inspector-badge">INSPECTION ACTIVE</div>
-          <h4 id="insp-title">Bosch MG1 / MD1 ECU Tuning Protocol</h4>
-          <p id="insp-desc">Full bench and OBD-II unlock protocol with anti-tuning bypass for modern BMW, VAG, Porsche, and Mercedes control units.</p>
-          <div class="insp-specs" id="insp-specs">
-            <span>Protocol: CAN-FD / DoIP</span>
-            <span>Security: SHA-256 Seed-Key</span>
-            <span>Status: Verified 100% Stable</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- DYNO RECORDS & PROOF -->
+    <!-- LATEST TUNING FILES FEED -->
     <section class="section" id="dyno-records">
       <div class="section-header">
-        <span class="tag-badge">REAL-WORLD EVIDENCE</span>
-        <h2>Recent Dyno Runs &amp; <span class="grad-text">Track Builds</span></h2>
-        <p>Tested on our 2000 HP All-Wheel Drive Linked Braked Dyno cell.</p>
+        <span class="tag-badge">RECENT DELIVERIES</span>
+        <h2>Latest Tuning <span class="grad-text">Files Delivered</span></h2>
+        <p>Live examples from our calibration desk — delivered ready-to-flash in under 60 minutes.</p>
       </div>
 
-      <div class="dyno-records-grid">
-        <div class="record-card reveal" style="--d: 0">
-          <div class="rec-car">Audi RS6 Avant C8</div>
-          <div class="rec-tune">ADI Stage 2+ • 98 RON</div>
-          <div class="rec-numbers">
-            <span class="stock-n">600 HP / 800 Nm</span>
-            <span class="gain-arrow">&rarr;</span>
-            <span class="tuned-n">820 HP / 1,060 Nm</span>
-          </div>
-          <div class="rec-delta">+220 HP / +260 Nm</div>
+      <div class="latest-files-controls">
+        <div class="latest-files-meta">
+          <span class="latest-live-pill"><span class="live-dot green"></span> LIVE DISPATCH <span class="live-wave-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          <span id="latest-files-counter">Showing 1–4 of 8</span>
         </div>
+        <div class="latest-nav-btns">
+          <button type="button" class="latest-nav-btn" id="latest-prev-btn" aria-label="Previous files">&#8249;</button>
+          <button type="button" class="latest-nav-btn" id="latest-next-btn" aria-label="Next files">&#8250;</button>
+        </div>
+      </div>
 
-        <div class="record-card highlight reveal" style="--d: 1">
-          <div class="rec-car">BMW M3 G80 S58</div>
-          <div class="rec-tune">ADI Stage 3 Hybrid Turbos • E50</div>
-          <div class="rec-numbers">
-            <span class="stock-n">510 HP / 650 Nm</span>
-            <span class="gain-arrow">&rarr;</span>
-            <span class="tuned-n">890 HP / 1,020 Nm</span>
-          </div>
-          <div class="rec-delta">+380 HP / +370 Nm</div>
-        </div>
-
-        <div class="record-card reveal" style="--d: 2">
-          <div class="rec-car">Porsche 911 Turbo S (992)</div>
-          <div class="rec-tune">ADI Stage 1 ECU + TCU Flash</div>
-          <div class="rec-numbers">
-            <span class="stock-n">650 HP / 800 Nm</span>
-            <span class="gain-arrow">&rarr;</span>
-            <span class="tuned-n">760 HP / 940 Nm</span>
-          </div>
-          <div class="rec-delta">+110 HP / +140 Nm</div>
-        </div>
-
-        <div class="record-card reveal" style="--d: 3">
-          <div class="rec-car">VW Golf 8 R 2.0 TSI</div>
-          <div class="rec-tune">Stage 2 + Intake + TCU Clutches</div>
-          <div class="rec-numbers">
-            <span class="stock-n">320 HP / 420 Nm</span>
-            <span class="gain-arrow">&rarr;</span>
-            <span class="tuned-n">440 HP / 560 Nm</span>
-          </div>
-          <div class="rec-delta">+120 HP / +140 Nm</div>
-        </div>
+      <div class="latest-files-viewport" id="latest-files-viewport">
+        <div class="latest-files-track" id="latest-files-track"></div>
       </div>
     </section>
 
@@ -595,27 +494,27 @@
       </div>
 
       <div class="foot-col">
-        <b>Navigation</b>
-        <a href="#hero">Overview</a>
-        <a href="#diagnostic">Diagnostic Terminal</a>
-        <a href="#configurator">Tuning Calculator</a>
-        <a href="#services">Performance Stages</a>
+        <b>Platform</b>
+        <a href="chiptuning.html">File Service</a>
+        <a href="original-files.html">Original ECU Files</a>
+        <a href="pricing.html">Tokens &amp; Plans</a>
+        <a href="tools.html">Tools Shop</a>
       </div>
 
       <div class="foot-col">
-        <b>Services &amp; Social</b>
-        <a href="#services">Stage 1 / 2 / 3 Tuning</a>
-        <a href="#services">Tuning File Service</a>
-        <a href="#configurator">Dyno Power Calculator</a>
+        <b>Tools &amp; Portal</b>
+        <a href="abs.html">ABS / ESP Coding</a>
+        <a href="account.html">Client Portal</a>
+        <a href="#configurator">Gains Calculator</a>
         <a href="https://www.facebook.com/adi.perfomance.2025" target="_blank" rel="noopener noreferrer">Facebook Official ↗</a>
       </div>
 
       <div class="foot-col">
         <b>HQ Workshop &amp; Lab</b>
-        <span>📍 Cité Djilali Ahmed, Staoueli, Alger</span>
-        <span>📞 +213 770 95 72 27 / +213 20 32 50 04</span>
+        <span>📍 Staoueli, Alger, Algeria</span>
+        <span>📞 +213 559 80 85 01 / +213 770 95 72 27</span>
         <span>✉️ Contact@Adi-Performance.com</span>
-        <span>⏱ Mon - Sat: 08:30 - 18:30</span>
+        <span>⏱ Sat - Fri: 08:00 - 19:00</span>
       </div>
     </div>
     
@@ -623,19 +522,6 @@
       <p>© <span id="year">2026</span> ADI Performance. All Rights Reserved. Master Tuned &amp; Tested.</p>
     </div>
   </footer>
-
-  <!-- FLOATING TELEMETRY HUD BAR (Fixed at bottom, exactly as in video!) -->
-  <div class="telemetry-hud-bar">
-    <div class="hud-item"><span class="hud-label">SCROLL</span> <span class="hud-val highlight" id="hud-scroll">0%</span></div>
-    <div class="hud-sep"></div>
-    <div class="hud-item"><span class="hud-label">TELEMETRY</span> <span class="hud-val text-green">ONLINE</span></div>
-    <div class="hud-sep"></div>
-    <div class="hud-item"><span class="hud-label">BENCH</span> <span class="hud-val">AWD DYNO READY</span></div>
-    <div class="hud-sep"></div>
-    <button class="hud-terminal-btn" id="open-terminal-modal">
-      <span class="icon">&gt;_</span> <span class="text">terminal</span> <kbd>Ctrl K</kbd>
-    </button>
-  </div>
 
   <!-- INTERACTIVE TERMINAL MODAL (Ctrl + K popup!) -->
   <div class="terminal-modal" id="terminal-modal" aria-hidden="true">
@@ -674,6 +560,233 @@
   </button>
 
   <!-- Scripts -->
+  <script src="data/mockData.js?v=revamp_v1"></script>
+  <script src="app-shell.js?v=revamp_v1"></script>
   <script src="main.js?v=overcharge_decel_v7"></script>
+  <script>
+    (function () {
+      const D = window.ADI_DATA;
+      if (!D) return;
+
+      // 1. 8-Category Vehicle Lookup
+      const typePillsEl = document.getElementById('home-type-pills');
+      const brandSel = document.getElementById('home-brand-select');
+      const modelSel = document.getElementById('home-model-select');
+      const genSel = document.getElementById('home-gen-select');
+      const engSel = document.getElementById('home-engine-select');
+      const stageBtns = document.querySelectorAll('#home-stage-selector .stage-tab');
+      let selectedType = 'Car';
+      let selectedStage = 1;
+
+      function getBrandsForType(t) {
+        return D.vehicles.filter(v => v.type === t);
+      }
+
+      function renderTypePills() {
+        if (!typePillsEl) return;
+        typePillsEl.innerHTML = D.vehicleTypes.map(vt => `
+          <button type="button" class="home-type-pill ${vt.id === selectedType ? 'active' : ''}" data-type="${vt.id}">
+            <span>${vt.icon}</span><span>${vt.label.split(' ')[0]}</span>
+          </button>
+        `).join('');
+        typePillsEl.querySelectorAll('.home-type-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedType = btn.dataset.type;
+            renderTypePills();
+            populateBrands();
+          });
+        });
+      }
+
+      function populateBrands() {
+        const list = getBrandsForType(selectedType);
+        brandSel.innerHTML = list.map((b, i) => `<option value="${i}">${b.brand}</option>`).join('');
+        populateModels();
+      }
+
+      function populateModels() {
+        const list = getBrandsForType(selectedType);
+        const brandObj = list[Number(brandSel.value) || 0];
+        if (!brandObj) return;
+        modelSel.innerHTML = brandObj.models.map((m, i) => `<option value="${i}">${m.name}</option>`).join('');
+        populateGens();
+      }
+
+      function populateGens() {
+        const list = getBrandsForType(selectedType);
+        const brandObj = list[Number(brandSel.value) || 0];
+        const modelObj = brandObj?.models[Number(modelSel.value) || 0];
+        if (!modelObj) return;
+        genSel.innerHTML = modelObj.generations.map((g, i) => `<option value="${i}">${g.name}</option>`).join('');
+        populateEngines();
+      }
+
+      function populateEngines() {
+        const list = getBrandsForType(selectedType);
+        const brandObj = list[Number(brandSel.value) || 0];
+        const modelObj = brandObj?.models[Number(modelSel.value) || 0];
+        const genObj = modelObj?.generations[Number(genSel.value) || 0];
+        if (!genObj) return;
+        engSel.innerHTML = genObj.engines.map((e, i) => `<option value="${i}">${e.name}</option>`).join('');
+        updateLookupDisplay();
+      }
+
+      function updateLookupDisplay() {
+        const list = getBrandsForType(selectedType);
+        const brandObj = list[Number(brandSel.value) || 0];
+        const modelObj = brandObj?.models[Number(modelSel.value) || 0];
+        const genObj = modelObj?.generations[Number(genSel.value) || 0];
+        const eng = genObj?.engines[Number(engSel.value) || 0];
+        if (!eng) return;
+
+        let tunedHp = eng.stage1Hp;
+        let tunedNm = eng.stage1Nm;
+        let stageInfo = 'Stage 1 Calibration • 10 Tokens (€100)';
+        if (selectedStage === 2) {
+          tunedHp = eng.stage2Hp;
+          tunedNm = eng.stage2Nm;
+          stageInfo = 'Stage 2 Calibration • 13 Tokens (€130)';
+        } else if (selectedStage === 3) {
+          tunedHp = Math.round(eng.stage2Hp * 1.12);
+          tunedNm = Math.round(eng.stage2Nm * 1.1);
+          stageInfo = 'Stage 3 Custom Turbo • 20 Tokens (€200)';
+        }
+
+        const hpGain = tunedHp - eng.stockHp;
+        const nmGain = tunedNm - eng.stockNm;
+        document.getElementById('home-lookup-title').textContent = `${brandObj.brand} ${modelObj.name}`;
+        document.getElementById('home-lookup-ecu').textContent = `${eng.name} • ${genObj.name}`;
+        document.getElementById('home-lookup-type-badge').textContent = selectedType.toUpperCase();
+        document.getElementById('home-stock-hp').textContent = eng.stockHp;
+        document.getElementById('home-tuned-hp').textContent = tunedHp;
+        document.getElementById('home-hp-gain').textContent = `+${hpGain} HP GAIN`;
+        document.getElementById('home-stock-nm').textContent = eng.stockNm;
+        document.getElementById('home-tuned-nm').textContent = tunedNm;
+        document.getElementById('home-nm-gain').textContent = `+${nmGain} NM TORQUE`;
+        document.getElementById('home-ecu-list').textContent = eng.ecus.join(' / ');
+        document.getElementById('home-fuel-stat').textContent = `${eng.fuel} (${selectedType})`;
+        document.getElementById('home-stage-price').textContent = stageInfo;
+        document.getElementById('home-hp-bar').style.width = `${Math.min(100, Math.round((tunedHp / Math.max(850, tunedHp * 1.15)) * 100))}%`;
+        document.getElementById('home-nm-bar').style.width = `${Math.min(100, Math.round((tunedNm / Math.max(1200, tunedNm * 1.15)) * 100))}%`;
+      }
+
+      if (typePillsEl && brandSel) {
+        brandSel.addEventListener('change', populateModels);
+        modelSel.addEventListener('change', populateGens);
+        genSel.addEventListener('change', populateEngines);
+        engSel.addEventListener('change', updateLookupDisplay);
+        stageBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            stageBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedStage = Number(btn.dataset.stage) || 1;
+            updateLookupDisplay();
+          });
+        });
+        renderTypePills();
+        populateBrands();
+      }
+
+      // 2. Dynamic Latest Tuning Files Carousel (4 visible out of 8)
+      const LATEST_FILES = [
+        { type: 'Car', time: '8m ago', car: 'Audi RS6 Avant C8 (4.0 TFSI)', tune: 'Bosch MG1CS008 • Stage 2 + VMAX', tool: 'AutoTuner', file: '4.0 MB .bin', stock: '600 HP / 800 Nm', tuned: '760 HP / 1,020 Nm', delta: '+160 HP / +220 Nm', stockPct: 74, gainPct: 26, highlight: false },
+        { type: 'Car', time: '19m ago', car: 'BMW M3 G80 Competition (S58)', tune: 'Bosch MG1CS024 • Stage 1 + Pop & Bang', tool: 'FEMTO + Kess3', file: '4.0 MB .bin', stock: '510 HP / 650 Nm', tuned: '620 HP / 800 Nm', delta: '+110 HP / +150 Nm', stockPct: 76, gainPct: 24, highlight: true },
+        { type: 'Car', time: '34m ago', car: 'VW Golf 8 R (2.0 TSI EA888.4)', tune: 'Continental Simos 19.6 • Stage 1 + TCU', tool: 'Flex Bench', file: '4.0 MB .bin', stock: '320 HP / 420 Nm', tuned: '395 HP / 510 Nm', delta: '+75 HP / +90 Nm', stockPct: 75, gainPct: 25, highlight: false },
+        { type: 'Truck', time: '47m ago', car: 'Scania R500 V8 (DC16)', tune: 'Motorola EMS S8 • Stage 1 + AdBlue OFF', tool: 'Kess3 OBD', file: '2.0 MB .ori', stock: '500 HP / 2,550 Nm', tuned: '585 HP / 2,950 Nm', delta: '+85 HP / +400 Nm', stockPct: 80, gainPct: 20, highlight: false },
+        { type: 'Agriculture', time: '1h ago', car: 'John Deere 8R 370 (9.0L)', tune: 'Phoenix L33 • Eco Stage 1 + EGR OFF', tool: 'AutoTuner', file: '2.5 MB .bin', stock: '370 HP / 1,680 Nm', tuned: '435 HP / 1,960 Nm', delta: '+65 HP / +280 Nm', stockPct: 79, gainPct: 21, highlight: false },
+        { type: 'Motobike', time: '2h ago', car: 'Yamaha TMAX 560 (2024)', tune: 'Keihin RH850 • Stage 1 + Rev Limit', tool: 'PCMflash', file: '1.0 MB .bin', stock: '47 HP / 55 Nm', tuned: '54 HP / 63 Nm', delta: '+7 HP / +8 Nm', stockPct: 81, gainPct: 19, highlight: false },
+        { type: 'Car', time: '3h ago', car: 'Mercedes-AMG C63S (W205 V8)', tune: 'Bosch MED17.7.5 • Stage 2 + Burble', tool: 'AutoTuner', file: '4.0 MB .bin', stock: '510 HP / 700 Nm', tuned: '670 HP / 920 Nm', delta: '+160 HP / +220 Nm', stockPct: 72, gainPct: 28, highlight: true },
+        { type: 'Boat', time: '4h ago', car: 'Sea-Doo RXT-X 300 (1630 ACE)', tune: 'Bosch ME17.8.5 • Stage 1 + RPM Unlock', tool: 'Flex Bench', file: '1.5 MB .bin', stock: '300 HP / 270 Nm', tuned: '340 HP / 305 Nm', delta: '+40 HP / +35 Nm', stockPct: 82, gainPct: 18, highlight: false }
+      ];
+
+      const trackEl = document.getElementById('latest-files-track');
+      const counterEl = document.getElementById('latest-files-counter');
+      const viewportEl = document.getElementById('latest-files-viewport');
+      const prevBtn = document.getElementById('latest-prev-btn');
+      const nextBtn = document.getElementById('latest-next-btn');
+
+      if (trackEl && viewportEl) {
+        trackEl.innerHTML = LATEST_FILES.map(f => `
+          <div class="record-card latest-file-card ${f.highlight ? 'highlight' : ''}">
+            <div class="rec-top-row">
+              <span class="rec-type-badge">${f.type.toUpperCase()}</span>
+              <span class="rec-status-pill"><span class="live-dot green"></span> READY</span>
+              <span class="rec-time">${f.time}</span>
+            </div>
+            <div class="rec-car">${f.car}</div>
+            <div class="rec-tune">${f.tune}</div>
+            <div class="rec-chips">
+              <span class="rec-chip">Tool: ${f.tool}</span>
+              <span class="rec-chip">${f.file}</span>
+              <span class="rec-chip">CHK OK</span>
+            </div>
+            <div class="rec-numbers">
+              <span class="stock-n">${f.stock}</span>
+              <span class="gain-arrow">&rarr;</span>
+              <span class="tuned-n">${f.tuned}</span>
+            </div>
+            <div class="rec-power-meter" aria-hidden="true">
+              <div class="rec-meter-stock" style="width:${f.stockPct}%"></div>
+              <div class="rec-meter-gain" style="width:${f.gainPct}%"></div>
+            </div>
+            <div class="rec-delta">${f.delta}</div>
+          </div>
+        `).join('');
+
+        let idx = 0;
+        let timer = null;
+
+        function visibleCount() {
+          if (window.innerWidth <= 640) return 1;
+          if (window.innerWidth <= 1080) return 2;
+          return 4;
+        }
+
+        function updateCarousel() {
+          const vis = visibleCount();
+          const maxIdx = Math.max(0, LATEST_FILES.length - vis);
+          if (idx > maxIdx) idx = 0;
+          if (idx < 0) idx = maxIdx;
+          const card = trackEl.querySelector('.latest-file-card');
+          const gap = 20;
+          const step = card ? card.getBoundingClientRect().width + gap : 0;
+          trackEl.style.transform = `translateX(-${idx * step}px)`;
+          if (counterEl) counterEl.textContent = `Showing ${idx + 1}–${Math.min(LATEST_FILES.length, idx + vis)} of ${LATEST_FILES.length}`;
+        }
+
+        function startAuto() {
+          stopAuto();
+          timer = setInterval(() => {
+            const vis = visibleCount();
+            const maxIdx = Math.max(0, LATEST_FILES.length - vis);
+            idx = idx >= maxIdx ? 0 : idx + 1;
+            updateCarousel();
+          }, 3500);
+        }
+
+        function stopAuto() {
+          if (timer) { clearInterval(timer); timer = null; }
+        }
+
+        prevBtn?.addEventListener('click', () => {
+          const vis = visibleCount();
+          const maxIdx = Math.max(0, LATEST_FILES.length - vis);
+          idx = idx <= 0 ? maxIdx : idx - 1;
+          updateCarousel();
+        });
+        nextBtn?.addEventListener('click', () => {
+          const vis = visibleCount();
+          const maxIdx = Math.max(0, LATEST_FILES.length - vis);
+          idx = idx >= maxIdx ? 0 : idx + 1;
+          updateCarousel();
+        });
+        viewportEl.addEventListener('mouseenter', stopAuto);
+        viewportEl.addEventListener('mouseleave', startAuto);
+        window.addEventListener('resize', updateCarousel);
+        updateCarousel();
+        startAuto();
+      }
+    })();
+  </script>
 </body>
 </html>

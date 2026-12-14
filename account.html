@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Portal &amp; Account — ADI PERFORMANCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=revamp_v1">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="logo" href="index.html">
+        <img src="assets/logo.png" alt="ADI Performance Logo" class="logo-img">
+        <div class="logo-text">
+          <b><span class="logo-adi">ADI</span> <span class="logo-perf">PERFORMANCE</span></b>
+          <span class="sub">ECU &amp; DYNO CALIBRATION</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="chiptuning.html" data-i18n="navChiptuning">File Service</a>
+        <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+        <a href="tools.html" data-i18n="navTools">Tools Shop</a>
+        <a href="abs.html" data-i18n="navAbs">ABS Coding</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button type="button" class="js-lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="js-lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
+        </div>
+        <a class="btn btn-outline js-auth-btn" href="account.html">Portal</a>
+        <a class="btn btn-primary" href="chiptuning.html" data-i18n="ctaBook">Open File Service</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="subpage-hero" style="padding-bottom:2rem;">
+      <span class="tag-badge">CLIENT PORTAL</span>
+      <h1>Workshop <span class="grad-text">Telemetry &amp; File Queue</span></h1>
+      <p id="portal-welcome">Manage active ECU calibrations, download tuned files, check credit history &amp; hardware bindings.</p>
+    </section>
+
+    <div class="platform-container">
+      <!-- KPI Row -->
+      <div class="adi-grid-4" style="margin-bottom:1.75rem;">
+        <div class="glass-panel">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">TOKEN BALANCE</div>
+          <div style="font-size:2rem;font-weight:900;color:#FFD000;margin-top:0.25rem;"><span class="js-token-balance">46</span> <span style="font-size:0.9rem;">Tokens</span></div>
+        </div>
+        <div class="glass-panel">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">ACTIVE SUBSCRIPTION</div>
+          <div style="font-size:1rem;font-weight:700;color:#00F0FF;margin-top:0.4rem;">Workshop Unlimited Lite</div>
+        </div>
+        <div class="glass-panel">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">BOUND HARDWARE</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.4rem;">
+            <span id="hw-id" style="font-family:var(--font-mono);color:#fff;">AT-M-9482-DZ</span>
+            <button id="unbind-btn" type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.72rem;">Unbind</button>
+          </div>
+        </div>
+        <div class="glass-panel">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">ADI DESKTOP APP</div>
+          <button id="dl-desktop-btn" type="button" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.45rem;padding:0.45rem;">Download Win/Mac App</button>
+        </div>
+      </div>
+
+      <!-- Waiting Files -->
+      <div class="glass-panel" style="margin-bottom:1.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <h3 style="margin:0;color:#fff;">Files in Calibration Queue</h3>
+          <a href="chiptuning.html" class="btn btn-outline" style="padding:0.4rem 0.85rem;font-size:0.8rem;">+ Upload New File</a>
+        </div>
+        <div class="adi-table-wrap">
+          <table class="adi-table">
+            <thead><tr><th>Order</th><th>Vehicle / ECU</th><th>Solutions</th><th>Cost</th><th>Status</th></tr></thead>
+            <tbody id="waiting-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Finished Files -->
+      <div class="glass-panel" style="margin-bottom:1.5rem;">
+        <h3 style="margin:0 0 1rem;color:#fff;">Ready Tuned Files</h3>
+        <div class="adi-table-wrap">
+          <table class="adi-table">
+            <thead><tr><th>Order</th><th>Vehicle / ECU</th><th>Solutions</th><th>Completed</th><th>Download</th></tr></thead>
+            <tbody id="finished-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Transactions + Profile -->
+      <div class="adi-grid-2">
+        <div class="glass-panel">
+          <h3 style="margin:0 0 1rem;color:#fff;">Credit Transactions</h3>
+          <div class="adi-table-wrap">
+            <table class="adi-table">
+              <thead><tr><th>Date</th><th>Description</th><th>Tokens</th></tr></thead>
+              <tbody id="tx-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <h3 style="margin:0 0 1rem;color:#fff;">Workshop Profile</h3>
+          <form id="profile-form">
+            <div class="adi-grid-2">
+              <div class="adi-field"><label>First Name</label><input id="prof-fn" class="adi-input" type="text"></div>
+              <div class="adi-field"><label>Last Name</label><input id="prof-ln" class="adi-input" type="text"></div>
+            </div>
+            <div class="adi-field"><label>Workshop Name</label><input id="prof-ws" class="adi-input" type="text"></div>
+            <div class="adi-field"><label>Phone</label><input id="prof-ph" class="adi-input" type="text"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Save Profile</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="max-width:1200px; margin:0 auto;">
+      <span>&copy; 2026 ADI PERFORMANCE. Cité Djillali Ahmed, Staoueli, Algeria.</span>
+      <span class="dim">contact@adi-performance.com &bull; +213 559 80 85 01</span>
+    </div>
+  </footer>
+
+  <script src="data/mockData.js?v=revamp_v1"></script>
+  <script src="app-shell.js?v=revamp_v1"></script>
+  <script>
+    (function () {
+      const acc = window.ADI_DATA.account;
+      const customOrders = JSON.parse(localStorage.getItem('adi_custom_orders') || '[]');
+      const waiting = [...customOrders, ...acc.waitingFiles];
+
+      document.getElementById('waiting-tbody').innerHTML = waiting.map(o => `
+        <tr>
+          <td><span class="badge-pill">${o.id}</span></td>
+          <td><b style="color:#fff;">${o.vehicle}</b><div style="font-size:0.78rem;color:var(--text-secondary);">${o.ecu} • ${o.uploadedAt}</div></td>
+          <td>${o.solutions.join(', ')}</td>
+          <td><span class="badge-pill gold">${o.tokens}T</span></td>
+          <td><span class="badge-pill">${o.status}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('finished-tbody').innerHTML = acc.finishedFiles.map(f => `
+        <tr>
+          <td><span class="badge-pill green">${f.id}</span></td>
+          <td><b style="color:#fff;">${f.vehicle}</b><div style="font-size:0.78rem;color:var(--text-secondary);">${f.ecu}</div></td>
+          <td>${f.solutions.join(', ')}</td>
+          <td style="font-family:var(--font-mono);font-size:0.8rem;">${f.completedAt}</td>
+          <td><button type="button" class="btn btn-primary js-dl-tuned" data-file="${f.file}" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Download .BIN</button></td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('.js-dl-tuned').forEach(b => {
+        b.onclick = () => window.adiToast(`Downloading ${b.dataset.file}...`);
+      });
+
+      document.getElementById('tx-tbody').innerHTML = acc.transactions.map(t => `
+        <tr>
+          <td style="font-family:var(--font-mono);font-size:0.8rem;">${t.date}</td>
+          <td>${t.desc}</td>
+          <td><span class="badge-pill ${t.delta.startsWith('+') ? 'green' : 'gold'}">${t.delta}</span></td>
+        </tr>
+      `).join('');
+
+      const u = window.ADI_STATE.getUser() || acc.user;
+      document.getElementById('prof-fn').value = u.firstName || acc.user.firstName;
+      document.getElementById('prof-ln').value = u.lastName || acc.user.lastName;
+      document.getElementById('prof-ws').value = u.workshop || acc.user.workshop;
+      document.getElementById('prof-ph').value = u.phone || acc.user.phone;
+
+      document.getElementById('profile-form').onsubmit = (e) => {
+        e.preventDefault();
+        window.ADI_STATE.loginUser({
+          ...u,
+          firstName: document.getElementById('prof-fn').value,
+          lastName: document.getElementById('prof-ln').value,
+          workshop: document.getElementById('prof-ws').value,
+          phone: document.getElementById('prof-ph').value
+        });
+        window.adiToast('Profile updated!');
+      };
+
+      document.getElementById('unbind-btn').onclick = () => {
+        document.getElementById('hw-id').textContent = 'UNBOUND';
+        window.adiToast('Hardware device unbound cleanly.');
+      };
+
+      document.getElementById('dl-desktop-btn').onclick = () => {
+        window.adiToast('Downloading ADI-Desktop-Setup-v2.4.exe...');
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1708,6 +1708,8 @@ let currentBrand = 'bmw';
 let currentStage = 1;
 
 function initConfigurator() {
+  const brandSelector = document.getElementById('brand-selector');
+  if (!brandSelector) return;
   const brandButtons = document.querySelectorAll('.brand-card');
   const stageButtons = document.querySelectorAll('.stage-tab');
 

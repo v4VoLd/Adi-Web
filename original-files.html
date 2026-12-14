@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Original ECU Files Database — ADI PERFORMANCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=revamp_v1">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="logo" href="index.html">
+        <img src="assets/logo.png" alt="ADI Performance Logo" class="logo-img">
+        <div class="logo-text">
+          <b><span class="logo-adi">ADI</span> <span class="logo-perf">PERFORMANCE</span></b>
+          <span class="sub">ECU &amp; DYNO CALIBRATION</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="chiptuning.html" data-i18n="navChiptuning">File Service</a>
+        <a href="original-files.html" style="color:#00F0FF;" data-i18n="navOriginal">Original Files</a>
+        <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+        <a href="tools.html" data-i18n="navTools">Tools Shop</a>
+        <a href="abs.html" data-i18n="navAbs">ABS Coding</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button type="button" class="js-lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="js-lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
+        </div>
+        <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
+        <a class="btn btn-primary" href="chiptuning.html" data-i18n="ctaBook">Open File Service</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="subpage-hero">
+      <span class="tag-badge">ORIGINAL FIRMWARE ARCHIVE</span>
+      <h1>Factory ECU <span class="grad-text">Original Files Database</span></h1>
+      <p>Search verified factory Bosch, Continental, and Delphi binary reads by HW/SW part number.</p>
+    </section>
+
+    <div class="platform-container">
+      <div class="glass-panel">
+        <div class="adi-grid-3" style="margin-bottom:1.5rem;">
+          <div class="adi-field" style="margin:0;">
+            <label>Search Model / HW / SW</label>
+            <input id="ori-search" type="text" class="adi-input" placeholder="e.g. MG1CS024, 4K0907551A, Golf 8...">
+          </div>
+          <div class="adi-field" style="margin:0;">
+            <label>Brand Filter</label>
+            <select id="ori-brand" class="adi-select">
+              <option value="">All Brands</option>
+              <option>BMW</option>
+              <option>Audi</option>
+              <option>Volkswagen</option>
+              <option>Mercedes-AMG</option>
+              <option>Porsche</option>
+            </select>
+          </div>
+          <div class="adi-field" style="margin:0;">
+            <label>Tool Format</label>
+            <select id="ori-tool" class="adi-select">
+              <option value="">All Tools</option>
+              <option>AutoTuner</option>
+              <option>KESS3</option>
+              <option>Flex</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="adi-table-wrap">
+          <table class="adi-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Vehicle</th>
+                <th>ECU</th>
+                <th>HW / SW</th>
+                <th>Size / Tool</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ori-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="max-width:1200px; margin:0 auto;">
+      <span>&copy; 2026 ADI PERFORMANCE. Cité Djillali Ahmed, Staoueli, Algeria.</span>
+      <span class="dim">contact@adi-performance.com &bull; +213 559 80 85 01</span>
+    </div>
+  </footer>
+
+  <script src="data/mockData.js?v=revamp_v1"></script>
+  <script src="app-shell.js?v=revamp_v1"></script>
+  <script>
+    (function () {
+      const files = window.ADI_DATA.originalFiles;
+      const qEl = document.getElementById('ori-search');
+      const bEl = document.getElementById('ori-brand');
+      const tEl = document.getElementById('ori-tool');
+      const tbody = document.getElementById('ori-tbody');
+
+      function render() {
+        const q = qEl.value.trim().toLowerCase();
+        const b = bEl.value;
+        const t = tEl.value;
+        const rows = files.filter(f => {
+          const matchQ = !q || `${f.id} ${f.brand} ${f.model} ${f.ecu} ${f.hw} ${f.sw}`.toLowerCase().includes(q);
+          const matchB = !b || f.brand === b;
+          const matchT = !t || f.tool === t;
+          return matchQ && matchB && matchT;
+        });
+
+        tbody.innerHTML = rows.length ? rows.map(f => `
+          <tr>
+            <td><span class="badge-pill">${f.id}</span></td>
+            <td><b style="color:#fff;">${f.brand} ${f.model}</b><div style="font-size:0.78rem;color:var(--text-secondary);">${f.engine}</div></td>
+            <td style="font-family:var(--font-mono);">${f.ecu}</td>
+            <td style="font-family:var(--font-mono);font-size:0.82rem;">HW: ${f.hw}<br>SW: ${f.sw}</td>
+            <td>${f.size} <span class="badge-pill gold" style="margin-left:4px;">${f.tool}</span></td>
+            <td><button type="button" class="btn btn-outline js-dl-ori" data-id="${f.id}" style="padding:0.4rem 0.8rem;font-size:0.78rem;">Download .ORI</button></td>
+          </tr>
+        `).join('') : `<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);">No matching original files found.</td></tr>`;
+
+        tbody.querySelectorAll('.js-dl-ori').forEach(btn => {
+          btn.onclick = () => window.adiToast(`Downloading ${btn.dataset.id}.ori (simulated)...`);
+        });
+      }
+
+      qEl.oninput = render;
+      bEl.onchange = render;
+      tEl.onchange = render;
+      render();
+    })();
+  </script>
+</body>
+</html>
