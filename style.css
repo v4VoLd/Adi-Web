@@ -2918,6 +2918,353 @@ body {
   .bento-wide { grid-column: span 1; }
   .bento-split { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   ADI DESKTOP CLIENT SHOWCASE (#desktop-app)
+   ========================================================================== */
+.desktop-showcase-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 2.25rem;
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.desktop-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 1.65rem;
+  display: grid;
+  gap: 0.65rem;
+}
+.desktop-feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+.desktop-feature-list li span {
+  color: #00F0FF;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+.desktop-stage-wrap {
+  position: relative;
+  padding: 0.75rem;
+}
+.desktop-stage-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -8% -4%;
+  background:
+    radial-gradient(circle at 28% 35%, rgba(0, 240, 255, 0.2), transparent 55%),
+    radial-gradient(circle at 78% 70%, rgba(255, 208, 0, 0.12), transparent 52%);
+  filter: blur(28px);
+  z-index: 0;
+  pointer-events: none;
+}
+.desktop-mockup-win {
+  position: relative;
+  z-index: 1;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  background: linear-gradient(165deg, rgba(13, 18, 29, 0.97), rgba(7, 10, 17, 0.99));
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.78), 0 0 38px rgba(0, 240, 255, 0.14);
+  overflow: hidden;
+  transform: perspective(1200px) rotateY(-5deg) rotateX(2deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.desktop-mockup-win::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 36px rgba(5, 8, 14, 0.72);
+  pointer-events: none;
+  border-radius: 16px;
+}
+.desktop-stage-wrap:hover .desktop-mockup-win {
+  transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(-4px);
+  border-color: rgba(0, 240, 255, 0.52);
+  box-shadow: 0 34px 75px rgba(0, 0, 0, 0.85), 0 0 46px rgba(0, 240, 255, 0.22);
+}
+@media (max-width: 980px) {
+  .desktop-mockup-win { transform: none; }
+  .desktop-stage-wrap:hover .desktop-mockup-win { transform: translateY(-3px); }
+}
+
+/* ==========================================================================
+   CHARM & DESIGN HARMONY: #configurator + #contact + H2 SCALE
+   ========================================================================== */
+.contact-content h2,
+#desktop-app h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+#configurator .configurator-board {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(14, 20, 32, 0.94), rgba(7, 10, 17, 0.98));
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 32px rgba(0, 240, 255, 0.08);
+  overflow: hidden;
+}
+#configurator .configurator-board::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00F0FF, #FFD000, transparent);
+}
+#configurator .cfg-panel {
+  background: transparent;
+  border: 0;
+}
+#configurator .dyno-display-panel {
+  background: rgba(5, 9, 16, 0.65);
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+#configurator .home-cascade-field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #00F0FF 50%), linear-gradient(135deg, #00F0FF 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2rem;
+}
+#configurator .power-card {
+  background: linear-gradient(160deg, rgba(18, 25, 40, 0.9), rgba(9, 13, 22, 0.95));
+  border: 1px solid rgba(0, 240, 255, 0.16);
+}
+#configurator .cfg-action-box {
+  border-top: 1px solid rgba(0, 240, 255, 0.16);
+}
+
+.contact-content {
+  max-width: 1240px;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+  text-align: left;
+  align-items: stretch;
+}
+.contact-info-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 2rem;
+  background: linear-gradient(165deg, rgba(16, 23, 36, 0.94), rgba(8, 12, 20, 0.98));
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  overflow: hidden;
+}
+.contact-info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00F0FF, #00ff88, transparent);
+}
+.contact-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.contact-info-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.contact-info-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #00F0FF;
+}
+.contact-info-val {
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+#contact .contact-form {
+  position: relative;
+  margin-top: 0;
+  border-radius: 18px;
+  background: linear-gradient(165deg, rgba(16, 23, 36, 0.94), rgba(8, 12, 20, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+#contact .contact-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #FFD000, #00F0FF, transparent);
+}
+@media (max-width: 980px) {
+  #configurator .dyno-display-panel { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   HARMONIZED 4-STEP PIPELINE STRIP (#how-it-works)
+   ========================================================================== */
+.adi-step-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  padding: 1.25rem 1.25rem 1.3rem;
+  border-radius: 14px;
+  background: linear-gradient(165deg, rgba(16, 23, 36, 0.94), rgba(8, 12, 20, 0.98));
+  border: 1px solid rgba(0, 240, 255, 0.16);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.adi-step-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00F0FF, transparent);
+  opacity: 0.75;
+}
+.adi-step-card.step-gold::before {
+  background: linear-gradient(90deg, transparent, #FFD000, transparent);
+}
+.adi-step-card.step-green::before {
+  background: linear-gradient(90deg, transparent, #00ff88, transparent);
+}
+.adi-step-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 240, 255, 0.14);
+}
+.adi-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+.desktop-win-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+.desktop-win-dots { display: flex; gap: 6px; }
+.desktop-win-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.desktop-win-body {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  min-height: 310px;
+}
+.desktop-sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(5, 8, 14, 0.75);
+  padding: 0.85rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.desktop-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.58rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.desktop-nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+.desktop-nav-btn.active {
+  color: #00F0FF;
+  background: rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.3);
+}
+.desktop-main-pane {
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.desktop-top-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+.desktop-dropzone {
+  border: 1px dashed rgba(0, 240, 255, 0.42);
+  border-radius: 12px;
+  background: rgba(0, 240, 255, 0.04);
+  padding: 1rem;
+  text-align: center;
+}
+.desktop-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.78rem;
+}
+.desktop-wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.desktop-wallet-box {
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+}
+@media (max-width: 980px) {
+  .desktop-showcase-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .desktop-win-body { grid-template-columns: 1fr; }
+  .desktop-sidebar { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+  .desktop-wallet-grid { grid-template-columns: 1fr; }
+}
 .latest-nav-btns {
   display: flex;
   align-items: center;

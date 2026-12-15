@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=bento_v4">
+  <link rel="stylesheet" href="style.css?v=charm_v8">
   
   <!-- Three.js for 3D Ring Effect -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -146,26 +146,38 @@
     <section class="section" id="how-it-works" style="padding:2.5rem 1.5rem 1rem;">
       <div class="platform-container" style="margin-bottom:0;">
         <div class="adi-grid-4">
-          <div class="glass-panel" style="padding:1.15rem;">
-            <div style="font-family:var(--font-mono); font-size:0.72rem; color:#00F0FF;">01 // ACCOUNT</div>
-            <b style="color:#fff; display:block; margin:0.25rem 0;">Free Registration</b>
+          <a href="#auth" class="adi-step-card" onclick="event.preventDefault(); document.querySelector('.nav .js-auth-btn')?.click();">
+            <div class="adi-step-top">
+              <span style="color:#00F0FF;">01 // ACCOUNT</span>
+              <span style="color:rgba(255,255,255,0.4);">&rarr;</span>
+            </div>
+            <b style="color:#fff; display:block; font-size:1rem; margin:0.2rem 0 0.3rem;">Free Registration</b>
             <span style="font-size:0.82rem; color:var(--text-secondary);">Create workshop portal account free.</span>
-          </div>
-          <div class="glass-panel" style="padding:1.15rem;">
-            <div style="font-family:var(--font-mono); font-size:0.72rem; color:#FFD000;">02 // CREDITS</div>
-            <b style="color:#fff; display:block; margin:0.25rem 0;">Buy Tokens</b>
+          </a>
+          <a href="pricing.html" class="adi-step-card step-gold">
+            <div class="adi-step-top">
+              <span style="color:#FFD000;">02 // CREDITS</span>
+              <span style="color:rgba(255,255,255,0.4);">&rarr;</span>
+            </div>
+            <b style="color:#fff; display:block; font-size:1rem; margin:0.2rem 0 0.3rem;">Buy Tokens</b>
             <span style="font-size:0.82rem; color:var(--text-secondary);">Chargily, PayPal or Bank + instant invoice.</span>
-          </div>
-          <div class="glass-panel" style="padding:1.15rem;">
-            <div style="font-family:var(--font-mono); font-size:0.72rem; color:#00F0FF;">03 // UPLOAD</div>
-            <b style="color:#fff; display:block; margin:0.25rem 0;">Open File Service</b>
+          </a>
+          <a href="chiptuning.html" class="adi-step-card">
+            <div class="adi-step-top">
+              <span style="color:#00F0FF;">03 // UPLOAD</span>
+              <span style="color:rgba(255,255,255,0.4);">&rarr;</span>
+            </div>
+            <b style="color:#fff; display:block; font-size:1rem; margin:0.2rem 0 0.3rem;">Open File Service</b>
             <span style="font-size:0.82rem; color:var(--text-secondary);">Upload .ori/.bin &amp; select ECU solutions.</span>
-          </div>
-          <div class="glass-panel" style="padding:1.15rem;">
-            <div style="font-family:var(--font-mono); font-size:0.72rem; color:#00ffaa;">04 // FLASH READY</div>
-            <b style="color:#fff; display:block; margin:0.25rem 0;">Download &lt; 1 Hour</b>
+          </a>
+          <a href="account.html" class="adi-step-card step-green">
+            <div class="adi-step-top">
+              <span style="color:#00ffaa;">04 // FLASH READY</span>
+              <span style="color:rgba(255,255,255,0.4);">&check;</span>
+            </div>
+            <b style="color:#fff; display:block; font-size:1rem; margin:0.2rem 0 0.3rem;">Download &lt; 1 Hour</b>
             <span style="font-size:0.82rem; color:var(--text-secondary);">Receive dyno-tested checksummed file.</span>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -423,58 +435,114 @@
       </div>
     </section>
 
+    <!-- ADI DESKTOP CLIENT SHOWCASE (Included with Subscription) -->
+    <section class="section" id="desktop-app">
+      <div class="desktop-showcase-grid">
+        <div>
+          <span class="tag-badge">INCLUDED WITH SUBSCRIPTION &bull; .NET 9</span>
+          <h2 style="margin-top:0.75rem;">ADI Desktop Client. <span class="grad-text">Workshop Workbench.</span></h2>
+          <p style="color:var(--text-secondary); margin-top:0.65rem; line-height:1.6;">Dedicated Windows &amp; macOS client with hardware-ID binding. Included exclusively with Essential, Advanced &amp; Ultimate plans.</p>
+
+          <ul class="desktop-feature-list">
+            <li><span>[01]</span> Drag &amp; drop .bin / .ori / .hex with auto ECU ID &amp; hash check</li>
+            <li><span>[02]</span> Live WebSocket order tracking (Pending &rarr; Processing &rarr; Ready)</li>
+            <li><span>[03]</span> Available vs Reserved token wallet + 1-click .mod download</li>
+            <li><span>[04]</span> Built-in calibrator tickets &amp; EN / FR / ES / DE interface</li>
+          </ul>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
+            <a href="pricing.html" class="btn btn-primary">View Subscription Plans &rarr;</a>
+            <a href="account.html" class="btn btn-outline">Client Portal</a>
+          </div>
+        </div>
+
+        <div class="desktop-stage-wrap">
+          <div class="desktop-mockup-win" aria-label="ADIapp Desktop Client Preview" style="padding:0; background:#090c12;">
+            <img src="assets/adiapp_preview.jpg" alt="ADIapp Windows Desktop Client — Precision Tuning Pure Performance" style="width:100%; height:auto; display:block; border-radius:15px;">
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT & BOOKING SECTION -->
     <section class="section contact-section" id="contact">
       <div class="contact-glow"></div>
       
       <div class="contact-content reveal">
-        <span class="tag-badge">READY TO UNLEASH PERFORMANCE?</span>
+        <span class="tag-badge">WORKSHOP DISPATCH &amp; CUSTOM TUNES</span>
         <h2>Let's Build Your <span class="grad-text">Custom Tune.</span></h2>
-        <p>Send us your vehicle specifications or book an appointment on our AWD Dyno.</p>
+        <p style="color:var(--text-secondary); max-width:640px; margin:0 auto;">Send us your vehicle specifications, book an AWD Dyno session, or contact our calibration desk in Staoueli, Alger.</p>
 
-        <!-- Booking & Inquiry Form -->
-        <form class="contact-form" id="tuning-inquiry-form" onsubmit="event.preventDefault(); submitInquiry();">
-          <div class="form-grid">
-            <div class="form-group">
-              <label>YOUR NAME</label>
-              <input type="text" id="cust-name" placeholder="John Doe" required>
-            </div>
-            <div class="form-group">
-              <label>PHONE / WHATSAPP</label>
-              <input type="tel" id="cust-phone" placeholder="+213 770 95 72 27" required>
-            </div>
-            <div class="form-group">
-              <label>CAR MAKE &amp; MODEL</label>
-              <input type="text" id="cust-car" placeholder="e.g. 2023 BMW M3 G80 Competition" required>
-            </div>
-            <div class="form-group">
-              <label>DESIRED SERVICE</label>
-              <select id="cust-service">
-                <option value="stage1">Stage 1 ECU Software Remap</option>
-                <option value="stage2">Stage 2 Hardware + Map Package</option>
-                <option value="stage3">Stage 3 / Big Turbo Build</option>
-                <option value="tcu">TCU Gearbox Remap &amp; Launch Control</option>
-                <option value="dyno">Dyno Power Run &amp; Diagnostic Check</option>
-              </select>
-            </div>
-          </div>
-          
-          <div class="form-group full-width">
-            <label>CURRENT MODIFICATIONS OR SPECIAL REQUESTS</label>
-            <textarea id="cust-notes" rows="3" placeholder="Downpipes, cold air intake, exhaust, pop & bang preference, etc."></textarea>
-          </div>
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.72rem; color:#00ff88; margin-bottom:0.5rem;">&#9679; CALIBRATION LAB ONLINE</div>
+              <h3 style="color:#fff; font-size:1.35rem; margin:0 0 1.25rem;">ADI Performance HQ</h3>
 
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-large">
-              <span>Send Tuning Request</span>
-              <span class="btn-arrow">&rarr;</span>
-            </button>
-            <a href="https://wa.me/213770957227?text=Hi%20ADI%20Performance%2C%20I%20would%20like%20to%20inquire%20about%20a%20tuning%20package" target="_blank" class="btn btn-outline btn-large whatsapp-btn">
-              <span>WhatsApp Direct Chat</span>
+              <div class="contact-info-row">
+                <span class="contact-info-label">LOCATION</span>
+                <span class="contact-info-val">Staoueli, Alger, Algeria</span>
+              </div>
+              <div class="contact-info-row">
+                <span class="contact-info-label">DIRECT LINES</span>
+                <span class="contact-info-val">+213 559 80 85 01 &bull; +213 770 95 72 27 &bull; +213 23 21 55 40</span>
+              </div>
+              <div class="contact-info-row">
+                <span class="contact-info-label">EMAIL</span>
+                <span class="contact-info-val">Contact@Adi-Performance.com</span>
+              </div>
+              <div class="contact-info-row">
+                <span class="contact-info-label">CALIBRATION HOURS</span>
+                <span class="contact-info-val">Sat &ndash; Fri: 08:00 &ndash; 19:00</span>
+              </div>
+            </div>
+
+            <a href="https://wa.me/213770957227?text=Hi%20ADI%20Performance%2C%20I%20would%20like%20to%20inquire%20about%20a%20tuning%20package" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%; justify-content:center;">
+              WhatsApp Direct Dispatch &rarr;
             </a>
           </div>
-          <div id="form-success-msg" class="success-message"></div>
-        </form>
+
+          <!-- Booking & Inquiry Form -->
+          <form class="contact-form" id="tuning-inquiry-form" onsubmit="event.preventDefault(); submitInquiry();">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>YOUR NAME</label>
+                <input type="text" id="cust-name" placeholder="Workshop or Driver Name" required>
+              </div>
+              <div class="form-group">
+                <label>PHONE / WHATSAPP</label>
+                <input type="tel" id="cust-phone" placeholder="+213 770 95 72 27" required>
+              </div>
+              <div class="form-group">
+                <label>VEHICLE MAKE &amp; MODEL</label>
+                <input type="text" id="cust-car" placeholder="e.g. 2023 BMW M3 G80 Competition" required>
+              </div>
+              <div class="form-group">
+                <label>DESIRED SERVICE</label>
+                <select id="cust-service">
+                  <option value="stage1">Stage 1 ECU Software Remap</option>
+                  <option value="stage2">Stage 2 Hardware + Map Package</option>
+                  <option value="stage3">Stage 3 / Big Turbo Build</option>
+                  <option value="tcu">TCU Gearbox Remap &amp; Launch Control</option>
+                  <option value="dyno">Dyno Power Run &amp; Diagnostic Check</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label>CURRENT MODIFICATIONS OR SPECIAL REQUESTS</label>
+              <textarea id="cust-notes" rows="3" placeholder="Downpipes, cold air intake, exhaust, pop &amp; bang preference, etc."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-large" style="width:100%; justify-content:center;">
+                <span>Send Tuning Request</span>
+                <span class="btn-arrow">&rarr;</span>
+              </button>
+            </div>
+            <div id="form-success-msg" class="success-message"></div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
