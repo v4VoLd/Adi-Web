@@ -3326,6 +3326,77 @@ body {
   .nav-links { display: none; }
   .nav-burger { display: inline-flex; }
 }
+
+/* Sign In Modal & Portal Charm Polish */
+.adi-auth-window {
+  position: relative;
+  max-width: 460px !important;
+  border: 1px solid rgba(0, 240, 255, 0.28) !important;
+  background: linear-gradient(165deg, rgba(14, 20, 32, 0.96), rgba(8, 12, 20, 0.99)) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 32px rgba(0, 240, 255, 0.14) !important;
+  overflow: hidden;
+}
+.adi-auth-window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00F0FF, #FFD000, transparent);
+}
+.adi-auth-body {
+  padding: 1.35rem 1.5rem 1.6rem;
+}
+.adi-auth-tabs {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+.adi-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+.adi-auth-form label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.7);
+}
+.adi-auth-form input[type="email"],
+.adi-auth-form input[type="password"],
+.adi-auth-form input[type="text"],
+.adi-auth-form input[type="tel"] {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 10, 18, 0.9);
+  color: #fff;
+  font-size: 0.88rem;
+  outline: none;
+}
+.adi-auth-form input:focus {
+  border-color: #00F0FF;
+}
+.platform-container .glass-panel {
+  position: relative;
+  background: linear-gradient(165deg, rgba(16, 23, 36, 0.94), rgba(8, 12, 20, 0.98));
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+}
+.platform-container .glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00F0FF, #FFD000, transparent);
+  opacity: 0.75;
+}
 .desktop-win-bar {
   display: flex;
   align-items: center;

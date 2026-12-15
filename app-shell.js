@@ -103,12 +103,12 @@
     if (!document.getElementById('adi-auth-modal')) {
       const authHtml = `
       <div id="adi-auth-modal" class="terminal-modal" aria-hidden="true">
-        <div class="terminal-modal-backdrop js-close-auth"></div>
-        <div class="terminal-modal-window adi-auth-window">
-          <div class="terminal-header">
-            <div class="term-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <div class="modal-backdrop js-close-auth"></div>
+        <div class="modal-box adi-auth-window">
+          <div class="modal-bar">
+            <div class="win-dots"><span class="dot red js-close-auth"></span><span class="dot yellow"></span><span class="dot green"></span></div>
             <div class="modal-title">adi-portal // authentication</div>
-            <button class="modal-close-btn js-close-auth">&times;</button>
+            <button type="button" class="modal-close-btn js-close-auth">&times;</button>
           </div>
           <div class="adi-auth-body">
             <div class="adi-auth-tabs">
