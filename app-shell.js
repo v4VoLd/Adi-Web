@@ -297,5 +297,34 @@
         chatMsgs.scrollTop = chatMsgs.scrollHeight;
       }, 750);
     });
+
+    // 5. Mobile Hamburger Drawer (injected automatically on all pages)
+    const navWrap = document.querySelector('.nav-wrap');
+    const navActions = document.querySelector('.nav-actions');
+    const navLinks = document.querySelector('.nav-links');
+    if (navWrap && navActions && navLinks && !document.querySelector('.nav-burger')) {
+      const burger = document.createElement('button');
+      burger.type = 'button';
+      burger.className = 'nav-burger';
+      burger.setAttribute('aria-label', 'Toggle Navigation');
+      burger.textContent = '☰';
+      navActions.appendChild(burger);
+
+      const drawer = document.createElement('div');
+      drawer.className = 'mobile-nav-drawer';
+      drawer.innerHTML = navLinks.innerHTML;
+      navWrap.appendChild(drawer);
+
+      burger.addEventListener('click', () => {
+        const open = drawer.classList.toggle('open');
+        burger.textContent = open ? '✕' : '☰';
+      });
+      drawer.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          burger.textContent = '☰';
+        });
+      });
+    }
   });
 })();

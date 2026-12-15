@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=charm_v8">
+  <link rel="stylesheet" href="style.css?v=charm_v16">
   
   <!-- Three.js for 3D Ring Effect -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -49,6 +49,7 @@
       
       <div class="nav-links">
         <a href="chiptuning.html" class="scramble-hover" data-i18n="navChiptuning">File Service</a>
+        <a href="original-files.html" class="scramble-hover">Original Files</a>
         <a href="pricing.html" class="scramble-hover" data-i18n="navPricing">Pricing</a>
         <a href="tools.html" class="scramble-hover" data-i18n="navTools">Tools Shop</a>
         <a href="abs.html" class="scramble-hover" data-i18n="navAbs">ABS Coding</a>
@@ -60,9 +61,6 @@
           <button type="button" class="js-lang-btn" data-lang="fr">FR</button>
           <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
         </div>
-        <button class="btn btn-outline terminal-trigger-btn" type="button" title="Open Console (Ctrl+K)">
-          <span>&gt;_ CLI</span>
-        </button>
         <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
         <a class="btn btn-primary" href="chiptuning.html" data-i18n="ctaBook">Open File Service</a>
       </div>
@@ -103,40 +101,40 @@
         <h1 class="hero-title reveal in scramble-target" data-value="ADI PERFORMANCE"><span class="brand-adi" style="color:#FFD000; text-shadow:none; display:inline-block;">ADI</span><span class="brand-divider" style="display:inline-block; width:0.4em;">&nbsp;</span><span class="brand-perf" style="color:#00F0FF; text-shadow:none; display:inline-block;">PERFORMANCE</span></h1>
         
         <p class="hero-subtitle reveal in">
-          Precision ECU Remapping <span class="dim">/</span> Custom Dyno Calibration <span class="dim">/</span> Big Turbo Engineering
+          ECU File Service <span class="dim">/</span> Original Files <span class="dim">/</span> ABS Coding
         </p>
 
         <div class="hero-cta-group reveal in">
-          <a class="explore-btn" href="#diagnostic">
+          <a class="explore-btn" href="chiptuning.html">
             <i></i><i></i><i></i><i></i>
-            <span>[ Start Telemetry ]</span>
+            <span>[ Open File Service ]</span>
           </a>
           <a class="explore-btn btn-secondary-frame" href="#configurator">
             <i></i><i></i><i></i><i></i>
-            <span>Configure Your Car &rarr;</span>
+            <span>Check Vehicle Gains &rarr;</span>
           </a>
         </div>
 
         <!-- Hero Stats Row -->
         <div class="hero-telemetry-row reveal in">
           <div class="stat-pill">
-            <span class="stat-num" data-count="3400">0</span><span class="stat-suffix">+</span>
-            <span class="stat-label">Cars Calibrated</span>
+            <span class="stat-num" data-count="48">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">ECU Solutions</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-pill">
-            <span class="stat-num" data-count="1200">0</span><span class="stat-suffix">HP</span>
-            <span class="stat-label">Max Dyno Build</span>
+            <span class="stat-num" data-count="8">0</span><span class="stat-suffix"></span>
+            <span class="stat-label">Vehicle Types</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-pill">
+            <span class="stat-num" data-count="60">0</span><span class="stat-suffix">m</span>
+            <span class="stat-label">Max Delivery</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-pill">
             <span class="stat-num" data-count="99">0</span><span class="stat-suffix">.8%</span>
-            <span class="stat-label">Flash Reliability</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-pill">
-            <span class="stat-num" data-count="100">0</span><span class="stat-suffix">%</span>
-            <span class="stat-label">Custom Dyno Mapped</span>
+            <span class="stat-label">Checksum Safe</span>
           </div>
         </div>
       </div>
@@ -559,6 +557,12 @@
           </div>
         </a>
         <p>Over 10 years of professional calibration and diagnostics. Delivering custom Stage 1, Stage 2, and Stage 3 firmware, individual file service, and hardware solutions across Algeria and worldwide.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/213770957227" target="_blank" rel="noopener noreferrer" class="footer-social-pill">WhatsApp</a>
+          <a href="https://www.facebook.com/adi.perfomance.2025" target="_blank" rel="noopener noreferrer" class="footer-social-pill">Facebook</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-social-pill">Instagram</a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="footer-social-pill">TikTok</a>
+        </div>
       </div>
 
       <div class="foot-col">
@@ -573,16 +577,20 @@
         <b>Tools &amp; Portal</b>
         <a href="abs.html">ABS / ESP Coding</a>
         <a href="account.html">Client Portal</a>
-        <a href="#configurator">Gains Calculator</a>
-        <a href="https://www.facebook.com/adi.perfomance.2025" target="_blank" rel="noopener noreferrer">Facebook Official ↗</a>
+        <a href="#configurator">Vehicle Gains Lookup</a>
+        <a href="#desktop-app">ADIapp Desktop</a>
       </div>
 
       <div class="foot-col">
-        <b>HQ Workshop &amp; Lab</b>
+        <b>HQ Workshop &amp; Newsletter</b>
         <span>📍 Staoueli, Alger, Algeria</span>
         <span>📞 +213 559 80 85 01 / +213 770 95 72 27</span>
         <span>✉️ Contact@Adi-Performance.com</span>
         <span>⏱ Sat - Fri: 08:00 - 19:00</span>
+        <form class="footer-newsletter" onsubmit="event.preventDefault(); window.adiToast && window.adiToast('Subscribed to ADI calibration updates!'); this.reset();">
+          <input type="email" placeholder="Workshop email..." required aria-label="Newsletter email">
+          <button type="submit" class="btn btn-primary" style="padding:0.45rem 0.75rem;font-size:0.78rem;">Join</button>
+        </form>
       </div>
     </div>
     
@@ -629,7 +637,7 @@
 
   <!-- Scripts -->
   <script src="data/mockData.js?v=revamp_v1"></script>
-  <script src="app-shell.js?v=revamp_v1"></script>
+  <script src="app-shell.js?v=charm_v12"></script>
   <script src="main.js?v=overcharge_decel_v7"></script>
   <script>
     (function () {
@@ -736,6 +744,10 @@
         document.getElementById('home-stage-price').textContent = stageInfo;
         document.getElementById('home-hp-bar').style.width = `${Math.min(100, Math.round((tunedHp / Math.max(850, tunedHp * 1.15)) * 100))}%`;
         document.getElementById('home-nm-bar').style.width = `${Math.min(100, Math.round((tunedNm / Math.max(1200, tunedNm * 1.15)) * 100))}%`;
+        const cfgBtn = document.getElementById('book-cfg-btn');
+        if (cfgBtn) {
+          cfgBtn.href = `chiptuning.html?type=${encodeURIComponent(selectedType)}&brand=${encodeURIComponent(brandObj.brand)}&stage=${selectedStage}`;
+        }
       }
 
       if (typePillsEl && brandSel) {
