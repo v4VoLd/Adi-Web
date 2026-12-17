@@ -49,7 +49,17 @@
     </section>
 
     <div class="platform-container">
-      <div class="glass-panel">
+      <div id="ori-auth-gate" class="glass-panel" style="display:none; text-align:center; padding:2.75rem 1.5rem;">
+        <span class="tag-badge">WORKSHOP LOGIN REQUIRED</span>
+        <h3 style="color:#fff; margin:0.85rem 0 0.4rem;">Sign In to Access Original ECU Files</h3>
+        <p style="color:var(--text-secondary); max-width:520px; margin:0 auto 1.35rem;">Factory .ori/.bin archives are restricted to registered ADI workshop accounts.</p>
+        <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="window.openAuthModal && window.openAuthModal('login')">Sign In &rarr;</button>
+          <button type="button" class="btn btn-outline" onclick="window.openAuthModal && window.openAuthModal('register')">Create Free Account</button>
+        </div>
+      </div>
+
+      <div id="ori-archive-panel" class="glass-panel" style="display:none;">
         <div class="adi-grid-3" style="margin-bottom:1.5rem;">
           <div class="adi-field" style="margin:0;">
             <label>Search Model / HW / SW</label>
@@ -104,7 +114,7 @@
   </footer>
 
   <script src="data/mockData.js?v=revamp_v3"></script>
-  <script src="app-shell.js?v=i18n_v23"></script>
+  <script src="app-shell.js?v=gates_v26"></script>
   <script>
     (function () {
       const files = window.ADI_DATA.originalFiles;
@@ -112,6 +122,16 @@
       const bEl = document.getElementById('ori-brand');
       const tEl = document.getElementById('ori-tool');
       const tbody = document.getElementById('ori-tbody');
+      const gateEl = document.getElementById('ori-auth-gate');
+      const panelEl = document.getElementById('ori-archive-panel');
+
+      function syncOriAccess() {
+        const logged = !!window.ADI_STATE.getUser();
+        gateEl.style.display = logged ? 'none' : 'block';
+        panelEl.style.display = logged ? 'block' : 'none';
+      }
+      syncOriAccess();
+      window.addEventListener('adi:auth', syncOriAccess);
 
       function render() {
         const q = qEl.value.trim().toLowerCase();

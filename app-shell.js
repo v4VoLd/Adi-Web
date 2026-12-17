@@ -122,6 +122,7 @@
         };
       }
     });
+    window.dispatchEvent(new CustomEvent('adi:auth', { detail: { user } }));
   }
 
   // Toast helper

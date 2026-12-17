@@ -48,7 +48,7 @@
       <p>Select vehicle, ECU hardware, and calibration solutions. Instant token calculation with 15–25 min WinOLS turnaround.</p>
       <div style="display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;margin-top:1.25rem;">
         <a href="#ecu-dropzone" class="btn btn-primary" style="padding:0.75rem 1.5rem;" onclick="document.getElementById('ecu-dropzone')?.scrollIntoView({behavior:'smooth',block:'center'});">Upload ECU File &darr;</a>
-        <a href="account.html?tab=files" class="btn btn-outline" style="padding:0.75rem 1.35rem;">View My Files Queue &rarr;</a>
+        <a id="view-queue-btn" href="account.html?tab=files" class="btn btn-outline" style="padding:0.75rem 1.35rem;display:none;">View My Files Queue &rarr;</a>
       </div>
     </section>
 
@@ -138,7 +138,7 @@
   </footer>
 
   <script src="data/mockData.js?v=revamp_v3"></script>
-  <script src="app-shell.js?v=i18n_v23"></script>
+  <script src="app-shell.js?v=gates_v26"></script>
   <script>
     (function () {
       const data = window.ADI_DATA;
@@ -162,8 +162,21 @@
       let selectedSolIds = new Set([stageId]);
       let chosenFile = 'Stock_ECU_Read.bin';
 
-      function fillSelect(el, items, labelFn) {
-        el.innerHTML = items.map((it, idx) => `<option value="${idx}">${labelFn(it)}</option>`).join('');
+      function syncQueueBtn() {
+        const qb = document.getElementById('view-queue-btn');
+        if (qb) qb.style.display = window.ADI_STATE.getUser() ? 'inline-flex' : 'none';
+      }
+      syncQueueBtn();
+      window.addEventListener('adi:auth', syncQueueBtn);
+
+      function resetSelect(el, placeholder) {
+        el.innerHTML = `<option value="">${placeholder}</option>`;
+        el.disabled = true;
+      }
+
+      function fillSelect(el, items, labelFn, placeholder) {
+        el.disabled = false;
+        el.innerHTML = `<option value="">${placeholder}</option>` + items.map((it, idx) => `<option value="${idx}">${labelFn(it)}</option>`).join('');
       }
 
       function filteredBrands() {
@@ -181,33 +194,53 @@
       }
 
       function renderVehicles() {
-        fillSelect(selBrand, filteredBrands(), v => v.brand);
-        updateModels();
+        fillSelect(selBrand, filteredBrands(), v => v.brand, '-- Select Brand --');
+        resetSelect(selModel, '-- Select Brand first --');
+        resetSelect(selGen, '-- Select Model first --');
+        resetSelect(selEngine, '-- Select Generation first --');
+        resetSelect(selEcu, '-- Select Engine first --');
+        dynoPreview.style.display = 'none';
       }
       function updateModels() {
-        const b = filteredBrands()[selBrand.value || 0];
-        fillSelect(selModel, b.models, m => m.name);
-        updateGens();
+        if (selBrand.value === '') return renderVehicles();
+        const b = filteredBrands()[selBrand.value];
+        fillSelect(selModel, b.models, m => m.name, '-- Select Model --');
+        resetSelect(selGen, '-- Select Model first --');
+        resetSelect(selEngine, '-- Select Generation first --');
+        resetSelect(selEcu, '-- Select Engine first --');
+        dynoPreview.style.display = 'none';
       }
       function updateGens() {
-        const b = filteredBrands()[selBrand.value || 0];
-        const m = b.models[selModel.value || 0];
-        fillSelect(selGen, m.generations, g => g.name);
-        updateEngines();
+        if (selModel.value === '') return updateModels();
+        const b = filteredBrands()[selBrand.value];
+        const m = b.models[selModel.value];
+        fillSelect(selGen, m.generations, g => g.name, '-- Select Generation --');
+        resetSelect(selEngine, '-- Select Generation first --');
+        resetSelect(selEcu, '-- Select Engine first --');
+        dynoPreview.style.display = 'none';
       }
       function updateEngines() {
-        const b = filteredBrands()[selBrand.value || 0];
-        const m = b.models[selModel.value || 0];
-        const g = m.generations[selGen.value || 0];
-        fillSelect(selEngine, g.engines, e => `${e.name} (${e.fuel})`);
-        updateEcus();
+        if (selGen.value === '') return updateGens();
+        const b = filteredBrands()[selBrand.value];
+        const m = b.models[selModel.value];
+        const g = m.generations[selGen.value];
+        fillSelect(selEngine, g.engines, e => `${e.name} (${e.fuel})`, '-- Select Engine --');
+        resetSelect(selEcu, '-- Select Engine first --');
+        dynoPreview.style.display = 'none';
       }
       function updateEcus() {
-        const b = filteredBrands()[selBrand.value || 0];
-        const m = b.models[selModel.value || 0];
-        const g = m.generations[selGen.value || 0];
-        const eng = g.engines[selEngine.value || 0];
-        fillSelect(selEcu, eng.ecus, x => x);
+        if (selEngine.value === '') {
+          resetSelect(selEcu, '-- Select Engine first --');
+          dynoPreview.style.display = 'none';
+          return;
+        }
+        const b = filteredBrands()[selBrand.value];
+        const m = b.models[selModel.value];
+        const g = m.generations[selGen.value];
+        const eng = g.engines[selEngine.value];
+        fillSelect(selEcu, eng.ecus, x => x, '-- Select ECU --');
+        if (eng.ecus.length) selEcu.value = '0';
+        dynoPreview.style.display = 'flex';
         dynoPreview.innerHTML = `
           <div><div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-secondary);">STOCK</div><b style="color:#fff;">${eng.stockHp} HP / ${eng.stockNm} Nm</b></div>
           <div><div style="font-family:var(--font-mono);font-size:0.7rem;color:#00F0FF;">STAGE 1</div><b style="color:#00F0FF;">${eng.stage1Hp} HP / ${eng.stage1Nm} Nm</b></div>

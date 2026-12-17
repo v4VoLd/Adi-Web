@@ -52,7 +52,17 @@
     </section>
 
     <div class="platform-container" style="max-width:840px;">
-      <div class="glass-panel">
+      <div id="abs-auth-gate" class="glass-panel" style="display:none; text-align:center; padding:2.75rem 1.5rem;">
+        <span class="tag-badge">SUBSCRIPTION &amp; LOGIN REQUIRED</span>
+        <h3 style="color:#fff; margin:0.85rem 0 0.4rem;">Sign In With Active Subscription</h3>
+        <p style="color:var(--text-secondary); max-width:520px; margin:0 auto 1.35rem;">Online ABS / ESP Long Coding is included exclusively with active Essential, Advanced &amp; Ultimate plans.</p>
+        <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="window.openAuthModal && window.openAuthModal('login')">Sign In &rarr;</button>
+          <a href="pricing.html#subscriptions" class="btn btn-outline">View Annual Plans</a>
+        </div>
+      </div>
+
+      <div id="abs-tool-panel" class="glass-panel" style="display:none;">
         <div class="adi-grid-2">
           <div class="adi-field">
             <label>ABS Control Module</label>
@@ -99,7 +109,7 @@
   </footer>
 
   <script src="data/mockData.js?v=revamp_v3"></script>
-  <script src="app-shell.js?v=i18n_v23"></script>
+  <script src="app-shell.js?v=gates_v26"></script>
   <script>
     (function () {
       const mods = window.ADI_DATA.absModules;
@@ -109,6 +119,16 @@
       const cfgEl = document.getElementById('abs-config');
       const outBox = document.getElementById('abs-output-box');
       const outVal = document.getElementById('abs-code-val');
+      const absGate = document.getElementById('abs-auth-gate');
+      const absPanel = document.getElementById('abs-tool-panel');
+
+      function syncAbsAccess() {
+        const logged = !!window.ADI_STATE.getUser();
+        absGate.style.display = logged ? 'none' : 'block';
+        absPanel.style.display = logged ? 'block' : 'none';
+      }
+      syncAbsAccess();
+      window.addEventListener('adi:auth', syncAbsAccess);
 
       selMod.innerHTML = mods.map((m, i) => `<option value="${i}">${m.brand} — ${m.module}</option>`).join('');
       function updateHint() {
