@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=charm_v17">
+  <link rel="stylesheet" href="style.css?v=navbtn_v22">
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
@@ -24,7 +24,7 @@
       </a>
       <div class="nav-links">
         <a href="chiptuning.html" data-i18n="navChiptuning">File Service</a>
-        <a href="original-files.html">Original Files</a>
+        <a href="original-files.html" data-i18n="navOriginal">Original Files</a>
         <a href="pricing.html" data-i18n="navPricing">Pricing</a>
         <a href="tools.html" data-i18n="navTools">Tools Shop</a>
         <a href="abs.html" data-i18n="navAbs">ABS Coding</a>
@@ -36,7 +36,7 @@
           <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
         </div>
         <a class="btn btn-outline js-auth-btn" href="account.html">Portal</a>
-        <a class="btn btn-primary" href="chiptuning.html" data-i18n="ctaBook">Open File Service</a>
+        <a class="btn btn-primary js-auth-cta" href="#register" data-i18n="ctaGetStarted">Get Started</a>
       </div>
     </nav>
   </header>
@@ -49,57 +49,69 @@
     </section>
 
     <div class="platform-container">
-      <!-- KPI Row -->
-      <div class="adi-grid-4" style="margin-bottom:1.75rem;">
-        <div class="glass-panel">
-          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">TOKEN BALANCE</div>
-          <div style="font-size:2rem;font-weight:900;color:#FFD000;margin-top:0.25rem;"><span class="js-token-balance">46</span> <span style="font-size:0.9rem;">Tokens</span></div>
+      <!-- Top Account Summary Bar (Matches ADI Live Account Header) -->
+      <div class="glass-panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;padding:1.15rem 1.5rem;">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:#00F0FF;">WORKSHOP ACCOUNT</div>
+          <h2 id="portal-user-name" style="margin:0.15rem 0 0;color:#fff;font-size:1.35rem;">Yacine Benali</h2>
         </div>
-        <div class="glass-panel">
-          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">ACTIVE SUBSCRIPTION</div>
-          <div style="font-size:1.05rem;font-weight:800;color:#00F0FF;margin-top:0.35rem;">ULTIMATE Annual</div>
-          <div style="font-family:var(--font-mono);font-size:0.7rem;color:#00ff88;margin-top:0.2rem;">15 uploads/day &bull; ABS + Desktop</div>
-        </div>
-        <div class="glass-panel">
-          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">BOUND HARDWARE</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.4rem;">
-            <span id="hw-id" style="font-family:var(--font-mono);color:#fff;">AT-M-9482-DZ</span>
-            <button id="unbind-btn" type="button" class="btn btn-outline" style="padding:0.25rem 0.6rem;font-size:0.72rem;">Unbind</button>
+        <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+          <div style="text-align:right;">
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-secondary);">FILES PENDING</div>
+            <div style="font-family:var(--font-mono);font-size:1.15rem;font-weight:800;color:#FFD000;" id="portal-pending-count">2</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-secondary);">MY BALANCE</div>
+            <div style="font-family:var(--font-mono);font-size:1.15rem;font-weight:800;color:#00F0FF;"><span class="js-token-balance">46</span> TOKEN(S)</div>
           </div>
         </div>
+      </div>
+
+      <!-- 5-Tab Portal Navigation -->
+      <div class="adi-tabs" id="portal-tabs" style="margin-bottom:1.5rem;flex-wrap:wrap;">
+        <button type="button" class="adi-tab-btn active" data-ptab="files">My Files</button>
+        <button type="button" class="adi-tab-btn" data-ptab="balance">My Balance</button>
+        <button type="button" class="adi-tab-btn" data-ptab="subscriptions">My Subscriptions</button>
+        <button type="button" class="adi-tab-btn" data-ptab="services">Acquired Services</button>
+        <button type="button" class="adi-tab-btn" data-ptab="info">My Info</button>
+      </div>
+
+      <!-- TAB 1: MY FILES -->
+      <div class="portal-pane" data-ppane="files">
+        <div class="glass-panel" style="margin-bottom:1.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.75rem;">
+            <h3 style="margin:0;color:#fff;">Files in Calibration Queue</h3>
+            <a href="chiptuning.html" class="btn btn-primary" style="padding:0.45rem 0.95rem;font-size:0.82rem;">+ Upload New File</a>
+          </div>
+          <div class="adi-table-wrap">
+            <table class="adi-table">
+              <thead><tr><th>Order</th><th>Vehicle / ECU</th><th>Solutions</th><th>Cost</th><th>Status</th></tr></thead>
+              <tbody id="waiting-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="glass-panel">
-          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">ADI DESKTOP APP</div>
-          <button id="dl-desktop-btn" type="button" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.45rem;padding:0.45rem;">Download Win/Mac App</button>
+          <h3 style="margin:0 0 1rem;color:#fff;">Ready Tuned Files</h3>
+          <div class="adi-table-wrap">
+            <table class="adi-table">
+              <thead><tr><th>Order</th><th>Vehicle / ECU</th><th>Solutions</th><th>Completed</th><th>Download</th></tr></thead>
+              <tbody id="finished-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- Waiting Files -->
-      <div class="glass-panel" style="margin-bottom:1.5rem;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-          <h3 style="margin:0;color:#fff;">Files in Calibration Queue</h3>
-          <a href="chiptuning.html" class="btn btn-outline" style="padding:0.4rem 0.85rem;font-size:0.8rem;">+ Upload New File</a>
+      <!-- TAB 2: MY BALANCE -->
+      <div class="portal-pane" data-ppane="balance" style="display:none;">
+        <div class="glass-panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">AVAILABLE CREDIT</div>
+            <div style="font-size:2.1rem;font-weight:900;color:#FFD000;margin-top:0.2rem;"><span class="js-token-balance">46</span> <span style="font-size:0.95rem;">Tokens</span></div>
+          </div>
+          <a href="pricing.html" class="btn btn-primary">Buy Token Pack &rarr;</a>
         </div>
-        <div class="adi-table-wrap">
-          <table class="adi-table">
-            <thead><tr><th>Order</th><th>Vehicle / ECU</th><th>Solutions</th><th>Cost</th><th>Status</th></tr></thead>
-            <tbody id="waiting-tbody"></tbody>
-          </table>
-        </div>
-      </div>
 
-      <!-- Finished Files -->
-      <div class="glass-panel" style="margin-bottom:1.5rem;">
-        <h3 style="margin:0 0 1rem;color:#fff;">Ready Tuned Files</h3>
-        <div class="adi-table-wrap">
-          <table class="adi-table">
-            <thead><tr><th>Order</th><th>Vehicle / ECU</th><th>Solutions</th><th>Completed</th><th>Download</th></tr></thead>
-            <tbody id="finished-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Transactions + Profile -->
-      <div class="adi-grid-2">
         <div class="glass-panel">
           <h3 style="margin:0 0 1rem;color:#fff;">Credit Transactions</h3>
           <div class="adi-table-wrap">
@@ -109,17 +121,73 @@
             </table>
           </div>
         </div>
+      </div>
 
-        <div class="glass-panel">
-          <h3 style="margin:0 0 1rem;color:#fff;">Workshop Profile</h3>
+      <!-- TAB 3: MY SUBSCRIPTIONS -->
+      <div class="portal-pane" data-ppane="subscriptions" style="display:none;">
+        <div class="adi-grid-3">
+          <div class="glass-panel">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">ACTIVE SUBSCRIPTION</div>
+            <div style="font-size:1.25rem;font-weight:800;color:#00F0FF;margin-top:0.35rem;">ULTIMATE Annual</div>
+            <div style="font-family:var(--font-mono);font-size:0.76rem;color:#00ff88;margin-top:0.25rem;">Valid until 26-12-2026</div>
+            <a href="pricing.html#subscriptions" class="btn btn-outline" style="width:100%;justify-content:center;margin-top:1rem;">Manage / Upgrade</a>
+          </div>
+
+          <div class="glass-panel">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">BOUND HARDWARE (HWID)</div>
+            <div id="hw-id" style="font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:#fff;margin-top:0.45rem;">AT-M-9482-DZ</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.2rem;">1 active desktop workstation bound</div>
+            <button id="unbind-btn" type="button" class="btn btn-outline" style="width:100%;justify-content:center;margin-top:1rem;">Unbind Hardware</button>
+          </div>
+
+          <div class="glass-panel">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">ADI DESKTOP APP (v1.1.0)</div>
+            <div style="font-size:0.95rem;font-weight:700;color:#fff;margin-top:0.45rem;">Windows &amp; macOS Client</div>
+            <div style="font-size:0.78rem;color:#00ff88;margin-top:0.2rem;">Included with active plan</div>
+            <button id="dl-desktop-btn" type="button" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:1rem;">Download Desktop App</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: ACQUIRED SERVICES -->
+      <div class="portal-pane" data-ppane="services" style="display:none;">
+        <div class="adi-grid-3">
+          <div class="glass-panel">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:#00F0FF;">DAILY FILE QUOTA</div>
+            <div style="font-size:1.5rem;font-weight:800;color:#fff;margin:0.35rem 0;">15 / 15 <span style="font-size:0.85rem;color:var(--text-secondary);">uploads/day</span></div>
+            <a href="chiptuning.html" class="card-link" style="font-size:0.82rem;">Open File Service &rarr;</a>
+          </div>
+          <div class="glass-panel">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:#FFD000;">ORIGINAL ARCHIVE</div>
+            <div style="font-size:1.5rem;font-weight:800;color:#fff;margin:0.35rem 0;">10 / 10 <span style="font-size:0.85rem;color:var(--text-secondary);">downloads/day</span></div>
+            <a href="original-files.html" class="card-link" style="font-size:0.82rem;">Browse Original Files &rarr;</a>
+          </div>
+          <div class="glass-panel">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:#00ff88;">ABS / ESP CODING</div>
+            <div style="font-size:1.5rem;font-weight:800;color:#fff;margin:0.35rem 0;">3 / 3 <span style="font-size:0.85rem;color:var(--text-secondary);">codes/day</span></div>
+            <a href="abs.html" class="card-link" style="font-size:0.82rem;">Open ABS Generator &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: MY INFO -->
+      <div class="portal-pane" data-ppane="info" style="display:none;">
+        <div class="glass-panel" style="max-width:720px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.15rem;flex-wrap:wrap;gap:0.5rem;">
+            <h3 style="margin:0;color:#fff;">Workshop Profile</h3>
+            <button type="button" id="logout-btn" class="btn btn-outline" style="padding:0.4rem 0.85rem;font-size:0.78rem;">Sign Out</button>
+          </div>
           <form id="profile-form">
             <div class="adi-grid-2">
               <div class="adi-field"><label>First Name</label><input id="prof-fn" class="adi-input" type="text"></div>
               <div class="adi-field"><label>Last Name</label><input id="prof-ln" class="adi-input" type="text"></div>
             </div>
+            <div class="adi-grid-2">
+              <div class="adi-field"><label>Email</label><input id="prof-em" class="adi-input" type="email"></div>
+              <div class="adi-field"><label>Phone Number</label><input id="prof-ph" class="adi-input" type="text"></div>
+            </div>
             <div class="adi-field"><label>Workshop Name</label><input id="prof-ws" class="adi-input" type="text"></div>
-            <div class="adi-field"><label>Phone</label><input id="prof-ph" class="adi-input" type="text"></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Save Profile</button>
+            <button type="submit" class="btn btn-primary" style="justify-content:center;padding:0.7rem 1.75rem;">Save Changes</button>
           </form>
         </div>
       </div>
@@ -133,13 +201,30 @@
     </div>
   </footer>
 
-  <script src="data/mockData.js?v=revamp_v1"></script>
-  <script src="app-shell.js?v=charm_v17"></script>
+  <script src="data/mockData.js?v=revamp_v3"></script>
+  <script src="app-shell.js?v=i18n_v23"></script>
   <script>
     (function () {
       const acc = window.ADI_DATA.account;
       const customOrders = JSON.parse(localStorage.getItem('adi_custom_orders') || '[]');
       const waiting = [...customOrders, ...acc.waitingFiles];
+
+      // Portal Tabs + ?tab= query support
+      const tabBtns = document.querySelectorAll('#portal-tabs .adi-tab-btn');
+      const panes = document.querySelectorAll('.portal-pane');
+      function activatePortalTab(t) {
+        tabBtns.forEach(b => b.classList.toggle('active', b.dataset.ptab === t));
+        panes.forEach(p => { p.style.display = p.dataset.ppane === t ? 'block' : 'none'; });
+      }
+      tabBtns.forEach(btn => {
+        btn.onclick = () => activatePortalTab(btn.dataset.ptab);
+      });
+      const qTab = new URLSearchParams(window.location.search).get('tab');
+      if (qTab && ['files', 'balance', 'subscriptions', 'services', 'info'].includes(qTab)) {
+        activatePortalTab(qTab);
+      }
+
+      document.getElementById('portal-pending-count').textContent = String(waiting.length);
 
       document.getElementById('waiting-tbody').innerHTML = waiting.map(o => `
         <tr>
@@ -174,21 +259,31 @@
       `).join('');
 
       const u = window.ADI_STATE.getUser() || acc.user;
+      document.getElementById('portal-user-name').textContent = `${u.firstName || acc.user.firstName} ${u.lastName || acc.user.lastName}`;
       document.getElementById('prof-fn').value = u.firstName || acc.user.firstName;
       document.getElementById('prof-ln').value = u.lastName || acc.user.lastName;
+      document.getElementById('prof-em').value = u.email || acc.user.email;
       document.getElementById('prof-ws').value = u.workshop || acc.user.workshop;
       document.getElementById('prof-ph').value = u.phone || acc.user.phone;
 
       document.getElementById('profile-form').onsubmit = (e) => {
         e.preventDefault();
-        window.ADI_STATE.loginUser({
+        const updated = {
           ...u,
           firstName: document.getElementById('prof-fn').value,
           lastName: document.getElementById('prof-ln').value,
+          email: document.getElementById('prof-em').value,
           workshop: document.getElementById('prof-ws').value,
           phone: document.getElementById('prof-ph').value
-        });
+        };
+        window.ADI_STATE.loginUser(updated);
+        document.getElementById('portal-user-name').textContent = `${updated.firstName} ${updated.lastName}`;
         window.adiToast('Profile updated!');
+      };
+
+      document.getElementById('logout-btn').onclick = () => {
+        window.ADI_STATE.logoutUser();
+        window.location.href = 'index.html';
       };
 
       document.getElementById('unbind-btn').onclick = () => {
@@ -197,7 +292,7 @@
       };
 
       document.getElementById('dl-desktop-btn').onclick = () => {
-        window.adiToast('Downloading ADI-Desktop-Setup-v2.4.exe...');
+        window.adiToast('Downloading ADIapp-Setup-v1.1.0.exe...');
       };
     })();
   </script>

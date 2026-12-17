@@ -340,8 +340,8 @@ window.ADI_DATA = {
 
   // 8. Multilingual UI Labels (EN / FR / AR)
   i18n: {
-    en: { navHome: 'Home', navChiptuning: 'File Service', navPricing: 'Pricing', navTools: 'Tools Shop', navAbs: 'ABS Coding', navAccount: 'Portal', ctaBook: 'Open File Service' },
-    fr: { navHome: 'Accueil', navChiptuning: 'Service Fichiers', navPricing: 'Tarifs', navTools: 'Outils', navAbs: 'Codage ABS', navAccount: 'Portail', ctaBook: 'Envoyer un Fichier' },
-    ar: { navHome: 'الرئيسية', navChiptuning: 'خدمة الملفات', navPricing: 'الأسعار', navTools: 'أدوات البرمجة', navAbs: 'تشفير ABS', navAccount: 'حسابي', ctaBook: 'إرسال ملف' }
+    en: { navHome: 'Home', navChiptuning: 'File Service', navOriginal: 'Original Files', navPricing: 'Pricing', navTools: 'Tools Shop', navAbs: 'ABS Coding', navAccount: 'Portal', ctaBook: 'Open File Service', ctaGetStarted: 'Get Started' },
+    fr: { navHome: 'Accueil', navChiptuning: 'Service Fichiers', navOriginal: 'Fichiers Origine', navPricing: 'Tarifs', navTools: 'Outils', navAbs: 'Codage ABS', navAccount: 'Portail', ctaBook: 'Envoyer un Fichier', ctaGetStarted: 'Commencer' },
+    ar: { navHome: 'الرئيسية', navChiptuning: 'خدمة الملفات', navOriginal: 'الملفات الأصلية', navPricing: 'الأسعار', navTools: 'أدوات البرمجة', navAbs: 'تشفير ABS', navAccount: 'حسابي', ctaBook: 'إرسال ملف', ctaGetStarted: 'ابدأ الآن' }
   }
 };

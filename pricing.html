@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=charm_v17">
+  <link rel="stylesheet" href="style.css?v=navbtn_v22">
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
@@ -24,7 +24,7 @@
       </a>
       <div class="nav-links">
         <a href="chiptuning.html" data-i18n="navChiptuning">File Service</a>
-        <a href="original-files.html">Original Files</a>
+        <a href="original-files.html" data-i18n="navOriginal">Original Files</a>
         <a href="pricing.html" style="color:#00F0FF;" data-i18n="navPricing">Pricing</a>
         <a href="tools.html" data-i18n="navTools">Tools Shop</a>
         <a href="abs.html" data-i18n="navAbs">ABS Coding</a>
@@ -36,7 +36,7 @@
           <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
         </div>
         <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
-        <a class="btn btn-primary" href="chiptuning.html" data-i18n="ctaBook">Open File Service</a>
+        <a class="btn btn-primary js-auth-cta" href="#register" data-i18n="ctaGetStarted">Get Started</a>
       </div>
     </nav>
   </header>
@@ -49,44 +49,56 @@
     </section>
 
     <div class="platform-container">
-      <h2 style="color:#fff; margin-bottom:1.25rem;">Token Credit Bundles</h2>
-      <div id="token-packs-grid" class="adi-grid-3" style="margin-bottom:3.5rem;"></div>
-
-      <h2 style="color:#fff; margin-bottom:1.25rem;">Annual Workshop Subscriptions</h2>
-      <div id="subs-grid" class="adi-grid-3" style="margin-bottom:3.5rem;"></div>
-
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
-        <div>
-          <h2 style="color:#fff; margin:0 0 0.35rem;">File-Based Solutions Matrix</h2>
-          <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary);">Filter by category or search any ECU solution</span>
-        </div>
-        <input id="sol-search" type="text" class="adi-input" style="max-width:280px;" placeholder="Search STAGE 1, DPF, POP & BANG...">
+      <div class="adi-tabs" id="pricing-view-tabs" style="margin-bottom:1.75rem;flex-wrap:wrap;">
+        <button type="button" class="adi-tab-btn active" data-prtab="tokens">Token Packs (6)</button>
+        <button type="button" class="adi-tab-btn" data-prtab="subscriptions">Annual Subscriptions (3)</button>
+        <button type="button" class="adi-tab-btn" data-prtab="solutions">Solutions Price List (40)</button>
       </div>
 
-      <div id="sol-cat-tabs" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.25rem;"></div>
+      <div class="pricing-pane" data-prpane="tokens">
+        <h2 style="color:#fff; margin-bottom:1.25rem;">Token Credit Bundles</h2>
+        <div id="token-packs-grid" class="adi-grid-3" style="margin-bottom:2rem;"></div>
+      </div>
 
-      <div class="glass-panel">
-        <div class="adi-table-wrap">
-          <table class="adi-table">
-            <thead>
-              <tr><th>Solution</th><th>Category</th><th>Description</th><th>Cost</th></tr>
-            </thead>
-            <tbody id="sol-price-tbody"></tbody>
-          </table>
+      <div class="pricing-pane" data-prpane="subscriptions" style="display:none;">
+        <h2 style="color:#fff; margin-bottom:1.25rem;">Annual Workshop Subscriptions</h2>
+        <div id="subs-grid" class="adi-grid-3" style="margin-bottom:2rem;"></div>
+      </div>
+
+      <div class="pricing-pane" data-prpane="solutions" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+          <div>
+            <h2 style="color:#fff; margin:0 0 0.35rem;">File-Based Solutions Matrix</h2>
+            <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary);">Filter by category or search any ECU solution</span>
+          </div>
+          <input id="sol-search" type="text" class="adi-input" style="max-width:280px;" placeholder="Search STAGE 1, DPF, POP & BANG...">
         </div>
-        <div id="sol-pagination" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1.25rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08);"></div>
+
+        <div id="sol-cat-tabs" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.25rem;"></div>
+
+        <div class="glass-panel">
+          <div class="adi-table-wrap">
+            <table class="adi-table">
+              <thead>
+                <tr><th>Solution</th><th>Category</th><th>Description</th><th>Cost</th></tr>
+              </thead>
+              <tbody id="sol-price-tbody"></tbody>
+            </table>
+          </div>
+          <div id="sol-pagination" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1.25rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08);"></div>
+        </div>
       </div>
     </div>
   </main>
 
   <!-- Payment Checkout Modal (Chargily / PayPal / Bank Transfer) -->
   <div id="pay-modal" class="terminal-modal" aria-hidden="true">
-    <div class="terminal-modal-backdrop js-close-pay"></div>
-    <div class="terminal-modal-window adi-auth-window">
-      <div class="terminal-header">
-        <div class="term-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+    <div class="modal-backdrop js-close-pay"></div>
+    <div class="modal-box adi-auth-window">
+      <div class="modal-bar">
+        <div class="win-dots"><span class="dot red js-close-pay"></span><span class="dot yellow"></span><span class="dot green"></span></div>
         <div class="modal-title">adi-checkout // payment gateway</div>
-        <button class="modal-close-btn js-close-pay">&times;</button>
+        <button type="button" class="modal-close-btn js-close-pay">&times;</button>
       </div>
       <div class="adi-auth-body">
         <div id="pay-summary" style="margin-bottom:1.25rem; padding:1rem; border-radius:10px; background:rgba(0,240,255,0.06); border:1px solid rgba(0,240,255,0.2);"></div>
@@ -106,12 +118,21 @@
     </div>
   </footer>
 
-  <script src="data/mockData.js?v=revamp_v2"></script>
-  <script src="app-shell.js?v=charm_v17"></script>
+  <script src="data/mockData.js?v=revamp_v3"></script>
+  <script src="app-shell.js?v=i18n_v23"></script>
   <script>
     (function () {
       const data = window.ADI_DATA;
       let pendingTokens = 0;
+
+      const prBtns = document.querySelectorAll('#pricing-view-tabs .adi-tab-btn');
+      const prPanes = document.querySelectorAll('.pricing-pane');
+      function setPricingTab(t) {
+        prBtns.forEach(b => b.classList.toggle('active', b.dataset.prtab === t));
+        prPanes.forEach(p => { p.style.display = p.dataset.prpane === t ? 'block' : 'none'; });
+      }
+      prBtns.forEach(b => { b.onclick = () => setPricingTab(b.dataset.prtab); });
+      if (window.location.hash === '#subscriptions') setPricingTab('subscriptions');
 
       document.getElementById('token-packs-grid').innerHTML = data.tokenPacks.map(p => `
         <div class="glass-panel" style="${p.popular ? 'border-color:#00F0FF; box-shadow:0 0 30px rgba(0,240,255,0.16);' : ''}">

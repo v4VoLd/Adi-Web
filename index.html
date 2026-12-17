@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=charm_v17">
+  <link rel="stylesheet" href="style.css?v=polish_v25">
   
   <!-- Three.js for 3D Ring Effect -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -49,7 +49,7 @@
       
       <div class="nav-links">
         <a href="chiptuning.html" class="scramble-hover" data-i18n="navChiptuning">File Service</a>
-        <a href="original-files.html" class="scramble-hover">Original Files</a>
+        <a href="original-files.html" class="scramble-hover" data-i18n="navOriginal">Original Files</a>
         <a href="pricing.html" class="scramble-hover" data-i18n="navPricing">Pricing</a>
         <a href="tools.html" class="scramble-hover" data-i18n="navTools">Tools Shop</a>
         <a href="abs.html" class="scramble-hover" data-i18n="navAbs">ABS Coding</a>
@@ -62,7 +62,7 @@
           <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
         </div>
         <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
-        <a class="btn btn-primary" href="chiptuning.html" data-i18n="ctaBook">Open File Service</a>
+        <a class="btn btn-primary js-auth-cta" href="#register" data-i18n="ctaGetStarted">Get Started</a>
       </div>
     </nav>
   </header>
@@ -109,31 +109,31 @@
             <i></i><i></i><i></i><i></i>
             <span>[ Open File Service ]</span>
           </a>
-          <a class="explore-btn btn-secondary-frame" href="#configurator">
+          <a class="explore-btn btn-secondary-frame" href="pricing.html">
             <i></i><i></i><i></i><i></i>
-            <span>Check Vehicle Gains &rarr;</span>
+            <span>Pricing &amp; Plans &rarr;</span>
           </a>
         </div>
 
         <!-- Hero Stats Row -->
         <div class="hero-telemetry-row reveal in">
           <div class="stat-pill">
-            <span class="stat-num" data-count="48">0</span><span class="stat-suffix">+</span>
+            <div class="stat-value-line"><span class="stat-num" data-count="48">0</span><span class="stat-suffix">+</span></div>
             <span class="stat-label">ECU Solutions</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-pill">
-            <span class="stat-num" data-count="8">0</span><span class="stat-suffix"></span>
+            <div class="stat-value-line"><span class="stat-num" data-count="8">0</span></div>
             <span class="stat-label">Vehicle Types</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-pill">
-            <span class="stat-num" data-count="60">0</span><span class="stat-suffix">m</span>
+            <div class="stat-value-line"><span class="stat-num" data-count="60">0</span><span class="stat-suffix">m</span></div>
             <span class="stat-label">Max Delivery</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-pill">
-            <span class="stat-num" data-count="99">0</span><span class="stat-suffix">.8%</span>
+            <div class="stat-value-line"><span class="stat-num" data-count="99">0</span><span class="stat-suffix">.8%</span></div>
             <span class="stat-label">Checksum Safe</span>
           </div>
         </div>
@@ -141,10 +141,10 @@
     </section>
 
     <!-- SLEEK 4-STEP FILE SERVICE PIPELINE STRIP -->
-    <section class="section" id="how-it-works" style="padding:2.5rem 1.5rem 1rem;">
+    <section class="section" id="how-it-works" style="padding:2.25rem 1.5rem 1.25rem;">
       <div class="platform-container" style="margin-bottom:0;">
         <div class="adi-grid-4">
-          <a href="#auth" class="adi-step-card" onclick="event.preventDefault(); document.querySelector('.nav .js-auth-btn')?.click();">
+          <a href="#auth" class="adi-step-card reveal" style="--d:0" onclick="event.preventDefault(); document.querySelector('.nav .js-auth-btn')?.click();">
             <div class="adi-step-top">
               <span style="color:#00F0FF;">01 // ACCOUNT</span>
               <span style="color:rgba(255,255,255,0.4);">&rarr;</span>
@@ -152,7 +152,7 @@
             <b style="color:#fff; display:block; font-size:1rem; margin:0.2rem 0 0.3rem;">Free Registration</b>
             <span style="font-size:0.82rem; color:var(--text-secondary);">Create workshop portal account free.</span>
           </a>
-          <a href="pricing.html" class="adi-step-card step-gold">
+          <a href="pricing.html" class="adi-step-card step-gold reveal" style="--d:1">
             <div class="adi-step-top">
               <span style="color:#FFD000;">02 // CREDITS</span>
               <span style="color:rgba(255,255,255,0.4);">&rarr;</span>
@@ -160,7 +160,7 @@
             <b style="color:#fff; display:block; font-size:1rem; margin:0.2rem 0 0.3rem;">Buy Tokens</b>
             <span style="font-size:0.82rem; color:var(--text-secondary);">Chargily, PayPal or Bank + instant invoice.</span>
           </a>
-          <a href="chiptuning.html" class="adi-step-card">
+          <a href="chiptuning.html" class="adi-step-card reveal" style="--d:2">
             <div class="adi-step-top">
               <span style="color:#00F0FF;">03 // UPLOAD</span>
               <span style="color:rgba(255,255,255,0.4);">&rarr;</span>
@@ -168,7 +168,7 @@
             <b style="color:#fff; display:block; font-size:1rem; margin:0.2rem 0 0.3rem;">Open File Service</b>
             <span style="font-size:0.82rem; color:var(--text-secondary);">Upload .ori/.bin &amp; select ECU solutions.</span>
           </a>
-          <a href="account.html" class="adi-step-card step-green">
+          <a href="account.html" class="adi-step-card step-green reveal" style="--d:3">
             <div class="adi-step-top">
               <span style="color:#00ffaa;">04 // FLASH READY</span>
               <span style="color:rgba(255,255,255,0.4);">&check;</span>
@@ -180,138 +180,9 @@
       </div>
     </section>
 
-    <!-- 8-CATEGORY VEHICLE GAINS LOOKUP (Powered by ADI_DATA) -->
-    <section class="section" id="configurator">
-      <div class="section-header">
-        <span class="tag-badge">8-CATEGORY VEHICLE LOOKUP</span>
-        <h2>Select Your Vehicle. <span class="grad-text">Preview Gains.</span></h2>
-        <p>Cars, Trucks, Bikes, Boats, Agriculture, Bus, Quads &amp; Construction — real Stage 1/2/3 calibrations.</p>
-      </div>
-
-      <div class="configurator-board reveal">
-        <!-- Step 1: 8 Vehicle Categories + Powertrain Cascade -->
-        <div class="cfg-panel vehicle-selector-panel">
-          <div class="panel-tag">01 / VEHICLE CATEGORY</div>
-          <div class="home-type-pills" id="home-type-pills"></div>
-
-          <div class="panel-tag">02 / POWERTRAIN &amp; ECU</div>
-          <div class="home-cascade-grid">
-            <div class="home-cascade-field">
-              <label for="home-brand-select">BRAND</label>
-              <select id="home-brand-select"></select>
-            </div>
-            <div class="home-cascade-field">
-              <label for="home-model-select">MODEL</label>
-              <select id="home-model-select"></select>
-            </div>
-            <div class="home-cascade-field">
-              <label for="home-gen-select">GENERATION</label>
-              <select id="home-gen-select"></select>
-            </div>
-            <div class="home-cascade-field">
-              <label for="home-engine-select">ENGINE</label>
-              <select id="home-engine-select"></select>
-            </div>
-          </div>
-
-          <div class="panel-tag">03 / SELECT TUNING STAGE</div>
-          <div class="stage-tabs" id="home-stage-selector">
-            <button type="button" class="stage-tab active" data-stage="1">
-              <div class="stage-title">STAGE 1 (10T)</div>
-              <div class="stage-desc">Stock Hardware &bull; Software Only</div>
-            </button>
-            <button type="button" class="stage-tab" data-stage="2">
-              <div class="stage-title">STAGE 2 (13T)</div>
-              <div class="stage-desc">Downpipe / Intake / Intercooler</div>
-            </button>
-            <button type="button" class="stage-tab" data-stage="3">
-              <div class="stage-title">STAGE 3 (20T)</div>
-              <div class="stage-desc">Hybrid / Big Turbo Custom</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- Step 2: Live Gains Readout -->
-        <div class="cfg-panel dyno-display-panel">
-          <div class="dyno-header">
-            <div>
-              <span class="dyno-car-name" id="home-lookup-title">BMW M3 / M4 (G80 / G82)</span>
-              <div class="dyno-ecu-type" id="home-lookup-ecu">3.0L S58 Twin-Turbo I6 &bull; Bosch MG1CS024</div>
-            </div>
-            <div class="dyno-live-tag">
-              <span class="live-dot green"></span> <span id="home-lookup-type-badge">CAR</span>
-            </div>
-          </div>
-
-          <div class="power-metric-grid">
-            <div class="power-card">
-              <div class="metric-label">HORSEPOWER (HP)</div>
-              <div class="metric-comparison">
-                <div class="val-block stock">
-                  <span class="num" id="home-stock-hp">510</span>
-                  <span class="sub">STOCK</span>
-                </div>
-                <div class="arrow-gain">&rarr;</div>
-                <div class="val-block tuned">
-                  <span class="num grad-text" id="home-tuned-hp">640</span>
-                  <span class="sub">TUNED</span>
-                </div>
-              </div>
-              <div class="gain-badge" id="home-hp-gain">+130 HP GAIN</div>
-              <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="home-hp-bar" style="width: 78%;"></div>
-              </div>
-            </div>
-
-            <div class="power-card">
-              <div class="metric-label">TORQUE (NM)</div>
-              <div class="metric-comparison">
-                <div class="val-block stock">
-                  <span class="num" id="home-stock-nm">650</span>
-                  <span class="sub">STOCK</span>
-                </div>
-                <div class="arrow-gain">&rarr;</div>
-                <div class="val-block tuned">
-                  <span class="num grad-text" id="home-tuned-nm">780</span>
-                  <span class="sub">TUNED</span>
-                </div>
-              </div>
-              <div class="gain-badge" id="home-nm-gain">+130 NM TORQUE</div>
-              <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="home-nm-bar" style="width: 82%;"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="secondary-telemetry-row">
-            <div class="sec-stat">
-              <span class="sec-label">SUPPORTED ECUS</span>
-              <span class="sec-val" id="home-ecu-list">Bosch MG1CS024 / MG1CS201</span>
-            </div>
-            <div class="sec-stat">
-              <span class="sec-label">FUEL / POWERTRAIN</span>
-              <span class="sec-val" id="home-fuel-stat">Petrol</span>
-            </div>
-            <div class="sec-stat">
-              <span class="sec-label">DELIVERY SLA</span>
-              <span class="sec-val text-green">1h Max &bull; Checksum OK</span>
-            </div>
-          </div>
-
-          <div class="cfg-action-box">
-            <div class="action-text">
-              <div class="price-est" id="home-stage-price">Stage 1 Calibration &bull; 10 Tokens (&euro;100)</div>
-              <div class="sub-guarantee">Compatible with AutoTuner, Kess3, Flex &amp; PCMflash reads</div>
-            </div>
-            <a href="chiptuning.html" class="btn btn-primary" id="book-cfg-btn">Open File Service &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- PLATFORM PORTALS (Matches ADI Performance Services) -->
     <section class="section" id="services">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="tag-badge">ADI PLATFORM MODULES</span>
         <h2>Complete ECU Ecosystem. <span class="grad-text">Built for Workshops.</span></h2>
         <p>Upload original dumps, download verified stock files, code ABS modules, and order hardware from one portal.</p>
@@ -319,7 +190,7 @@
 
       <div class="bento-grid">
         <!-- 01 Wide Featured Card: ECU File Service -->
-        <article class="bento-card bento-wide">
+        <article class="bento-card bento-wide reveal" style="--d:0">
           <div class="bento-split">
             <div>
               <div class="card-top">
@@ -349,7 +220,7 @@
         </article>
 
         <!-- 02 Compact Card: Original ECU Files -->
-        <article class="bento-card">
+        <article class="bento-card reveal" style="--d:1">
           <div>
             <div class="card-top">
               <span class="card-number">02</span>
@@ -367,7 +238,7 @@
         </article>
 
         <!-- 03 Compact Card: ABS / ESP Coding -->
-        <article class="bento-card">
+        <article class="bento-card reveal" style="--d:2">
           <div>
             <div class="card-top">
               <span class="card-number">03</span>
@@ -384,7 +255,7 @@
         </article>
 
         <!-- 04 Wide Hardware Card: Programmers & Bench Cables -->
-        <article class="bento-card bento-wide">
+        <article class="bento-card bento-wide reveal" style="--d:3">
           <div class="bento-split">
             <div>
               <div class="card-top">
@@ -411,7 +282,7 @@
 
     <!-- LATEST TUNING FILES FEED -->
     <section class="section" id="dyno-records">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="tag-badge">RECENT DELIVERIES</span>
         <h2>Latest Tuning <span class="grad-text">Files Delivered</span></h2>
         <p>Live examples from our calibration desk — delivered ready-to-flash in under 60 minutes.</p>
@@ -428,7 +299,7 @@
         </div>
       </div>
 
-      <div class="latest-files-viewport" id="latest-files-viewport">
+      <div class="latest-files-viewport reveal" id="latest-files-viewport">
         <div class="latest-files-track" id="latest-files-track"></div>
       </div>
     </section>
@@ -436,7 +307,7 @@
     <!-- ADI DESKTOP CLIENT SHOWCASE (Included with Subscription) -->
     <section class="section" id="desktop-app">
       <div class="desktop-showcase-grid">
-        <div>
+        <div class="reveal" style="--d:0">
           <span class="tag-badge">INCLUDED WITH SUBSCRIPTION &bull; .NET 9</span>
           <h2 style="margin-top:0.75rem;">ADI Desktop Client. <span class="grad-text">Workshop Workbench.</span></h2>
           <p style="color:var(--text-secondary); margin-top:0.65rem; line-height:1.6;">Dedicated Windows &amp; macOS client with hardware-ID binding. Included exclusively with Essential, Advanced &amp; Ultimate plans.</p>
@@ -454,7 +325,7 @@
           </div>
         </div>
 
-        <div class="desktop-stage-wrap">
+        <div class="desktop-stage-wrap reveal" style="--d:1">
           <div class="desktop-mockup-win" aria-label="ADIapp Desktop Client Preview" style="padding:0; background:#090c12;">
             <img src="assets/adiapp_preview.jpg" alt="ADIapp Windows Desktop Client — Precision Tuning Pure Performance" style="width:100%; height:auto; display:block; border-radius:15px;">
           </div>
@@ -582,11 +453,8 @@
       </div>
 
       <div class="foot-col">
-        <b>HQ Workshop &amp; Newsletter</b>
-        <span>📍 Staoueli, Alger, Algeria</span>
-        <span>📞 +213 559 80 85 01 / +213 770 95 72 27</span>
-        <span>✉️ Contact@Adi-Performance.com</span>
-        <span>⏱ Sat - Fri: 08:00 - 19:00</span>
+        <b>Calibration Newsletter</b>
+        <span style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45;">Get new Bosch MD1/MG1 protocol releases, tool updates, and token promos.</span>
         <form class="footer-newsletter" onsubmit="event.preventDefault(); window.adiToast && window.adiToast('Subscribed to ADI calibration updates!'); this.reset();">
           <input type="email" placeholder="Workshop email..." required aria-label="Newsletter email">
           <button type="submit" class="btn btn-primary" style="padding:0.45rem 0.75rem;font-size:0.78rem;">Join</button>
@@ -636,8 +504,8 @@
   </button>
 
   <!-- Scripts -->
-  <script src="data/mockData.js?v=revamp_v1"></script>
-  <script src="app-shell.js?v=charm_v17"></script></script>
+  <script src="data/mockData.js?v=revamp_v3"></script>
+  <script src="app-shell.js?v=i18n_v23"></script></script>
   <script src="main.js?v=overcharge_decel_v7"></script>
   <script>
     (function () {
@@ -731,19 +599,13 @@
         const hpGain = tunedHp - eng.stockHp;
         const nmGain = tunedNm - eng.stockNm;
         document.getElementById('home-lookup-title').textContent = `${brandObj.brand} ${modelObj.name}`;
-        document.getElementById('home-lookup-ecu').textContent = `${eng.name} • ${genObj.name}`;
-        document.getElementById('home-lookup-type-badge').textContent = selectedType.toUpperCase();
         document.getElementById('home-stock-hp').textContent = eng.stockHp;
         document.getElementById('home-tuned-hp').textContent = tunedHp;
-        document.getElementById('home-hp-gain').textContent = `+${hpGain} HP GAIN`;
+        document.getElementById('home-hp-gain').textContent = `(+${hpGain})`;
         document.getElementById('home-stock-nm').textContent = eng.stockNm;
         document.getElementById('home-tuned-nm').textContent = tunedNm;
-        document.getElementById('home-nm-gain').textContent = `+${nmGain} NM TORQUE`;
-        document.getElementById('home-ecu-list').textContent = eng.ecus.join(' / ');
-        document.getElementById('home-fuel-stat').textContent = `${eng.fuel} (${selectedType})`;
-        document.getElementById('home-stage-price').textContent = stageInfo;
-        document.getElementById('home-hp-bar').style.width = `${Math.min(100, Math.round((tunedHp / Math.max(850, tunedHp * 1.15)) * 100))}%`;
-        document.getElementById('home-nm-bar').style.width = `${Math.min(100, Math.round((tunedNm / Math.max(1200, tunedNm * 1.15)) * 100))}%`;
+        document.getElementById('home-nm-gain').textContent = `(+${nmGain})`;
+        document.getElementById('home-ecu-list').textContent = `${eng.ecus.join(' / ')} • ${eng.fuel}`;
         const cfgBtn = document.getElementById('book-cfg-btn');
         if (cfgBtn) {
           cfgBtn.href = `chiptuning.html?type=${encodeURIComponent(selectedType)}&brand=${encodeURIComponent(brandObj.brand)}&stage=${selectedStage}`;

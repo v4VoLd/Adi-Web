@@ -64,15 +64,61 @@
     });
     document.querySelectorAll('.js-auth-btn').forEach(btn => {
       if (user) {
-        btn.innerHTML = `<span class="auth-dot"></span> ${user.firstName} (${tokens}T)`;
-        btn.setAttribute('href', 'account.html');
-        btn.onclick = null;
+        btn.style.display = 'none';
       } else {
+        btn.style.display = 'inline-flex';
         btn.innerHTML = `Sign In`;
         btn.setAttribute('href', '#auth');
         btn.onclick = (e) => {
           e.preventDefault();
-          openAuthModal();
+          openAuthModal('login');
+        };
+      }
+    });
+    document.querySelectorAll('.js-auth-cta').forEach(btn => {
+      let wrap = btn.closest('.adi-acc-wrap');
+      if (user) {
+        if (!wrap) {
+          wrap = document.createElement('div');
+          wrap.className = 'adi-acc-wrap';
+          btn.parentNode.insertBefore(wrap, btn);
+          wrap.appendChild(btn);
+        }
+        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${user.firstName} (${tokens}T) &#9662;`;
+        btn.setAttribute('href', 'account.html');
+        btn.onclick = null;
+
+        let dd = wrap.querySelector('.adi-acc-dropdown');
+        if (!dd) {
+          dd = document.createElement('div');
+          dd.className = 'adi-acc-dropdown';
+          wrap.appendChild(dd);
+        }
+        dd.innerHTML = `
+          <div class="adi-acc-head">
+            <div style="font-weight:700;color:#fff;font-size:0.86rem;">${user.firstName} ${user.lastName || ''}</div>
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:#00F0FF;">ULTIMATE &bull; ${tokens} Tokens</div>
+          </div>
+          <a href="account.html" class="adi-acc-item"><span>My Account</span><span>&rarr;</span></a>
+          <button type="button" class="adi-acc-item adi-acc-signout js-nav-signout"><span>Sign Out</span><span></span></button>
+        `;
+        dd.querySelector('.js-nav-signout').onclick = () => {
+          window.ADI_STATE.logoutUser();
+          if (window.location.pathname.endsWith('account.html')) window.location.href = 'index.html';
+          else window.adiToast('Signed out.');
+        };
+      } else {
+        if (wrap) {
+          const dd = wrap.querySelector('.adi-acc-dropdown');
+          if (dd) dd.remove();
+        }
+        const lang = window.ADI_STATE.getLocale();
+        const dict = (window.ADI_DATA && window.ADI_DATA.i18n[lang]) || {};
+        btn.innerHTML = dict.ctaGetStarted || 'Get Started';
+        btn.setAttribute('href', '#register');
+        btn.onclick = (e) => {
+          e.preventDefault();
+          openAuthModal('register');
         };
       }
     });
@@ -187,9 +233,22 @@
     }
   }
 
-  window.openAuthModal = function () {
+  function setAuthTab(target) {
+    document.querySelectorAll('[data-auth-tab]').forEach(t => {
+      t.classList.toggle('active', t.dataset.authTab === target);
+    });
+    const loginF = document.getElementById('adi-login-form');
+    const regF = document.getElementById('adi-register-form');
+    const resetF = document.getElementById('adi-reset-form');
+    if (loginF) loginF.style.display = target === 'login' ? 'flex' : 'none';
+    if (regF) regF.style.display = target === 'register' ? 'flex' : 'none';
+    if (resetF) resetF.style.display = target === 'reset' ? 'flex' : 'none';
+  }
+
+  window.openAuthModal = function (defaultTab = 'login') {
     const m = document.getElementById('adi-auth-modal');
     if (m) {
+      setAuthTab(defaultTab);
       m.classList.add('open');
       m.setAttribute('aria-hidden', 'false');
     }
@@ -220,12 +279,7 @@
     document.querySelectorAll('.js-close-auth').forEach(el => el.addEventListener('click', closeAuthModal));
     document.querySelectorAll('[data-auth-tab]').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('[data-auth-tab]').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const target = tab.dataset.authTab;
-        document.getElementById('adi-login-form').style.display = target === 'login' ? 'flex' : 'none';
-        document.getElementById('adi-register-form').style.display = target === 'register' ? 'flex' : 'none';
-        document.getElementById('adi-reset-form').style.display = target === 'reset' ? 'flex' : 'none';
+        setAuthTab(tab.dataset.authTab);
       });
     });
 

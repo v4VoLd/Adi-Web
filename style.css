@@ -235,7 +235,7 @@ body {
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 240, 255, 0.08);
   max-width: 1240px;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
@@ -672,6 +672,13 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+.stat-value-line {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
+  white-space: nowrap;
 }
 
 .stat-num {
@@ -3396,6 +3403,178 @@ body {
   height: 2px;
   background: linear-gradient(90deg, transparent, #00F0FF, #FFD000, transparent);
   opacity: 0.75;
+}
+
+/* Account Hover Dropdown (.adi-acc-wrap) */
+.adi-acc-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.adi-acc-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 230px;
+  padding: 0.65rem;
+  border-radius: 14px;
+  background: linear-gradient(165deg, rgba(14, 20, 32, 0.98), rgba(8, 12, 20, 0.99));
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 24px rgba(0, 240, 255, 0.12);
+  backdrop-filter: blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: all 0.2s ease;
+  z-index: 1200;
+}
+.adi-acc-wrap:hover .adi-acc-dropdown,
+.adi-acc-wrap:focus-within .adi-acc-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.adi-acc-head {
+  padding: 0.45rem 0.6rem 0.6rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.adi-acc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.adi-acc-item:hover {
+  background: rgba(0, 240, 255, 0.12);
+  color: #00F0FF;
+}
+.adi-acc-signout {
+  margin-top: 0.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.55rem;
+  color: #ff6b6b;
+}
+.adi-acc-signout:hover {
+  background: rgba(255, 107, 107, 0.12);
+  color: #ff8585;
+}
+
+/* Compact 1-Bar Quick Vehicle Lookup (#configurator) */
+.quick-lookup-bar {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.35rem 1.5rem;
+  border-radius: 18px;
+  background: linear-gradient(165deg, rgba(16, 23, 36, 0.94), rgba(8, 12, 20, 0.98));
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 240, 255, 0.08);
+  overflow: hidden;
+}
+.quick-lookup-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00F0FF, #FFD000, transparent);
+}
+.ql-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.ql-type-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.ql-type-pills .home-type-pill {
+  padding: 0.42rem 0.72rem;
+  font-size: 0.76rem;
+}
+.ql-stage-pills {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ql-stage-pills .stage-tab {
+  padding: 0.38rem 0.72rem;
+  border-radius: 7px;
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+  cursor: pointer;
+}
+.ql-stage-pills .stage-tab.active {
+  background: rgba(0, 240, 255, 0.16);
+  color: #00F0FF;
+}
+.ql-selects-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.ql-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ql-metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.ql-metric-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+@media (max-width: 980px) {
+  .ql-selects-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ql-selects-row { grid-template-columns: 1fr; }
+  .nav-wrap { padding: 0 0.75rem; }
+  .nav { padding: 0.45rem 0.75rem; gap: 0.5rem; }
+  .logo-text .sub { display: none; }
+  .nav-actions { gap: 0.4rem; }
+  .nav-actions .lang-switch { display: none; }
+  .nav-actions .btn { padding: 0.4rem 0.65rem; font-size: 0.76rem; }
 }
 .desktop-win-bar {
   display: flex;

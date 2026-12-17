@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=charm_v17">
+  <link rel="stylesheet" href="style.css?v=navbtn_v22">
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
@@ -24,7 +24,7 @@
       </a>
       <div class="nav-links">
         <a href="chiptuning.html" data-i18n="navChiptuning">File Service</a>
-        <a href="original-files.html">Original Files</a>
+        <a href="original-files.html" data-i18n="navOriginal">Original Files</a>
         <a href="pricing.html" data-i18n="navPricing">Pricing</a>
         <a href="tools.html" data-i18n="navTools">Tools Shop</a>
         <a href="abs.html" style="color:#00F0FF;" data-i18n="navAbs">ABS Coding</a>
@@ -36,7 +36,7 @@
           <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
         </div>
         <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
-        <a class="btn btn-primary" href="chiptuning.html" data-i18n="ctaBook">Open File Service</a>
+        <a class="btn btn-primary js-auth-cta" href="#register" data-i18n="ctaGetStarted">Get Started</a>
       </div>
     </nav>
   </header>
@@ -46,6 +46,9 @@
       <span class="tag-badge">ABS LONG-CODING ENGINE</span>
       <h1>ABS / ESP <span class="grad-text">Long Coding Generator</span></h1>
       <p>Generate VIN-checksummed Bosch MK60EC1, MK100 &amp; ESP8/ESP9 long coding strings instantly after cluster or ABS module swaps.</p>
+      <div style="margin-top:0.85rem;">
+        <a href="pricing.html#subscriptions" class="badge-pill green" style="text-decoration:none;padding:0.35rem 0.85rem;">INCLUDED IN ANNUAL PLANS &bull; 3 CODES / DAY &rarr;</a>
+      </div>
     </section>
 
     <div class="platform-container" style="max-width:840px;">
@@ -95,8 +98,8 @@
     </div>
   </footer>
 
-  <script src="data/mockData.js?v=revamp_v1"></script>
-  <script src="app-shell.js?v=charm_v17"></script>
+  <script src="data/mockData.js?v=revamp_v3"></script>
+  <script src="app-shell.js?v=i18n_v23"></script>
   <script>
     (function () {
       const mods = window.ADI_DATA.absModules;
