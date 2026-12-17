@@ -63,17 +63,7 @@
       el.textContent = String(tokens);
     });
     document.querySelectorAll('.js-auth-btn').forEach(btn => {
-      if (user) {
-        btn.style.display = 'none';
-      } else {
-        btn.style.display = 'inline-flex';
-        btn.innerHTML = `Sign In`;
-        btn.setAttribute('href', '#auth');
-        btn.onclick = (e) => {
-          e.preventDefault();
-          openAuthModal('login');
-        };
-      }
+      btn.style.display = 'none';
     });
     document.querySelectorAll('.js-auth-cta').forEach(btn => {
       let wrap = btn.closest('.adi-acc-wrap');
@@ -112,13 +102,11 @@
           const dd = wrap.querySelector('.adi-acc-dropdown');
           if (dd) dd.remove();
         }
-        const lang = window.ADI_STATE.getLocale();
-        const dict = (window.ADI_DATA && window.ADI_DATA.i18n[lang]) || {};
-        btn.innerHTML = dict.ctaGetStarted || 'Get Started';
-        btn.setAttribute('href', '#register');
+        btn.innerHTML = `Sign In`;
+        btn.setAttribute('href', '#auth');
         btn.onclick = (e) => {
           e.preventDefault();
-          openAuthModal('register');
+          openAuthModal('login');
         };
       }
     });

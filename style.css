@@ -303,9 +303,14 @@ body {
   color: #00F0FF;
 }
 
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
 .logo-text .sub {
   font-size: 0.65rem;
-  color: var(--text-muted);
+  color: #ffffff !important;
   font-family: var(--font-mono);
   letter-spacing: 1px;
 }
