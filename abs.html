@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=sport_v33">
+  <link rel="stylesheet" href="style.css?v=langui_v40">
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
@@ -19,7 +19,7 @@
         <img src="assets/logo.png" alt="ADI Performance Logo" class="logo-img">
         <div class="logo-text">
           <b><span class="logo-adi">ADI</span> <span class="logo-perf">PERFORMANCE</span></b>
-          <span class="sub">ECU &amp; DYNO CALIBRATION</span>
+          <span class="sub">PRECISION <span class="sub-tuning">TUNING</span> · PURE <span class="sub-perf">PERFORMANCE</span></span>
         </div>
       </a>
       <div class="nav-links">
@@ -105,14 +105,56 @@
   </main>
 
   <footer class="footer">
-    <div class="footer-bottom" style="max-width:1200px; margin:0 auto;">
-      <span>&copy; 2026 ADI PERFORMANCE. Cité Djillali Ahmed, Staoueli, Algeria.</span>
-      <span class="dim">contact@adi-performance.com &bull; +213 559 80 85 01</span>
+    <div class="footer-inner">
+      <div class="foot-col brand-col">
+        <a class="logo" href="index.html">
+          <img src="assets/logo.png" alt="ADI Performance Logo" class="logo-img">
+          <div class="logo-text">
+            <b><span class="logo-adi">ADI</span> <span class="logo-perf">PERFORMANCE</span></b>
+            <span class="sub">PRECISION <span class="sub-tuning">TUNING</span> · PURE <span class="sub-perf">PERFORMANCE</span></span>
+          </div>
+        </a>
+        <div class="footer-socials" style="margin-top:1.1rem;">
+          <a href="https://wa.me/213770957227" target="_blank" rel="noopener noreferrer" class="footer-social-pill">WhatsApp</a>
+          <a href="https://www.facebook.com/adi.perfomance.2025" target="_blank" rel="noopener noreferrer" class="footer-social-pill">Facebook</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-social-pill">Instagram</a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="footer-social-pill">TikTok</a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <b>Platform</b>
+        <a href="chiptuning.html">File Service</a>
+        <a href="original-files.html">Original ECU Files</a>
+        <a href="pricing.html">Tokens &amp; Plans</a>
+        <a href="tools.html">Tools Shop</a>
+      </div>
+
+      <div class="foot-col">
+        <b>Tools &amp; Portal</b>
+        <a href="abs.html">ABS / ESP Coding</a>
+        <a href="account.html">Client Portal</a>
+        <a href="about.html">About ADI Performance</a>
+        <a href="index.html#desktop-app">ADIapp Desktop</a>
+      </div>
+
+      <div class="foot-col">
+        <b>Calibration Newsletter</b>
+        <span style="font-size:0.82rem; color:var(--text-secondary); line-height:1.45;">Get new Bosch MD1/MG1 protocol releases, tool updates, and token promos.</span>
+        <form class="footer-newsletter" onsubmit="event.preventDefault(); window.adiToast && window.adiToast('Subscribed to ADI calibration updates!'); this.reset();">
+          <input type="email" placeholder="Workshop email..." required aria-label="Newsletter email">
+          <button type="submit" class="btn btn-primary" style="padding:0.45rem 0.75rem;font-size:0.78rem;">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> ADI Performance. All Rights Reserved. Master Tuned &amp; Tested.</p>
     </div>
   </footer>
 
   <script src="data/mockData.js?v=revamp_v4"></script>
-  <script src="app-shell.js?v=rel_v31"></script>
+  <script src="app-shell.js?v=langui_v34"></script></script>
   <script>
     (function () {
       const mods = window.ADI_DATA.absModules;

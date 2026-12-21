@@ -44,11 +44,14 @@
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
 
-    document.querySelectorAll('.js-lang-btn').forEach(btn => {
+    document.querySelectorAll('.js-lang-btn, .adi-lang-opt, .mobile-lang-pill').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
     });
     document.querySelectorAll('.js-lang-select').forEach(sel => {
       sel.value = lang;
+    });
+    document.querySelectorAll('.js-lang-current').forEach(el => {
+      el.textContent = lang.toUpperCase();
     });
 
     if (dict) {
@@ -355,6 +358,52 @@
       window.openAuthModal('register');
     });
 
+    // Custom Sleek Language Dropdown (replaces native select)
+    const LANG_LIST = [
+      { code: 'en', name: 'English' },
+      { code: 'fr', name: 'Français' },
+      { code: 'ar', name: 'العربية' },
+      { code: 'es', name: 'Español' },
+      { code: 'de', name: 'Deutsch' }
+    ];
+    document.querySelectorAll('.js-lang-select').forEach(sel => {
+      if (sel.nextElementSibling && sel.nextElementSibling.classList.contains('adi-lang-wrap')) return;
+      const cur = window.ADI_STATE.getLocale();
+      const wrap = document.createElement('div');
+      wrap.className = 'adi-lang-wrap';
+      wrap.innerHTML = `
+        <button type="button" class="adi-lang-trigger" aria-label="Select Language">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="js-lang-current">${cur.toUpperCase()}</span>
+          <span style="font-size:0.65rem;opacity:0.75;">&#9662;</span>
+        </button>
+        <div class="adi-lang-menu">
+          ${LANG_LIST.map(l => `
+            <button type="button" class="adi-lang-opt ${l.code === cur ? 'active' : ''}" data-lang="${l.code}">
+              <span>${l.name}</span>
+              <span style="font-family:var(--font-mono);font-size:0.7rem;opacity:0.75;">${l.code.toUpperCase()}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      sel.parentNode.insertBefore(wrap, sel.nextSibling);
+      const trigger = wrap.querySelector('.adi-lang-trigger');
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        wrap.classList.toggle('open');
+      });
+      wrap.querySelectorAll('.adi-lang-opt').forEach(opt => {
+        opt.addEventListener('click', () => {
+          window.ADI_STATE.setLocale(opt.dataset.lang);
+          wrap.classList.remove('open');
+          window.adiToast(`Language set to ${opt.dataset.lang.toUpperCase()}`);
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) wrap.classList.remove('open');
+      });
+    });
+
     // 5. Mobile Hamburger Drawer (injected automatically on all pages)
     const navWrap = document.querySelector('.nav-wrap');
     const navActions = document.querySelector('.nav-actions');
@@ -367,10 +416,22 @@
       burger.textContent = '☰';
       navActions.appendChild(burger);
 
+      const curLang = window.ADI_STATE.getLocale();
       const drawer = document.createElement('div');
       drawer.className = 'mobile-nav-drawer';
-      drawer.innerHTML = navLinks.innerHTML;
+      drawer.innerHTML = navLinks.innerHTML + `
+        <div class="mobile-lang-row">
+          ${LANG_LIST.map(l => `<button type="button" class="mobile-lang-pill ${l.code === curLang ? 'active' : ''}" data-lang="${l.code}">${l.code.toUpperCase()}</button>`).join('')}
+        </div>
+      `;
       navWrap.appendChild(drawer);
+
+      drawer.querySelectorAll('.mobile-lang-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.ADI_STATE.setLocale(btn.dataset.lang);
+          window.adiToast(`Language set to ${btn.dataset.lang.toUpperCase()}`);
+        });
+      });
 
       burger.addEventListener('click', () => {
         const open = drawer.classList.toggle('open');

@@ -1,0 +1,74 @@
+{
+  "app-shell.js": {
+    "mtime": 1797273777.4002938,
+    "seen": 1797273860.363324,
+    "ast_hash": "3f369f3a7518c6d650fe78276ba6768c",
+    "semantic_hash": "3f369f3a7518c6d650fe78276ba6768c"
+  },
+  "data/mockData.js": {
+    "mtime": 1797273681.8502662,
+    "seen": 1797273860.363324,
+    "ast_hash": "59ca144154063d1e375fc13a058d2065",
+    "semantic_hash": "59ca144154063d1e375fc13a058d2065"
+  },
+  "main.js": {
+    "mtime": 1796060502.906797,
+    "seen": 1797261111.1326983,
+    "ast_hash": "c4fd2e30abd0b8677632243a3a506483",
+    "semantic_hash": "c4fd2e30abd0b8677632243a3a506483"
+  },
+  "scratch/apply_option3.py": {
+    "mtime": 1795984132.0984628,
+    "seen": 1797261111.1326983,
+    "ast_hash": "6751b6befb1417ba72848a3e49352eda",
+    "semantic_hash": "6751b6befb1417ba72848a3e49352eda"
+  },
+  "scratch/build_ecu_scene.py": {
+    "mtime": 1795983514.125564,
+    "seen": 1797261111.1326983,
+    "ast_hash": "b36f2b00a7cec08baca973bd71af6f8a",
+    "semantic_hash": "b36f2b00a7cec08baca973bd71af6f8a"
+  },
+  "scratch/build_electric_board_scene.py": {
+    "mtime": 1795986308.810041,
+    "seen": 1797261111.1326983,
+    "ast_hash": "09b007648ace0a0aff117c19e9e4c7c6",
+    "semantic_hash": "09b007648ace0a0aff117c19e9e4c7c6"
+  },
+  "scratch/build_embossed_badge_scene.py": {
+    "mtime": 1796028580.590517,
+    "seen": 1797261111.1326983,
+    "ast_hash": "5ccc3d55765eaf14b8dddba1025a322c",
+    "semantic_hash": "5ccc3d55765eaf14b8dddba1025a322c"
+  },
+  "scratch/build_highres_chip.py": {
+    "mtime": 1796029442.1372154,
+    "seen": 1797261111.1326983,
+    "ast_hash": "786d6d7c10c965bf1b37014cf9cb6a4e",
+    "semantic_hash": "786d6d7c10c965bf1b37014cf9cb6a4e"
+  },
+  "scratch/build_microcontroller_reveal_scene.py": {
+    "mtime": 1796029010.052291,
+    "seen": 1797261111.1326983,
+    "ast_hash": "456c6fb67d9a7085cee91c5eb615efc5",
+    "semantic_hash": "456c6fb67d9a7085cee91c5eb615efc5"
+  },
+  "scratch/build_photoreal_scene.py": {
+    "mtime": 1795985052.9280965,
+    "seen": 1797261111.1326983,
+    "ast_hash": "feb78bb355a2f444d5dded22bda4b1e1",
+    "semantic_hash": "feb78bb355a2f444d5dded22bda4b1e1"
+  },
+  "scratch/build_shatter_ecu_scene.py": {
+    "mtime": 1795985995.09049,
+    "seen": 1797261111.1326983,
+    "ast_hash": "6435f12730bb11149fa56f75c4715a0d",
+    "semantic_hash": "6435f12730bb11149fa56f75c4715a0d"
+  },
+  "scratch/main_branch_main.js": {
+    "mtime": 1796028045.4078739,
+    "seen": 1797261111.1326983,
+    "ast_hash": "6eaef12a56d0b5d1c00875dfc088ad3b",
+    "semantic_hash": "6eaef12a56d0b5d1c00875dfc088ad3b"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "communities": {
+    "0": [
+      "main",
+      "main_car_database",
+      "main_formwordeffect",
+      "main_formwordeffect_updateforming",
+      "main_init3dtilt",
+      "main_initambientbackground",
+      "main_initambientbackground_renderspotlight",
+      "main_initbacktotop",
+      "main_initconfigurator",
+      "main_initcustomcursor",
+      "main_initcustomcursor_renderring",
+      "main_initdiagnosticterminal",
+      "main_initlaunchpadmatrix",
+      "main_initscrambleeffects",
+      "main_initscrollhud",
+      "main_initscrollreveal",
+      "main_initstatcounters",
+      "main_initstatcounters_runcounters",
+      "main_initstatcounters_runcounters_update",
+      "main_scrambletext",
+      "main_scrambletext_updatescramble",
+      "main_submitinquiry",
+      "main_updatedynodisplay"
+    ],
+    "1": [
+      "scratch_main_branch_main",
+      "scratch_main_branch_main_car_database",
+      "scratch_main_branch_main_formwordeffect",
+      "scratch_main_branch_main_formwordeffect_updateforming",
+      "scratch_main_branch_main_init3dtilt",
+      "scratch_main_branch_main_initambientbackground",
+      "scratch_main_branch_main_initambientbackground_renderspotlight",
+      "scratch_main_branch_main_initbacktotop",
+      "scratch_main_branch_main_initconfigurator",
+      "scratch_main_branch_main_initcustomcursor",
+      "scratch_main_branch_main_initcustomcursor_renderring",
+      "scratch_main_branch_main_initdiagnosticterminal",
+      "scratch_main_branch_main_initlaunchpadmatrix",
+      "scratch_main_branch_main_initscrambleeffects",
+      "scratch_main_branch_main_initscrollhud",
+      "scratch_main_branch_main_initscrollreveal",
+      "scratch_main_branch_main_initstatcounters",
+      "scratch_main_branch_main_initstatcounters_runcounters",
+      "scratch_main_branch_main_initstatcounters_runcounters_update",
+      "scratch_main_branch_main_scrambletext",
+      "scratch_main_branch_main_scrambletext_updatescramble",
+      "scratch_main_branch_main_submitinquiry",
+      "scratch_main_branch_main_updatedynodisplay"
+    ],
+    "2": [
+      "main_inithighresmicrochipscene",
+      "main_inithighresmicrochipscene_addsmdcapacitor",
+      "main_inithighresmicrochipscene_animate",
+      "main_inithighresmicrochipscene_createbinarylayer",
+      "main_inithighresmicrochipscene_createbinarystreamtexture",
+      "main_inithighresmicrochipscene_createbrushednormaltexture",
+      "main_inithighresmicrochipscene_createbrushedtitaniumlidtexture",
+      "main_inithighresmicrochipscene_createcarrierpcbtexture",
+      "main_inithighresmicrochipscene_creatediefloortexture",
+      "main_inithighresmicrochipscene_createepoxygraintexture",
+      "main_inithighresmicrochipscene_createfloorgridtexture",
+      "main_inithighresmicrochipscene_createlogocontrastbackdroptexture",
+      "main_inithighresmicrochipscene_createroundedrectshape",
+      "main_inithighresmicrochipscene_createstudiobacklighttexture",
+      "main_inithighresmicrochipscene_onmousemove",
+      "main_inithighresmicrochipscene_onwindowresize"
+    ],
+    "3": [
+      "app_shell",
+      "app_shell_applylocale",
+      "app_shell_closeauthmodal",
+      "app_shell_getlocale",
+      "app_shell_gettokens",
+      "app_shell_getuser",
+      "app_shell_injectshellwidgets",
+      "app_shell_loginuser",
+      "app_shell_logoutuser",
+      "app_shell_setlocale",
+      "app_shell_settokens",
+      "app_shell_syncauthui"
+    ],
+    "4": [
+      "re",
+      "scratch_apply_option3",
+      "scratch_build_ecu_scene",
+      "scratch_build_electric_board_scene",
+      "scratch_build_embossed_badge_scene",
+      "scratch_build_highres_chip",
+      "scratch_build_microcontroller_reveal_scene",
+      "scratch_build_photoreal_scene",
+      "scratch_build_shatter_ecu_scene",
+      "sys"
+    ],
+    "5": [
+      "scratch_main_branch_main_initmetalringglobe",
+      "scratch_main_branch_main_initmetalringglobe_animate",
+      "scratch_main_branch_main_initmetalringglobe_createbasetexture",
+      "scratch_main_branch_main_initmetalringglobe_createinnertelemetrytexture",
+      "scratch_main_branch_main_initmetalringglobe_createouterscaletexture",
+      "scratch_main_branch_main_initmetalringglobe_createyellowredlinetexture",
+      "scratch_main_branch_main_initmetalringglobe_onresize"
+    ],
+    "6": [
+      "main_initterminalmodal",
+      "main_initterminalmodal_closemodal",
+      "main_initterminalmodal_executecli",
+      "main_initterminalmodal_openmodal",
+      "main_initterminalmodal_printcliline"
+    ],
+    "7": [
+      "scratch_main_branch_main_initterminalmodal",
+      "scratch_main_branch_main_initterminalmodal_closemodal",
+      "scratch_main_branch_main_initterminalmodal_executecli",
+      "scratch_main_branch_main_initterminalmodal_openmodal",
+      "scratch_main_branch_main_initterminalmodal_printcliline"
+    ],
+    "8": [
+      "data_mockdata"
+    ]
+  },
+  "cohesion": {
+    "0": 0.09881422924901186,
+    "1": 0.09881422924901186,
+    "2": 0.13333333333333333,
+    "3": 0.24242424242424243,
+    "4": 0.2,
+    "5": 0.2857142857142857,
+    "6": 0.6,
+    "7": 0.6,
+    "8": 1.0
+  },
+  "gods": [
+    {
+      "id": "main_inithighresmicrochipscene",
+      "label": "initHighResMicrochipScene()",
+      "degree": 16
+    },
+    {
+      "id": "scratch_main_branch_main_initmetalringglobe",
+      "label": "initMetalRingGlobe()",
+      "degree": 7
+    },
+    {
+      "id": "main_initterminalmodal",
+      "label": "initTerminalModal()",
+      "degree": 5
+    },
+    {
+      "id": "scratch_main_branch_main_initterminalmodal",
+      "label": "initTerminalModal()",
+      "degree": 5
+    },
+    {
+      "id": "app_shell_syncauthui",
+      "label": "syncAuthUI()",
+      "degree": 5
+    },
+    {
+      "id": "main_formwordeffect",
+      "label": "formWordEffect()",
+      "degree": 3
+    },
+    {
+      "id": "main_initscrambleeffects",
+      "label": "initScrambleEffects()",
+      "degree": 3
+    },
+    {
+      "id": "main_scrambletext",
+      "label": "scrambleText()",
+      "degree": 3
+    },
+    {
+      "id": "scratch_main_branch_main_formwordeffect",
+      "label": "formWordEffect()",
+      "degree": 3
+    },
+    {
+      "id": "scratch_main_branch_main_initscrambleeffects",
+      "label": "initScrambleEffects()",
+      "degree": 3
+    }
+  ],
+  "surprises": [],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}
