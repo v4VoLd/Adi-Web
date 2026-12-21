@@ -63,7 +63,10 @@
         <div class="adi-grid-3" style="margin-bottom:1.5rem;">
           <div class="adi-field" style="margin:0;">
             <label>Search Model / HW / SW</label>
-            <input id="ori-search" type="text" class="adi-input" placeholder="e.g. MG1CS024, 4K0907551A, Golf 8...">
+            <div style="position:relative;">
+              <input id="ori-search" type="text" class="adi-input" style="padding-right:2.2rem;" placeholder="e.g. MG1CS024, 4K0907551A, Golf 8...">
+              <button type="button" id="ori-clear-btn" aria-label="Clear search" style="display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,0.1);color:#fff;cursor:pointer;font-size:0.9rem;line-height:1;">&times;</button>
+            </div>
           </div>
           <div class="adi-field" style="margin:0;">
             <label>Brand Filter</label>
@@ -87,7 +90,19 @@
           </div>
         </div>
 
-        <div class="adi-table-wrap">
+        <div id="ori-empty-prompt" style="text-align:center;padding:2.25rem 1rem;border-radius:12px;background:rgba(6,10,18,0.65);border:1px dashed rgba(0,240,255,0.28);">
+          <div style="font-family:var(--font-mono);font-size:0.76rem;color:#00F0FF;letter-spacing:0.08em;">OEM PART-NUMBER LOOKUP</div>
+          <div style="color:#fff;font-weight:700;margin:0.45rem 0 0.35rem;">Enter HW, SW, ECU code or pick a Brand / Tool above</div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:1rem;">Quick examples:</div>
+          <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:0.45rem;">
+            <button type="button" class="btn btn-outline js-ori-chip" data-q="MG1CS024" style="padding:0.35rem 0.75rem;font-size:0.76rem;">MG1CS024</button>
+            <button type="button" class="btn btn-outline js-ori-chip" data-q="4K0907551A" style="padding:0.35rem 0.75rem;font-size:0.76rem;">4K0907551A</button>
+            <button type="button" class="btn btn-outline js-ori-chip" data-q="04L907309P" style="padding:0.35rem 0.75rem;font-size:0.76rem;">04L907309P</button>
+            <button type="button" class="btn btn-outline js-ori-chip" data-q="Simos 19.6" style="padding:0.35rem 0.75rem;font-size:0.76rem;">Simos 19.6</button>
+          </div>
+        </div>
+
+        <div id="ori-table-wrap" class="adi-table-wrap" style="display:none;">
           <table class="adi-table">
             <thead>
               <tr>
@@ -114,7 +129,7 @@
   </footer>
 
   <script src="data/mockData.js?v=revamp_v3"></script>
-  <script src="app-shell.js?v=clean_v27"></script>
+  <script src="app-shell.js?v=nochat_v29"></script>
   <script>
     (function () {
       const files = window.ADI_DATA.originalFiles;
@@ -133,10 +148,34 @@
       syncOriAccess();
       window.addEventListener('adi:auth', syncOriAccess);
 
+      const emptyPrompt = document.getElementById('ori-empty-prompt');
+      const tableWrap = document.getElementById('ori-table-wrap');
+      const clearBtn = document.getElementById('ori-clear-btn');
+
+      clearBtn.onclick = () => {
+        qEl.value = '';
+        render();
+        qEl.focus();
+      };
+
+      document.querySelectorAll('.js-ori-chip').forEach(btn => {
+        btn.onclick = () => {
+          qEl.value = btn.dataset.q;
+          render();
+        };
+      });
+
       function render() {
         const q = qEl.value.trim().toLowerCase();
         const b = bEl.value;
         const t = tEl.value;
+        clearBtn.style.display = q ? 'inline-flex' : 'none';
+        clearBtn.style.alignItems = 'center';
+        clearBtn.style.justifyContent = 'center';
+        const hasQuery = Boolean(q || b || t);
+        emptyPrompt.style.display = hasQuery ? 'none' : 'block';
+        tableWrap.style.display = hasQuery ? 'block' : 'none';
+        if (!hasQuery) { tbody.innerHTML = ''; return; }
         const rows = files.filter(f => {
           const matchQ = !q || `${f.id} ${f.brand} ${f.model} ${f.ecu} ${f.hw} ${f.sw}`.toLowerCase().includes(q);
           const matchB = !b || f.brand === b;

@@ -168,6 +168,17 @@
             <a href="abs.html" class="card-link" style="font-size:0.82rem;">Open ABS Generator &rarr;</a>
           </div>
         </div>
+
+        <div class="glass-panel" style="margin-top:1.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+            <div>
+              <h3 style="margin:0;color:#fff;">Unlocked Services (ULTIMATE Annual)</h3>
+              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">All modules &amp; ECU solutions included in your active subscription</span>
+            </div>
+            <span class="badge-pill green">ACTIVE &bull; 37 SERVICES</span>
+          </div>
+          <div id="acquired-services-grid" class="sol-grid"></div>
+        </div>
       </div>
 
       <!-- TAB 5: MY INFO -->
@@ -202,7 +213,7 @@
   </footer>
 
   <script src="data/mockData.js?v=revamp_v3"></script>
-  <script src="app-shell.js?v=clean_v27"></script>
+  <script src="app-shell.js?v=nochat_v29"></script>
   <script>
     (function () {
       const acc = window.ADI_DATA.account;
@@ -294,6 +305,22 @@
       document.getElementById('dl-desktop-btn').onclick = () => {
         window.adiToast('Downloading ADIapp-Setup-v1.1.0.exe...');
       };
+
+      const acqGrid = document.getElementById('acquired-services-grid');
+      if (acqGrid) {
+        const unlocked = [
+          'ADI Desktop App (Win/Mac)', 'ABS / ESP Long Coding', 'DPF OFF', 'EGR OFF',
+          'AdBlue / SCR OFF', 'DTC OFF (Unlimited)', 'IMMO OFF', 'Lambda / O2 OFF',
+          'Swirl Flaps OFF', 'TVA / Throttle OFF', 'Start/Stop OFF', 'EVAP / Cat OFF',
+          'VMAX Speed Limiter', 'Hot Start Fix', 'MAF Sensor OFF', 'Cylinder Deactivation OFF'
+        ];
+        acqGrid.innerHTML = unlocked.map(s => `
+          <div class="sol-card" style="cursor:default;">
+            <span style="font-weight:600;font-size:0.84rem;color:#fff;">${s}</span>
+            <span class="badge-pill green">ACTIVE</span>
+          </div>
+        `).join('');
+      }
     })();
   </script>
 </body>

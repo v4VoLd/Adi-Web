@@ -187,39 +187,6 @@
       </div>`;
       document.body.insertAdjacentHTML('beforeend', authHtml);
     }
-
-    if (!document.getElementById('adi-chat-widget')) {
-      const chatHtml = `
-      <div id="adi-chat-widget" class="adi-chat-widget">
-        <button type="button" id="adi-chat-toggle" class="adi-chat-toggle" title="Live Calibration Support">
-          <span class="hud-dot"></span>
-          <span>LIVE ENGINEER</span>
-        </button>
-        <div id="adi-chat-panel" class="adi-chat-panel" aria-hidden="true">
-          <div class="adi-chat-head">
-            <div>
-              <div class="adi-chat-title"><span class="hud-dot"></span>ADI Calibration Desk</div>
-              <div class="adi-chat-sub">Staoueli Lab • Avg reply &lt; 2 min</div>
-            </div>
-            <button type="button" id="adi-chat-close" class="modal-close-btn">&times;</button>
-          </div>
-          <div id="adi-chat-pregate" style="padding:1.15rem; display:flex; flex-direction:column; gap:0.65rem;">
-            <div style="font-size:0.84rem; color:#cbd5e1; line-height:1.4;">Welcome to ADI LiveChat! Enter details to connect with an engineer:</div>
-            <input type="text" id="chat-pre-name" class="adi-input" placeholder="Username" style="padding:0.55rem 0.75rem; font-size:0.84rem;">
-            <input type="email" id="chat-pre-email" class="adi-input" placeholder="Email address" style="padding:0.55rem 0.75rem; font-size:0.84rem;">
-            <button type="button" id="chat-start-btn" class="btn btn-primary" style="width:100%; justify-content:center; padding:0.5rem;">Start the Chat &rarr;</button>
-          </div>
-          <div id="adi-chat-messages" class="adi-chat-messages" style="display:none;">
-            <div class="chat-msg bot">Connected to ADI Performance Engineering (Staoueli Lab). Share your ECU HW/SW or protocol question.</div>
-          </div>
-          <form id="adi-chat-form" class="adi-chat-form" style="display:none;">
-            <input type="text" id="adi-chat-input" placeholder="Ask an engineer..." autocomplete="off">
-            <button type="submit" class="btn btn-primary" style="padding:0.45rem 0.85rem;">Send</button>
-          </form>
-        </div>
-      </div>`;
-      document.body.insertAdjacentHTML('beforeend', chatHtml);
-    }
   }
 
   function setAuthTab(target) {
@@ -299,46 +266,6 @@
       e.preventDefault();
       closeAuthModal();
       window.adiToast('Password reset link sent to your email.');
-    });
-
-    // Live Chat bindings
-    const chatToggle = document.getElementById('adi-chat-toggle');
-    const chatPanel = document.getElementById('adi-chat-panel');
-    const chatClose = document.getElementById('adi-chat-close');
-    const chatForm = document.getElementById('adi-chat-form');
-    const chatInput = document.getElementById('adi-chat-input');
-    const chatMsgs = document.getElementById('adi-chat-messages');
-
-    chatToggle?.addEventListener('click', () => {
-      chatPanel.classList.toggle('open');
-    });
-    chatClose?.addEventListener('click', () => {
-      chatPanel.classList.remove('open');
-    });
-    document.getElementById('chat-start-btn')?.addEventListener('click', () => {
-      const pre = document.getElementById('adi-chat-pregate');
-      if (pre) pre.style.display = 'none';
-      chatMsgs.style.display = 'flex';
-      chatForm.style.display = 'flex';
-    });
-    chatForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = chatInput.value.trim();
-      if (!text) return;
-      const uDiv = document.createElement('div');
-      uDiv.className = 'chat-msg user';
-      uDiv.textContent = text;
-      chatMsgs.appendChild(uDiv);
-      chatInput.value = '';
-      chatMsgs.scrollTop = chatMsgs.scrollHeight;
-
-      setTimeout(() => {
-        const bDiv = document.createElement('div');
-        bDiv.className = 'chat-msg bot';
-        bDiv.textContent = 'Engineer Karim: Received! Upload your .ori/.bin in File Service or share your ECU HW/SW ID and we will verify calibration support right away.';
-        chatMsgs.appendChild(bDiv);
-        chatMsgs.scrollTop = chatMsgs.scrollHeight;
-      }, 750);
     });
 
     // 5. Mobile Hamburger Drawer (injected automatically on all pages)

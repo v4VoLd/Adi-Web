@@ -112,7 +112,7 @@
         <div class="glass-panel">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
             <h3 style="margin:0; color:#fff;">3. Select Calibration Solutions</h3>
-            <span class="badge-pill gold">Balance: <span class="js-token-balance">46</span> Tokens</span>
+            <span id="chiptune-balance-badge" class="badge-pill gold" style="display:none;">Balance: <span class="js-token-balance">46</span> Tokens</span>
           </div>
 
           <div id="chiptune-sol-tabs" style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.85rem;"></div>
@@ -138,7 +138,7 @@
   </footer>
 
   <script src="data/mockData.js?v=revamp_v3"></script>
-  <script src="app-shell.js?v=clean_v27"></script>
+  <script src="app-shell.js?v=nochat_v29"></script>
   <script>
     (function () {
       const data = window.ADI_DATA;
@@ -163,8 +163,11 @@
       let chosenFile = 'Stock_ECU_Read.bin';
 
       function syncQueueBtn() {
+        const logged = !!window.ADI_STATE.getUser();
         const qb = document.getElementById('view-queue-btn');
-        if (qb) qb.style.display = window.ADI_STATE.getUser() ? 'inline-flex' : 'none';
+        const bb = document.getElementById('chiptune-balance-badge');
+        if (qb) qb.style.display = logged ? 'inline-flex' : 'none';
+        if (bb) bb.style.display = logged ? 'inline-flex' : 'none';
       }
       syncQueueBtn();
       window.addEventListener('adi:auth', syncQueueBtn);
@@ -313,6 +316,11 @@
 
       // Submit order
       document.getElementById('submit-file-btn').onclick = () => {
+        if (!window.ADI_STATE.getUser()) {
+          window.adiToast('Please sign in to submit ECU files.', 'gold');
+          return window.openAuthModal && window.openAuthModal('login');
+        }
+        if (selEngine.value === '') return window.adiToast('Select vehicle, engine & ECU first.', 'gold');
         const cost = parseInt(totalEl.textContent, 10);
         if (cost <= 0) return window.adiToast('Select at least one calibration solution.', 'gold');
         const bal = window.ADI_STATE.getTokens();
