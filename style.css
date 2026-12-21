@@ -3835,6 +3835,12 @@ html {
   letter-spacing: 4px !important;
   transform: skewX(-4deg);
 }
+h1, h2, h3,
+.section-header h2,
+.subpage-hero h1 {
+  font-family: var(--font-racing);
+  letter-spacing: 0.4px;
+}
 .logo-text .sub {
   font-size: 0.68rem;
   font-weight: 700;
