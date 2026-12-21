@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+
 /* ==========================================================================
    ADI PERFORMANCE — MASTER STYLESHEET
    Dark Cyberpunk Automotive & ECU Telemetry Theme
@@ -27,7 +29,7 @@
   
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --font-racing: 'Barlow Semi Condensed', 'DIN Alternate', 'DIN 1451', -apple-system, sans-serif;
+  --font-racing: 'Chakra Petch', 'Barlow Semi Condensed', 'DIN Alternate', sans-serif;
   
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -3816,6 +3818,86 @@ html {
   .home-type-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-cascade-grid { grid-template-columns: 1fr; }
   .latest-file-card { flex: 0 0 100%; }
+}
+
+/* ==========================================================================
+   LOGO RACING FONT HARMONY + 5-LANG SWITCHER + TERMS SCROLL MODAL
+   ========================================================================== */
+.logo-text b,
+.logo-text .sub,
+.hero-title,
+.hero-subtitle {
+  font-family: var(--font-racing) !important;
+  font-style: italic;
+  text-transform: uppercase;
+}
+.hero-title {
+  letter-spacing: 4px !important;
+  transform: skewX(-4deg);
+}
+.logo-text .sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #ffffff !important;
+}
+.hero-subtitle {
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+.lang-switch button {
+  padding: 0.24rem 0.42rem;
+  font-size: 0.68rem;
+}
+.terms-scroll-box {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  background: rgba(6, 10, 18, 0.88);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.terms-scroll-box h4 {
+  color: #00F0FF;
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+.terms-scroll-box p { margin-bottom: 0.65rem; }
+.sub-card-select {
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.sub-card-select.active-sub-card {
+  border-color: #00F0FF !important;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.18) !important;
+}
+#adi-terms-modal {
+  z-index: 10050 !important;
+}
+.lang-select {
+  appearance: none;
+  padding: 0.44rem 1.65rem 0.44rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  background-color: rgba(12, 18, 30, 0.9);
+  background-image: linear-gradient(45deg, transparent 50%, #00F0FF 50%), linear-gradient(135deg, #00F0FF 50%, transparent 50%);
+  background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+.lang-select:focus { border-color: #00F0FF; }
+@media (max-width: 600px) {
+  .nav-actions .lang-select { display: none; }
 }
 
 

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=clean_v28">
+  <link rel="stylesheet" href="style.css?v=sport_v32">
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
@@ -28,13 +28,16 @@
         <a href="pricing.html" style="color:#00F0FF;" data-i18n="navPricing">Pricing</a>
         <a href="tools.html" data-i18n="navTools">Tools Shop</a>
         <a href="abs.html" data-i18n="navAbs">ABS Coding</a>
+        <a href="about.html" data-i18n="navAbout">About</a>
       </div>
       <div class="nav-actions">
-        <div class="lang-switch">
-          <button type="button" class="js-lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="js-lang-btn" data-lang="fr">FR</button>
-          <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
-        </div>
+        <select class="lang-select js-lang-select" aria-label="Language Switcher">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="ar">AR</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+        </select>
         <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
         <a class="btn btn-primary js-auth-cta" href="#register" data-i18n="ctaGetStarted">Get Started</a>
       </div>
@@ -61,8 +64,14 @@
       </div>
 
       <div class="pricing-pane" data-prpane="subscriptions" style="display:none;">
-        <h2 style="color:#fff; margin-bottom:1.25rem;">Annual Workshop Subscriptions</h2>
-        <div id="subs-grid" class="adi-grid-3" style="margin-bottom:2rem;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
+          <div>
+            <h2 style="color:#fff; margin:0 0 0.25rem;">Annual Workshop Subscriptions</h2>
+            <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);">Click any plan card to inspect its included ECU services &amp; daily quotas</span>
+          </div>
+        </div>
+        <div id="subs-grid" class="adi-grid-3" style="margin-bottom:1.75rem;"></div>
+        <div id="sub-services-panel" class="glass-panel" style="margin-bottom:2rem;"></div>
       </div>
 
       <div class="pricing-pane" data-prpane="solutions" style="display:none;">
@@ -118,8 +127,8 @@
     </div>
   </footer>
 
-  <script src="data/mockData.js?v=revamp_v3"></script>
-  <script src="app-shell.js?v=nochat_v29"></script>
+  <script src="data/mockData.js?v=revamp_v4"></script>
+  <script src="app-shell.js?v=rel_v31"></script>
   <script>
     (function () {
       const data = window.ADI_DATA;
@@ -146,21 +155,72 @@
         </div>
       `).join('');
 
-      document.getElementById('subs-grid').innerHTML = data.subscriptions.map(s => `
-        <div class="glass-panel" style="${s.popular ? 'border-color:#FFD000;' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="badge-pill ${s.popular ? 'gold' : ''}">${s.badge}</span>
-            <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-secondary);">1-Year Validity</span>
+      let selectedSubId = localStorage.getItem('adi_active_sub') || 'sub-advanced';
+
+      function renderSubscriptions() {
+        const subGridEl = document.getElementById('subs-grid');
+        const subPanelEl = document.getElementById('sub-services-panel');
+        subGridEl.innerHTML = data.subscriptions.map(s => `
+          <div class="glass-panel sub-card-select ${s.id === selectedSubId ? 'active-sub-card' : ''}" data-subid="${s.id}" style="${s.popular && s.id !== selectedSubId ? 'border-color:rgba(255,208,0,0.45);' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge-pill ${s.popular ? 'gold' : ''}">${s.badge}</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-secondary);">1-Year Validity</span>
+            </div>
+            <h3 style="color:#fff; margin:0.9rem 0 0.25rem;">${s.name}</h3>
+            <div style="font-size:2rem; font-weight:900; color:#00F0FF;">€${s.priceEur}<span style="font-size:0.85rem; color:var(--text-secondary);">${s.period}</span></div>
+            <div style="font-family:var(--font-mono); font-size:0.76rem; color:#FFD000; margin-bottom:1rem;">(${s.monthlyEq})</div>
+            <ul style="list-style:none; padding:0; margin:0 0 1.25rem; display:flex; flex-direction:column; gap:0.5rem; font-size:0.86rem; color:#cbd5e1;">
+              ${s.features.map(f => `<li><span style="color:#00ffaa;">&#10003;</span> ${f}</li>`).join('')}
+            </ul>
+            <button type="button" class="btn ${s.id === selectedSubId ? 'btn-primary' : 'btn-outline'} js-buy-sub" data-subid="${s.id}" data-label="${s.name} Annual (€${s.priceEur}/yr)" style="width:100%; justify-content:center;">Subscribe Now &rarr;</button>
           </div>
-          <h3 style="color:#fff; margin:0.9rem 0 0.25rem;">${s.name}</h3>
-          <div style="font-size:2rem; font-weight:900; color:#00F0FF;">€${s.priceEur}<span style="font-size:0.85rem; color:var(--text-secondary);">${s.period}</span></div>
-          <div style="font-family:var(--font-mono); font-size:0.76rem; color:#FFD000; margin-bottom:1rem;">(${s.monthlyEq})</div>
-          <ul style="list-style:none; padding:0; margin:0 0 1.25rem; display:flex; flex-direction:column; gap:0.5rem; font-size:0.86rem; color:#cbd5e1;">
-            ${s.features.map(f => `<li><span style="color:#00ffaa;">&#10003;</span> ${f}</li>`).join('')}
-          </ul>
-          <button type="button" class="btn ${s.popular ? 'btn-primary' : 'btn-outline'} js-buy-pack" data-tokens="40" data-label="${s.name} Annual (€${s.priceEur}/yr)" style="width:100%; justify-content:center;">Subscribe Now &rarr;</button>
-        </div>
-      `).join('');
+        `).join('');
+
+        subGridEl.querySelectorAll('.sub-card-select').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.js-buy-sub')) return;
+            selectedSubId = card.dataset.subid;
+            renderSubscriptions();
+          });
+        });
+
+        subGridEl.querySelectorAll('.js-buy-sub').forEach(btn => {
+          btn.onclick = () => {
+            selectedSubId = btn.dataset.subid;
+            localStorage.setItem('adi_active_sub', selectedSubId);
+            renderSubscriptions();
+            pendingTokens = 40;
+            document.getElementById('pay-summary').innerHTML = `<div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-secondary);">ORDER SUMMARY</div><div style="font-size:1.25rem; font-weight:800; color:#fff; margin-top:0.25rem;">${btn.dataset.label}</div>`;
+            document.getElementById('pay-modal').classList.add('open');
+          };
+        });
+
+        const activeSub = data.subscriptions.find(x => x.id === selectedSubId) || data.subscriptions[1];
+        if (subPanelEl && activeSub) {
+          subPanelEl.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.72rem;color:#00F0FF;">INCLUDED SERVICES FOR ${activeSub.name}</div>
+                <h3 style="margin:0.2rem 0 0;color:#fff;">${activeSub.serviceCount} Unlimited ECU Services &amp; Daily Quotas</h3>
+              </div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.72rem;">
+                <span class="badge-pill">${activeSub.dailyUploads} Uploads/day</span>
+                <span class="badge-pill gold">${activeSub.dailyOri} Original/day</span>
+                <span class="badge-pill ${activeSub.dailyAbs > 0 ? 'green' : ''}">${activeSub.dailyAbs > 0 ? activeSub.dailyAbs + ' ABS/day' : 'No ABS Coding'}</span>
+              </div>
+            </div>
+            <div class="sol-grid">
+              ${activeSub.includedServices.map(sv => `
+                <div class="sol-card" style="cursor:default;">
+                  <span style="font-weight:600;font-size:0.84rem;color:#fff;">${sv}</span>
+                  <span class="badge-pill green">INCLUDED</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+      renderSubscriptions();
 
       // Solutions Matrix: Category Filter + Search + Clean Pagination (8/page)
       const cats = ['All', 'Performance', 'Emissions', 'Motorsport', 'Transmission', 'Diagnostics', 'EEPROM'];

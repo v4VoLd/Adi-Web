@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=clean_v28">
+  <link rel="stylesheet" href="style.css?v=sport_v32">
 </head>
 <body>
   <div class="aurora" aria-hidden="true"><div class="glow-orb orb-1"></div><div class="glow-orb orb-2"></div></div>
@@ -28,13 +28,16 @@
         <a href="pricing.html" data-i18n="navPricing">Pricing</a>
         <a href="tools.html" data-i18n="navTools">Tools Shop</a>
         <a href="abs.html" data-i18n="navAbs">ABS Coding</a>
+        <a href="about.html" data-i18n="navAbout">About</a>
       </div>
       <div class="nav-actions">
-        <div class="lang-switch">
-          <button type="button" class="js-lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="js-lang-btn" data-lang="fr">FR</button>
-          <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
-        </div>
+        <select class="lang-select js-lang-select" aria-label="Language Switcher">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="ar">AR</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+        </select>
         <a class="btn btn-outline js-auth-btn" href="account.html">Portal</a>
         <a class="btn btn-primary js-auth-cta" href="#register" data-i18n="ctaGetStarted">Get Started</a>
       </div>
@@ -128,7 +131,7 @@
         <div class="adi-grid-3">
           <div class="glass-panel">
             <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">ACTIVE SUBSCRIPTION</div>
-            <div style="font-size:1.25rem;font-weight:800;color:#00F0FF;margin-top:0.35rem;">ULTIMATE Annual</div>
+            <div id="sub-plan-name" style="font-size:1.25rem;font-weight:800;color:#00F0FF;margin-top:0.35rem;">ULTIMATE Annual</div>
             <div style="font-family:var(--font-mono);font-size:0.76rem;color:#00ff88;margin-top:0.25rem;">Valid until 26-12-2026</div>
             <a href="pricing.html#subscriptions" class="btn btn-outline" style="width:100%;justify-content:center;margin-top:1rem;">Manage / Upgrade</a>
           </div>
@@ -154,17 +157,17 @@
         <div class="adi-grid-3">
           <div class="glass-panel">
             <div style="font-family:var(--font-mono);font-size:0.72rem;color:#00F0FF;">DAILY FILE QUOTA</div>
-            <div style="font-size:1.5rem;font-weight:800;color:#fff;margin:0.35rem 0;">15 / 15 <span style="font-size:0.85rem;color:var(--text-secondary);">uploads/day</span></div>
+            <div id="quota-uploads" style="font-size:1.5rem;font-weight:800;color:#fff;margin:0.35rem 0;">15 / 15 <span style="font-size:0.85rem;color:var(--text-secondary);">uploads/day</span></div>
             <a href="chiptuning.html" class="card-link" style="font-size:0.82rem;">Open File Service &rarr;</a>
           </div>
           <div class="glass-panel">
             <div style="font-family:var(--font-mono);font-size:0.72rem;color:#FFD000;">ORIGINAL ARCHIVE</div>
-            <div style="font-size:1.5rem;font-weight:800;color:#fff;margin:0.35rem 0;">10 / 10 <span style="font-size:0.85rem;color:var(--text-secondary);">downloads/day</span></div>
+            <div id="quota-ori" style="font-size:1.5rem;font-weight:800;color:#fff;margin:0.35rem 0;">10 / 10 <span style="font-size:0.85rem;color:var(--text-secondary);">downloads/day</span></div>
             <a href="original-files.html" class="card-link" style="font-size:0.82rem;">Browse Original Files &rarr;</a>
           </div>
           <div class="glass-panel">
             <div style="font-family:var(--font-mono);font-size:0.72rem;color:#00ff88;">ABS / ESP CODING</div>
-            <div style="font-size:1.5rem;font-weight:800;color:#fff;margin:0.35rem 0;">3 / 3 <span style="font-size:0.85rem;color:var(--text-secondary);">codes/day</span></div>
+            <div id="quota-abs" style="font-size:1.5rem;font-weight:800;color:#fff;margin:0.35rem 0;">3 / 3 <span style="font-size:0.85rem;color:var(--text-secondary);">codes/day</span></div>
             <a href="abs.html" class="card-link" style="font-size:0.82rem;">Open ABS Generator &rarr;</a>
           </div>
         </div>
@@ -172,10 +175,10 @@
         <div class="glass-panel" style="margin-top:1.5rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
             <div>
-              <h3 style="margin:0;color:#fff;">Unlocked Services (ULTIMATE Annual)</h3>
+              <h3 id="acq-plan-title" style="margin:0;color:#fff;">Unlocked Services (ULTIMATE Annual)</h3>
               <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-secondary);">All modules &amp; ECU solutions included in your active subscription</span>
             </div>
-            <span class="badge-pill green">ACTIVE &bull; 37 SERVICES</span>
+            <span id="acq-plan-badge" class="badge-pill green">ACTIVE &bull; 37 SERVICES</span>
           </div>
           <div id="acquired-services-grid" class="sol-grid"></div>
         </div>
@@ -212,8 +215,8 @@
     </div>
   </footer>
 
-  <script src="data/mockData.js?v=revamp_v3"></script>
-  <script src="app-shell.js?v=nochat_v29"></script>
+  <script src="data/mockData.js?v=revamp_v4"></script>
+  <script src="app-shell.js?v=rel_v31"></script>
   <script>
     (function () {
       const acc = window.ADI_DATA.account;
@@ -306,15 +309,20 @@
         window.adiToast('Downloading ADIapp-Setup-v1.1.0.exe...');
       };
 
+      const activeSubId = localStorage.getItem('adi_active_sub') || 'sub-ultimate';
+      const activeSub = (window.ADI_DATA.subscriptions || []).find(s => s.id === activeSubId) || window.ADI_DATA.subscriptions[2];
+      if (activeSub) {
+        document.getElementById('sub-plan-name').textContent = `${activeSub.name} Annual`;
+        document.getElementById('quota-uploads').innerHTML = `${activeSub.dailyUploads} / ${activeSub.dailyUploads} <span style="font-size:0.85rem;color:var(--text-secondary);">uploads/day</span>`;
+        document.getElementById('quota-ori').innerHTML = `${activeSub.dailyOri} / ${activeSub.dailyOri} <span style="font-size:0.85rem;color:var(--text-secondary);">downloads/day</span>`;
+        document.getElementById('quota-abs').innerHTML = `${activeSub.dailyAbs} / ${activeSub.dailyAbs} <span style="font-size:0.85rem;color:var(--text-secondary);">codes/day</span>`;
+        document.getElementById('acq-plan-title').textContent = `Unlocked Services (${activeSub.name} Annual)`;
+        document.getElementById('acq-plan-badge').textContent = `ACTIVE • ${activeSub.serviceCount} SERVICES`;
+      }
+
       const acqGrid = document.getElementById('acquired-services-grid');
-      if (acqGrid) {
-        const unlocked = [
-          'ADI Desktop App (Win/Mac)', 'ABS / ESP Long Coding', 'DPF OFF', 'EGR OFF',
-          'AdBlue / SCR OFF', 'DTC OFF (Unlimited)', 'IMMO OFF', 'Lambda / O2 OFF',
-          'Swirl Flaps OFF', 'TVA / Throttle OFF', 'Start/Stop OFF', 'EVAP / Cat OFF',
-          'VMAX Speed Limiter', 'Hot Start Fix', 'MAF Sensor OFF', 'Cylinder Deactivation OFF'
-        ];
-        acqGrid.innerHTML = unlocked.map(s => `
+      if (acqGrid && activeSub) {
+        acqGrid.innerHTML = activeSub.includedServices.map(s => `
           <div class="sol-card" style="cursor:default;">
             <span style="font-weight:600;font-size:0.84rem;color:#fff;">${s}</span>
             <span class="badge-pill green">ACTIVE</span>

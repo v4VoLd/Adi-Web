@@ -245,6 +245,16 @@ window.ADI_DATA = {
       monthlyEq: '€54.17 / month',
       period: '/year',
       badge: 'ANNUAL PLAN',
+      dailyUploads: 5,
+      dailyOri: 5,
+      dailyAbs: 0,
+      serviceCount: 14,
+      includedServices: [
+        'Desktop Application Access (Unlimited)', 'DTC Customization (10/day)', 'DPF OFF', 'EGR OFF',
+        'AdBlue / SCR OFF', 'O2 / Lambda OFF', 'Swirl Flaps OFF', 'TVA / Throttle OFF',
+        'EVAP OFF', 'MAF Sensor OFF', 'Hot Start Fix', 'Cold Start Noise Fix',
+        'Torque Monitoring OFF', 'Readiness Monitors Calibration'
+      ],
       features: [
         'Desktop Application Access (Unlimited)',
         'DTC Customization (10/day)',
@@ -261,6 +271,18 @@ window.ADI_DATA = {
       period: '/year',
       badge: 'MOST POPULAR',
       popular: true,
+      dailyUploads: 10,
+      dailyOri: 5,
+      dailyAbs: 0,
+      serviceCount: 23,
+      includedServices: [
+        'Desktop Application Access (Unlimited)', 'DTC Customization (Unlimited)', 'DPF OFF', 'EGR OFF',
+        'AdBlue / SCR OFF', 'GPF / OPF OFF', 'POP & BANG / Burble', 'IMMO OFF',
+        'NOx Sensor OFF', 'Start / Stop OFF', 'O2 / Lambda OFF', 'Swirl Flaps OFF',
+        'TVA / Throttle OFF', 'EVAP / Cat OFF', 'MAF Sensor OFF', 'Cylinder Deactivation OFF',
+        'VMAX Speed Limiter OFF', 'Glow Plug / Exhaust Flap OFF', 'Torque Monitoring OFF', 'Sap / Secondary Air OFF',
+        'Exhaust Gas Temp OFF', 'AdBlue Level Fix', 'Readiness Calibration'
+      ],
       features: [
         'Desktop Application Access (Unlimited)',
         'DTC Customization (Unlimited)',
@@ -276,6 +298,18 @@ window.ADI_DATA = {
       monthlyEq: '€149.58 / month',
       period: '/year',
       badge: 'FULL WORKSHOP',
+      dailyUploads: 15,
+      dailyOri: 10,
+      dailyAbs: 3,
+      serviceCount: 37,
+      includedServices: [
+        'ABS / ESP Code Generator (3/day)', 'Desktop Application Access (Unlimited)', 'DTC Customization (Unlimited)',
+        'Stage 1 / 2 / 3 Priority Queue', 'Launch Control', 'Hard Cut / Popcorn Limiter', 'Rev Limiter Calibration',
+        'ACT / Cylinder On Demand OFF', 'DPF OFF', 'EGR OFF', 'AdBlue / SCR OFF', 'GPF / OPF OFF',
+        'POP & BANG / Crackle', 'IMMO OFF', 'NOx Sensor OFF', 'Start / Stop OFF',
+        'O2 / Lambda OFF', 'Swirl Flaps OFF', 'TVA / Throttle OFF', 'EVAP / Cat OFF',
+        'MAF Sensor OFF', 'VMAX Speed Limiter OFF', 'Hot Start Fix', 'Cold Start Fix'
+      ],
       features: [
         'ABS Code Generator (3/day)',
         'Desktop Application Access (Unlimited)',
@@ -338,10 +372,12 @@ window.ADI_DATA = {
     ]
   },
 
-  // 8. Multilingual UI Labels (EN / FR / AR)
+  // 8. Multilingual UI Labels (EN / FR / AR / ES / DE)
   i18n: {
-    en: { navHome: 'Home', navChiptuning: 'File Service', navOriginal: 'Original Files', navPricing: 'Pricing', navTools: 'Tools Shop', navAbs: 'ABS Coding', navAccount: 'Portal', ctaBook: 'Open File Service', ctaGetStarted: 'Get Started' },
-    fr: { navHome: 'Accueil', navChiptuning: 'Service Fichiers', navOriginal: 'Fichiers Origine', navPricing: 'Tarifs', navTools: 'Outils', navAbs: 'Codage ABS', navAccount: 'Portail', ctaBook: 'Envoyer un Fichier', ctaGetStarted: 'Commencer' },
-    ar: { navHome: 'الرئيسية', navChiptuning: 'خدمة الملفات', navOriginal: 'الملفات الأصلية', navPricing: 'الأسعار', navTools: 'أدوات البرمجة', navAbs: 'تشفير ABS', navAccount: 'حسابي', ctaBook: 'إرسال ملف', ctaGetStarted: 'ابدأ الآن' }
+    en: { navHome: 'Home', navChiptuning: 'File Service', navOriginal: 'Original Files', navPricing: 'Pricing', navTools: 'Tools Shop', navAbs: 'ABS Coding', navAbout: 'About', navAccount: 'Portal', ctaBook: 'Open File Service', ctaGetStarted: 'Sign In' },
+    fr: { navHome: 'Accueil', navChiptuning: 'Service Fichiers', navOriginal: 'Fichiers Origine', navPricing: 'Tarifs', navTools: 'Outils', navAbs: 'Codage ABS', navAbout: 'À propos', navAccount: 'Portail', ctaBook: 'Envoyer un Fichier', ctaGetStarted: 'Connexion' },
+    ar: { navHome: 'الرئيسية', navChiptuning: 'خدمة الملفات', navOriginal: 'الملفات الأصلية', navPricing: 'الأسعار', navTools: 'أدوات البرمجة', navAbs: 'تشفير ABS', navAbout: 'من نحن', navAccount: 'حسابي', ctaBook: 'إرسال ملف', ctaGetStarted: 'تسجيل الدخول' },
+    es: { navHome: 'Inicio', navChiptuning: 'Servicio Archivos', navOriginal: 'Archivos Originales', navPricing: 'Precios', navTools: 'Herramientas', navAbs: 'Codificación ABS', navAbout: 'Nosotros', navAccount: 'Portal', ctaBook: 'Enviar Archivo', ctaGetStarted: 'Iniciar Sesión' },
+    de: { navHome: 'Startseite', navChiptuning: 'Dateiservice', navOriginal: 'Originaldateien', navPricing: 'Preise', navTools: 'Werkzeuge', navAbs: 'ABS-Codierung', navAbout: 'Über uns', navAccount: 'Portal', ctaBook: 'Datei senden', ctaGetStarted: 'Anmelden' }
   }
 };

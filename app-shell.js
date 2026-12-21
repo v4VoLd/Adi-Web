@@ -47,6 +47,9 @@
     document.querySelectorAll('.js-lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
     });
+    document.querySelectorAll('.js-lang-select').forEach(sel => {
+      sel.value = lang;
+    });
 
     if (dict) {
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -102,7 +105,9 @@
           const dd = wrap.querySelector('.adi-acc-dropdown');
           if (dd) dd.remove();
         }
-        btn.innerHTML = `Sign In`;
+        const lang = window.ADI_STATE.getLocale();
+        const dict = (window.ADI_DATA && window.ADI_DATA.i18n[lang]) || {};
+        btn.innerHTML = dict.ctaGetStarted || 'Sign In';
         btn.setAttribute('href', '#auth');
         btn.onclick = (e) => {
           e.preventDefault();
@@ -173,7 +178,8 @@
               <label>Password</label>
               <input type="password" required placeholder="Create password">
               <label style="display:flex;align-items:center;gap:0.5rem;text-transform:none;cursor:pointer;">
-                <input type="checkbox" required checked style="width:auto;"> I accept the terms of use
+                <input type="checkbox" id="reg-terms-cb" required style="width:auto;">
+                <span>I accept the <button type="button" id="open-terms-btn" style="background:none;border:0;color:#00F0FF;text-decoration:underline;cursor:pointer;padding:0;font:inherit;">Terms &amp; Conditions</button></span>
               </label>
               <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:0.25rem;">Create Free Account &rarr;</button>
             </form>
@@ -182,6 +188,27 @@
               <input type="email" required placeholder="workshop@domain.com">
               <button type="submit" class="btn btn-outline" style="width:100%; justify-content:center; margin-top:0.5rem;">Send Reset Link</button>
             </form>
+          </div>
+        </div>
+      </div>
+      <div id="adi-terms-modal" class="terminal-modal" aria-hidden="true" style="z-index:2200;">
+        <div class="modal-backdrop js-close-terms"></div>
+        <div class="modal-box adi-auth-window" style="max-width:560px !important;">
+          <div class="modal-bar">
+            <div class="win-dots"><span class="dot red js-close-terms"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+            <div class="modal-title">adi-legal // terms &amp; conditions</div>
+            <button type="button" class="modal-close-btn js-close-terms">&times;</button>
+          </div>
+          <div class="adi-auth-body">
+            <div id="terms-scroll-content" class="terms-scroll-box"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+              <div style="display:flex;align-items:center;gap:0.45rem;">
+                <button type="button" id="terms-prev-btn" class="btn btn-outline" style="padding:0.4rem 0.75rem;font-size:0.78rem;">&larr; Prev</button>
+                <span id="terms-page-lbl" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);">Page 1 / 3</span>
+                <button type="button" id="terms-next-btn" class="btn btn-outline" style="padding:0.4rem 0.75rem;font-size:0.78rem;">Next &rarr;</button>
+              </div>
+              <button type="button" id="terms-accept-btn" class="btn btn-primary" style="padding:0.5rem 1.1rem;font-size:0.82rem;">Accept &amp; Continue &check;</button>
+            </div>
           </div>
         </div>
       </div>`;
@@ -230,6 +257,12 @@
         window.adiToast(`Language set to ${btn.dataset.lang.toUpperCase()}`);
       });
     });
+    document.querySelectorAll('.js-lang-select').forEach(sel => {
+      sel.addEventListener('change', () => {
+        window.ADI_STATE.setLocale(sel.value);
+        window.adiToast(`Language set to ${sel.value.toUpperCase()}`);
+      });
+    });
 
     // Auth modal events
     document.querySelectorAll('.js-close-auth').forEach(el => el.addEventListener('click', closeAuthModal));
@@ -266,6 +299,60 @@
       e.preventDefault();
       closeAuthModal();
       window.adiToast('Password reset link sent to your email.');
+    });
+
+    // Terms & Conditions Paginated Scrollable Modal
+    const TERMS_PAGES = [
+      `<h4>1. ECU File Service &amp; Workshop Responsibility</h4>
+       <p>ADI Performance delivers custom-calibrated ECU/TCU binary files strictly for motorsport, off-road, or authorized diagnostic recovery use. Workshops are responsible for verifying vehicle mechanical health, battery voltage stabilization (&ge; 13.5V), and ECU compatibility prior to flashing.</p>
+       <p>Every file is delivered checksum-ready for official tools (AutoTuner, Alientech KESS3, MagicMotorsport Flex, CMD). Turnaround is up to 60 minutes during calibration hours (Sat&ndash;Fri, 08:00&ndash;19:00).</p>`,
+      `<h4>2. Tokens, Subscriptions &amp; Refund Policy</h4>
+       <p>Token credits purchased via Chargily (EDAHABIA/CIB), PayPal, or Bank Transfer never expire. Annual plans (ESSENTIAL, ADVANCED, ULTIMATE) include daily upload, original archive, and ABS coding quotas that reset every 24 hours and do not roll over.</p>
+       <p>Digital binary deliveries are non-refundable once downloaded, except in verified checksum or file corruption cases reviewed by ADI engineering.</p>`,
+      `<h4>3. ADI Desktop App, Hardware Binding &amp; Privacy</h4>
+       <p>ADI Desktop App licenses are bound to one active workshop PC hardware ID (HWID). Virtual machines and unauthorized sharing are prohibited. You may unbind your device from My Account &rarr; My Subscriptions when upgrading workstation hardware.</p>
+       <p>Submitted VINs, ECU reads, and workshop details remain confidential and are never shared with third parties.</p>`
+    ];
+    let termsPage = 0;
+    const termsModal = document.getElementById('adi-terms-modal');
+    const termsBody = document.getElementById('terms-scroll-content');
+    const termsLbl = document.getElementById('terms-page-lbl');
+    function renderTermsPage() {
+      if (!termsBody) return;
+      termsBody.innerHTML = TERMS_PAGES[termsPage];
+      termsBody.scrollTop = 0;
+      if (termsLbl) termsLbl.textContent = `Page ${termsPage + 1} / ${TERMS_PAGES.length}`;
+      const pBtn = document.getElementById('terms-prev-btn');
+      const nBtn = document.getElementById('terms-next-btn');
+      if (pBtn) pBtn.disabled = termsPage === 0;
+      if (nBtn) nBtn.disabled = termsPage === TERMS_PAGES.length - 1;
+    }
+    document.getElementById('open-terms-btn')?.addEventListener('click', () => {
+      termsPage = 0;
+      renderTermsPage();
+      closeAuthModal();
+      termsModal?.classList.add('open');
+      termsModal?.setAttribute('aria-hidden', 'false');
+    });
+    document.querySelectorAll('.js-close-terms').forEach(el => {
+      el.addEventListener('click', () => {
+        termsModal?.classList.remove('open');
+        termsModal?.setAttribute('aria-hidden', 'true');
+        window.openAuthModal('register');
+      });
+    });
+    document.getElementById('terms-prev-btn')?.addEventListener('click', () => {
+      if (termsPage > 0) { termsPage--; renderTermsPage(); }
+    });
+    document.getElementById('terms-next-btn')?.addEventListener('click', () => {
+      if (termsPage < TERMS_PAGES.length - 1) { termsPage++; renderTermsPage(); }
+    });
+    document.getElementById('terms-accept-btn')?.addEventListener('click', () => {
+      const cb = document.getElementById('reg-terms-cb');
+      if (cb) cb.checked = true;
+      termsModal?.classList.remove('open');
+      termsModal?.setAttribute('aria-hidden', 'true');
+      window.openAuthModal('register');
     });
 
     // 5. Mobile Hamburger Drawer (injected automatically on all pages)

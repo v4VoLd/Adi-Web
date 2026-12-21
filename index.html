@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=clean_v28">
+  <link rel="stylesheet" href="style.css?v=sport_v32">
   
   <!-- Three.js for 3D Ring Effect -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -53,14 +53,17 @@
         <a href="pricing.html" data-i18n="navPricing">Pricing</a>
         <a href="tools.html" data-i18n="navTools">Tools Shop</a>
         <a href="abs.html" data-i18n="navAbs">ABS Coding</a>
+        <a href="about.html" data-i18n="navAbout">About</a>
       </div>
 
       <div class="nav-actions">
-        <div class="lang-switch" aria-label="Language Switcher">
-          <button type="button" class="js-lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="js-lang-btn" data-lang="fr">FR</button>
-          <button type="button" class="js-lang-btn" data-lang="ar">AR</button>
-        </div>
+        <select class="lang-select js-lang-select" aria-label="Language Switcher">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="ar">AR</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+        </select>
         <a class="btn btn-outline js-auth-btn" href="#auth">Sign In</a>
         <a class="btn btn-primary js-auth-cta" href="#register" data-i18n="ctaGetStarted">Get Started</a>
       </div>
@@ -422,12 +425,11 @@
         <a class="logo" href="#top">
           <img src="assets/logo.png" alt="ADI Performance Logo" class="logo-img">
           <div class="logo-text">
-            <b>ADI PERFORMANCE</b>
+            <b><span class="logo-adi">ADI</span> <span class="logo-perf">PERFORMANCE</span></b>
             <span class="sub">ECU &amp; DYNO CALIBRATION</span>
           </div>
         </a>
-        <p>Over 10 years of professional calibration and diagnostics. Delivering custom Stage 1, Stage 2, and Stage 3 firmware, individual file service, and hardware solutions across Algeria and worldwide.</p>
-        <div class="footer-socials">
+        <div class="footer-socials" style="margin-top:1.1rem;">
           <a href="https://wa.me/213770957227" target="_blank" rel="noopener noreferrer" class="footer-social-pill">WhatsApp</a>
           <a href="https://www.facebook.com/adi.perfomance.2025" target="_blank" rel="noopener noreferrer" class="footer-social-pill">Facebook</a>
           <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-social-pill">Instagram</a>
@@ -447,7 +449,7 @@
         <b>Tools &amp; Portal</b>
         <a href="abs.html">ABS / ESP Coding</a>
         <a href="account.html">Client Portal</a>
-        <a href="#configurator">Vehicle Gains Lookup</a>
+        <a href="about.html">About ADI Performance</a>
         <a href="#desktop-app">ADIapp Desktop</a>
       </div>
 
@@ -503,8 +505,8 @@
   </button>
 
   <!-- Scripts -->
-  <script src="data/mockData.js?v=revamp_v3"></script>
-  <script src="app-shell.js?v=nochat_v29"></script></script>
+  <script src="data/mockData.js?v=revamp_v4"></script>
+  <script src="app-shell.js?v=rel_v31"></script></script>
   <script src="main.js?v=overcharge_decel_v7"></script>
   <script>
     (function () {
